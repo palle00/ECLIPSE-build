@@ -9,6 +9,7 @@ import mindustry.world.*;
 
 import static eclipse.content.materials.copper.Copper.*;
 import static eclipse.content.materials.electronics.Electronics.*;
+import static eclipse.content.materials.gold.Gold.*;
 import static mindustry.type.ItemStack.*;
 
 public class JammerDefinition extends BlockDefinition{
@@ -25,7 +26,7 @@ public class JammerDefinition extends BlockDefinition{
     @Override
     public Block create(){
         return jammer = new Jammer("jammer"){{
-            requirements(Category.turret, with(Items.silicon, 80, Items.lead, 60, Items.titanium, 40, circuitBoard, 6, insulatedCable, 10, emitter, 2));
+            requirements(Category.turret, with(Items.silicon, 80, gold, 8, Items.titanium, 40, circuitBoard, 6, insulatedCable, 10, emitter, 2));
             size = 2;
             health = 600;
             status = Munitions.jammed;

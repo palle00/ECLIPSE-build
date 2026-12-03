@@ -13,6 +13,7 @@ import static eclipse.content.augments.AugmentContent.*;
 import static eclipse.content.materials.electronics.Electronics.*;
 import static eclipse.content.materials.glass.Glass.*;
 import static eclipse.content.materials.platinum.Platinum.*;
+import static eclipse.content.materials.preciousmetals.PreciousMetals.*;
 import static eclipse.content.materials.polymers.Polymers.*;
 import static eclipse.content.materials.superalloy.Superalloy.*;
 import static mindustry.type.ItemStack.*;
@@ -51,7 +52,7 @@ public class ReactionAccelerator extends ModuleFamily{
             m.coolantUse = 9f / 60f;
             m.fit = chemicalMachines;
         });
-        reactionAccelerator4 = module("reaction-accelerator-4", ModuleCategory.chemical, 4, 1.5f, 1200f, with(microchip, 20, Items.phaseFabric, 10, platinum, 10),
+        reactionAccelerator4 = module("reaction-accelerator-4", ModuleCategory.chemical, 4, 1.5f, 1200f, with(microchip, 20, Items.phaseFabric, 10, platinum, 10, palladium, 5),
             m -> { m.speedBonus = 0.7f; m.coolantUse = 12f / 60f; m.fit = chemicalMachines; });
     }
 

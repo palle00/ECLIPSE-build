@@ -15,6 +15,7 @@ import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.acids.Acids.*;
 import static eclipse.content.materials.airgases.AirGases.*;
 import static eclipse.content.materials.aluminium.Aluminium.*;
+import static eclipse.content.materials.catalysts.SpentCatalysts.*;
 import static eclipse.content.materials.chromium.Chromium.*;
 import static eclipse.content.materials.cobalt.Cobalt.*;
 import static eclipse.content.materials.copper.Copper.*;
@@ -23,8 +24,8 @@ import static eclipse.content.materials.molybdenum.Molybdenum.*;
 import static eclipse.content.materials.nickel.Nickel.*;
 import static eclipse.content.materials.nuclear.Nuclear.*;
 import static eclipse.content.materials.petrochemicals.Petrochemicals.*;
-import static eclipse.content.materials.catalysts.SpentCatalysts.*;
 import static eclipse.content.materials.platinum.Platinum.*;
+import static eclipse.content.materials.preciousmetals.PreciousMetals.*;
 import static eclipse.content.materials.tungsten.Tungsten.*;
 import static eclipse.content.materials.water.Water.*;
 import static mindustry.type.ItemStack.*;
@@ -37,7 +38,7 @@ public class Electrolyzer extends Machine{
         description = "Splits with electricity. Water into hydrogen (left) and oxygen (right); brine into chlorine (left), hydrogen (right) and sodium hydroxide (front); long water electrolysis into heavy water (front); heavy water into deuterium (left) and oxygen (right); brine into liquid sodium (left) and chlorine (right); alumina into hot aluminium; magnesium from brine; ore minerals leached in sulfuric acid and electrowon (2 metal per ore, with byproducts); scrap in sulfuric acid into copper and lead, leaving spent sulfuric acid. Rotate it to aim the gas outputs.";
         kind = Kind.electric;
         wiki = """
-            Every electrolysis in one machine. Tap it to pick: [accent]water[] (purified water into hydrogen out of the left and oxygen out of the right, 2:1, tier II), [accent]chlor-alkali[] (brine into chlorine left, hydrogen right and sodium hydroxide out of the front, tier II), [accent]Hall-Heroult[] (alumina with petroleum coke anodes into hot aluminium, tier III) [accent]magnesium[] (from brine with hydrochloric acid, tier III), [accent]ore leaching[] (an ore mineral dissolved in sulfuric acid and electrowon: 2 metal per ore, plus byproducts such as cobalt and platinum from pentlandite; of the platinum ores it leaches isoferroplatinum; spent sulfuric acid out, for regeneration; tier III) or [accent]electrowinning[] (scrap dissolved in sulfuric acid plated out as copper and lead, tier II; the spent acid leaves as spent sulfuric acid). [accent]Heavy water[] (long electrolysis of purified water concentrates D2O: a trickle out of the front, hydrogen left, oxygen right, tier III), [accent]deuterium[] (heavy water into deuterium left and oxygen right, tier III) and [accent]sodium[] (brine into liquid sodium left and chlorine right, tier III) feed the fusion and breeder reactors. The output sides turn with the machine; arrows show them while you place it.
+            Every electrolysis in one machine. Tap it to pick: [accent]water[] (purified water into hydrogen out of the left and oxygen out of the right, 2:1, tier II), [accent]chlor-alkali[] (brine into chlorine left, hydrogen right and sodium hydroxide out of the front, tier II), [accent]Hall-Heroult[] (alumina with petroleum coke anodes into hot aluminium, tier III) [accent]magnesium[] (from brine with hydrochloric acid, tier III), [accent]ore leaching[] (an ore mineral dissolved in sulfuric acid and electrowon: 2 metal per ore, plus byproducts such as cobalt and platinum from pentlandite (or, slower and with less nickel, anode slime with gold and palladium in it: [accent]pure refining[]); of the platinum ores it leaches isoferroplatinum; spent sulfuric acid out, for regeneration; tier III) or [accent]electrowinning[] (scrap dissolved in sulfuric acid plated out as copper and lead, tier II; the spent acid leaves as spent sulfuric acid). [accent]Heavy water[] (long electrolysis of purified water concentrates D2O: a trickle out of the front, hydrogen left, oxygen right, tier III), [accent]deuterium[] (heavy water into deuterium left and oxygen right, tier III) and [accent]sodium[] (brine into liquid sodium left and chlorine right, tier III) feed the fusion and breeder reactors. The output sides turn with the machine; arrows show them while you place it.
 
             !warn Each liquid leaves from its own side|Recipes with several liquid outputs send each out of a fixed side, relative to the way the machine faces. Coloured arrows show them while you place it, and the Build examples tab shows every recipe with its pipes on the right sides.
             """;
@@ -64,6 +65,8 @@ public class Electrolyzer extends Machine{
             recipe(3, 90f, ItemStack.empty, with(magnesium, 1)).liquidsIn(brine, 6f / 60f, hydrochloricAcid, 2f / 60f)
                 .liquidsOut(chlorine, 2f / 60f).vented();
             recipe(3, 60f, with(alumina, 2, petroleumCoke, 1), with(hotAluminium, 1)).liquidsOut(carbonDioxide, 1f / 60f).vented();
+            recipe(3, 180f, with(pentlandite, 4), with(nickel, 6, cobalt, 2, anodeSlime, 1)).liquidsIn(sulfuricAcid, 8f / 180f)
+                .liquidsOut(spentSulfuricAcid, 4f / 180f).named(anodeSlime);
             recipe(3, 120f, with(pentlandite, 4), with(nickel, 8, cobalt, 2, platinum, 1)).liquidsIn(sulfuricAcid, 4f / 60f)
                 .liquidsOut(spentSulfuricAcid, 2f / 60f);
             recipe(3, 120f, with(chromite, 4), with(chromium, 8)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 2f / 60f);

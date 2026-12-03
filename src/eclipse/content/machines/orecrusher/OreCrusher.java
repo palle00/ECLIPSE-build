@@ -12,6 +12,7 @@ import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.chromium.Chromium.*;
 import static eclipse.content.materials.aluminium.Aluminium.*;
 import static eclipse.content.materials.cobalt.Cobalt.*;
+import static eclipse.content.materials.gold.Gold.*;
 import static eclipse.content.materials.ironoxide.IronOxide.*;
 import static eclipse.content.materials.copper.Copper.*;
 import static eclipse.content.materials.molybdenum.Molybdenum.*;
@@ -30,7 +31,7 @@ public class OreCrusher extends Machine{
         description = "Crushes scrap into crushed ore and sand, and crushes and sorts ore minerals into their metal (1 metal per ore, the simplest route).";
         kind = Kind.grind;
         wiki = """
-            Two jobs. Scrap: crushed into crushed ore (for the Ore Washer) and sand, on any map (tier I). Ore minerals from the ECLIPSE veins: crushed and sorted into their metal, 1 metal per ore, with no byproducts (tier II). For more metal per ore, use the Flotation Cell (1.5) or leach in the Electrolyzer (2). Of the platinum ores it takes only native platinum, which is already metal. It also sorts red mud into iron oxide and sand (tier I).
+            Two jobs. Scrap: crushed into crushed ore (for the Ore Washer) and sand, on any map (tier I). Ore minerals from the ECLIPSE veins: crushed and sorted into their metal, 1 metal per ore, with no byproducts (tier II). For more metal per ore, use the Flotation Cell (1.5) or leach in the Electrolyzer (2). Of the platinum ores it takes only native platinum, which is already metal; from gold-bearing quartz it frees only the coarse gold (1 gold per 2 ore). It also sorts red mud into iron oxide and sand (tier I).
             """;
     }
 
@@ -49,6 +50,7 @@ public class OreCrusher extends Machine{
             recipe(2, 40f, with(wolframite, 2), with(tungsten, 2));
             recipe(2, 40f, with(molybdenite, 2), with(molybdenum, 2));
             recipe(2, 40f, with(nativePlatinum, 2), with(platinum, 2));
+            recipe(2, 40f, with(goldBearingQuartz, 2), with(gold, 1));
             recipe(1, 60f, with(redMud, 3), with(ironOxide, 1, Items.sand, 1));
             craftEffect = Fx.pulverize;
         }};

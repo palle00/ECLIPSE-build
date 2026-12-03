@@ -10,6 +10,7 @@ import mindustry.content.*;
 import static eclipse.content.augments.AugmentContent.*;
 import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.electronics.Electronics.*;
+import static eclipse.content.materials.gold.Gold.*;
 import static eclipse.content.materials.superalloy.Superalloy.*;
 import static mindustry.type.ItemStack.*;
 
@@ -34,7 +35,7 @@ public class RapidFireController extends ModuleFamily{
             m -> { m.speedBonus = 0.2f; m.fit = turrets; });
         rapidFireController2 = module("rapid-fire-controller-2", ModuleCategory.military, 2, 0.6f, 600f, with(microchip, 6, superalloy, 6, Items.titanium, 15),
             m -> { m.speedBonus = 0.35f; m.fit = turrets; });
-        rapidFireController3 = module("rapid-fire-controller-3", ModuleCategory.military, 3, 1f, 900f, with(microchip, 10, tungstenCarbide, 8, Items.surgeAlloy, 6),
+        rapidFireController3 = module("rapid-fire-controller-3", ModuleCategory.military, 3, 1f, 900f, with(microchip, 10, tungstenCarbide, 8, Items.surgeAlloy, 6, gold, 4),
             m -> { m.speedBonus = 0.5f; m.fit = turrets; });
     }
 
