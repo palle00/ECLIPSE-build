@@ -53,7 +53,7 @@ public class EclipseLogic{
         overclock(b -> b instanceof RecipeCrafter),
         /** Heat the block has or receives. */
         heat(b -> b instanceof HeatProducer || MachineIO.needsHeat(b) || b instanceof HeatConductor || b instanceof AugmentationCoupler
-            || b instanceof CombinedCycleTurbine),
+            || b instanceof CombinedCycleTurbine || b instanceof RecipeCrafter rc && rc.usesHeatOut),
         /** Pressure built up, 0-1. */
         pressure(b -> b instanceof Chemistry.Machine c && c.usesPressure()),
         /** Crafts left before the catalyst in the machine runs out. */
@@ -199,7 +199,7 @@ public class EclipseLogic{
                 return ((RecipeBuild)b).level;
             }
             case heat -> {
-                if(b instanceof RecipeBuild r) return r.heat;
+                if(b instanceof RecipeBuild r) return r.heatOut > 0f ? r.heatOut : r.heat;
                 if(b instanceof HeatCrafterBuild h) return h.heat;
                 return ((HeatBlock)b).heat();
             }

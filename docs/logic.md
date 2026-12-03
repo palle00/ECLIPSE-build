@@ -79,7 +79,8 @@ Reads an ECLIPSE value from a block. A block that doesn't have the value gives `
 | 3 | No power | 10 | Waiting for inputs (automatic recipe) |
 | 4 | Missing input | 11 | Underpowered |
 | 5 | No catalyst | 12 | Heat short |
-| 6 | No heat | | |
+| 6 | No heat | 13 | Venting a toxic gas (working) |
+| | | 14 | Recipe moved to another machine |
 
 > [!IMPORTANT]
 > The numbers are the order of `MachineStatus.Kind`, and players' programs compare against them. Only ever add new

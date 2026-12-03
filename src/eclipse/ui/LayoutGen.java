@@ -185,7 +185,7 @@ public class LayoutGen{
         for(int i = 0; i < j.liqOut.size; i++){
             int dir = j.sides != null && i < j.sides.length ? j.sides[i] : -1;
             if(dir < 0){
-                if(!(j.vented && j.recipe != null)) anySide.add(j.liqOut.get(i));
+                if(!(j.recipe != null && j.recipe.vents(j.liqOut.get(i).liquid))) anySide.add(j.liqOut.get(i));
                 continue;
             }
             Run run = claim(used, b.rotate ? (dir + rotation) % 4 : dir, mid, true, j.liqOut.get(i));
@@ -385,7 +385,7 @@ public class LayoutGen{
     /** True if this recipe makes a hot item that a full line can show (items in, at most 8 heat, a 3x3 machine). */
     public static boolean lineSupported(Block b, @Nullable Recipe r){
         if(!(b instanceof RecipeCrafter) || r == null || b.size != 3 || r.outputs.length == 0 || coolingFor(r.outputs[0].item) == null) return false;
-        if(r.liquidInputs.length > 0 || (r.liquidOutputs.length > 0 && !r.vented) || r.catalyst != null) return false;
+        if(r.liquidInputs.length > 0 || Structs.contains(r.liquidOutputs, o -> !r.vents(o.liquid)) || r.catalyst != null) return false;
         return r.heat <= heaterOutput() * 2f + 0.001f;
     }
 

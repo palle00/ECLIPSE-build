@@ -7,6 +7,7 @@ import eclipse.content.machines.*;
 import mindustry.ctype.*;
 import mindustry.type.*;
 import mindustry.world.*;
+import mindustry.world.blocks.heat.*;
 import mindustry.world.blocks.power.*;
 import mindustry.world.blocks.production.*;
 import mindustry.world.consumers.*;
@@ -31,6 +32,9 @@ public class MachineIO{
     public float seconds, heat, powerUse;
     public @Nullable Item catalyst;
     public int catalystCrafts = 10;
+    /** What the worn-out catalyst leaves as, the optional filter, and the heat sent out while working. */
+    public @Nullable Item spentCatalyst, filter;
+    public float heatOut;
     public boolean vented;
     /** Burns any fuel of a kind (a filter consumer): its inputs are not a fixed list. */
     public boolean anyFuel;
@@ -83,12 +87,12 @@ public class MachineIO{
 
     /** Whether this job makes the item or liquid. */
     public boolean makes(UnlockableContent c){
-        return out.contains(s -> s.item == c) || liqOut.contains(s -> s.liquid == c);
+        return spentCatalyst == c || out.contains(s -> s.item == c) || liqOut.contains(s -> s.liquid == c);
     }
 
-    /** Whether this job takes the item or liquid: as an input, its catalyst or its fuel. */
+    /** Whether this job takes the item or liquid: as an input, its catalyst, its filter or its fuel. */
     public boolean needs(UnlockableContent c){
-        return catalyst == c || in.contains(s -> s.item == c) || liqIn.contains(s -> s.liquid == c)
+        return catalyst == c || filter == c || in.contains(s -> s.item == c) || liqIn.contains(s -> s.liquid == c)
             || (itemFuel != null && c instanceof Item i && itemFuel.get(i)) || (liquidFuel != null && c instanceof Liquid l && liquidFuel.get(l));
     }
 
@@ -144,6 +148,9 @@ public class MachineIO{
         powerUse = r.power();
         catalyst = r.catalyst;
         catalystCrafts = r.craftsPerCatalyst;
+        spentCatalyst = r.spentCatalyst;
+        filter = r.filter;
+        heatOut = r.heatOut;
         vented = r.vented;
         config = RecipeCrafter.configOf(r, 0);
     }
@@ -193,6 +200,8 @@ public class MachineIO{
         if(b instanceof ChemicalReactor cr && cr.catalyst != null){
             catalyst = cr.catalyst;
             catalystCrafts = cr.craftsPerCatalyst;
+            spentCatalyst = cr.spentCatalyst;
         }
+        if(b instanceof HeatProducer hp) heatOut = hp.heatOutput;
     }
 }

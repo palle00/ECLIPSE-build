@@ -9,7 +9,7 @@ import mindustry.type.*;
 
 /**
  * One recipe of a universal machine ({@link RecipeCrafter}): its power tier, time, inputs and outputs, and the optional
- * liquids, heat, catalyst, pressure and output sides, set with the builder methods.
+ * liquids, heat, heat output, catalyst, filter, pressure and output sides, set with the builder methods.
  */
 public class Recipe{
     public final int tier;
@@ -22,13 +22,23 @@ public class Recipe{
     public float heat;
     /** Side each liquid output leaves from (0 front, 1 left, 2 back, 3 right; -1 any), by output index. */
     public int[] liquidSides = {};
+    /** Heat sent out of the machine's front while the recipe runs (0: none). Unused heat is lost. */
+    public float heatOut;
     /** An item that must be in the machine and is used up once every {@link #craftsPerCatalyst} crafts. */
     public @Nullable Item catalyst;
     public int craftsPerCatalyst = 10;
+    /** What a worn-out catalyst leaves the machine as (null: nothing). */
+    public @Nullable Item spentCatalyst;
+    /** An optional item that makes the recipe {@link #filterBoost} times faster while it is in the machine, used up once every {@link #craftsPerFilter} crafts. */
+    public @Nullable Item filter;
+    public int craftsPerFilter = 10;
+    public float filterBoost = 1f;
     /** Operating pressure (fraction of maximum) to reach with power before the recipe runs; 0: none. */
     public float pressure;
     /** Liquid outputs are vented when nothing takes them (exhaust gases), instead of stopping the machine. */
     public boolean vented;
+    /** Single liquid outputs vented that way (see {@link #vented(Liquid...)}); the others still stop the machine when full. */
+    public Liquid[] ventedLiquids = {};
     /** Names the recipe instead of its first output (see {@link #named}). */
     public @Nullable UnlockableContent name;
 
@@ -44,7 +54,8 @@ public class Recipe{
     public String summary(){
         return Core.bundle.format("eclipse-recipe.tier", RecipeCrafter.roman(tier), Strings.autoFixed(power() * 60f, 1))
             + (heat > 0f ? ", " + Core.bundle.format("eclipse-recipe.heat", Strings.autoFixed(heat, 1)) : "")
-            + (pressure > 0f ? ", " + Core.bundle.format("eclipse-recipe.pressure", (int)(pressure * 100)) : "");
+            + (pressure > 0f ? ", " + Core.bundle.format("eclipse-recipe.pressure", (int)(pressure * 100)) : "")
+            + (heatOut > 0f ? ", " + Core.bundle.format("eclipse-recipe.heat-out", Strings.autoFixed(heatOut, 1)) : "");
     }
 
     /** Needs one {@code item} in the machine, used up once every {@code crafts} crafts. */
@@ -54,10 +65,41 @@ public class Recipe{
         return this;
     }
 
+    /** As {@link #catalyst(Item, int)}; the worn-out catalyst leaves as {@code spent}, to be regenerated or recycled. */
+    public Recipe catalyst(Item item, int crafts, Item spent){
+        spentCatalyst = spent;
+        return catalyst(item, crafts);
+    }
+
+    /** Runs {@code boost} times faster while {@code item} is in the machine, using one up every {@code crafts} crafts; runs normally without it. */
+    public Recipe filter(Item item, int crafts, float boost){
+        filter = item;
+        craftsPerFilter = crafts;
+        filterBoost = boost;
+        return this;
+    }
+
+    /** Sends this much heat out of the machine's front while it runs, as a heater does. */
+    public Recipe heatOut(float amount){
+        heatOut = amount;
+        return this;
+    }
+
     /** The liquid outputs are exhaust: vented when nothing takes them, so they never stop the machine. */
     public Recipe vented(){
         vented = true;
         return this;
+    }
+
+    /** Only these liquid outputs are vented when nothing takes them (a toxic byproduct beside a product that must be collected). */
+    public Recipe vented(Liquid... liquids){
+        ventedLiquids = liquids;
+        return this;
+    }
+
+    /** Whether this output is vented when full instead of stopping the machine. */
+    public boolean vents(Liquid liquid){
+        return vented || Structs.contains(ventedLiquids, liquid);
     }
 
     /** Names the recipe by this content (usually its input) when two recipes of the machine share a first output. */
@@ -130,14 +172,14 @@ public class Recipe{
         return RecipeCrafter.tierPower[tier];
     }
 
-    /** Whether this recipe makes the item or liquid. */
+    /** Whether this recipe makes the item or liquid (a spent catalyst counts). */
     public boolean makes(UnlockableContent c){
-        return Structs.contains(outputs, s -> s.item == c) || Structs.contains(liquidOutputs, s -> s.liquid == c);
+        return spentCatalyst == c || Structs.contains(outputs, s -> s.item == c) || Structs.contains(liquidOutputs, s -> s.liquid == c);
     }
 
-    /** Whether this recipe takes the item or liquid: as an input, or as its catalyst. */
+    /** Whether this recipe takes the item or liquid: as an input, its catalyst or its filter. */
     public boolean needs(UnlockableContent c){
-        return catalyst == c || Structs.contains(inputs, s -> s.item == c) || Structs.contains(liquidInputs, s -> s.liquid == c);
+        return catalyst == c || filter == c || Structs.contains(inputs, s -> s.item == c) || Structs.contains(liquidInputs, s -> s.liquid == c);
     }
 
     public boolean uses(Item item){

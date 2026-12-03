@@ -2,6 +2,7 @@ package eclipse.content.machines;
 
 import arc.*;
 import arc.graphics.g2d.*;
+import arc.math.*;
 import arc.scene.style.*;
 import arc.scene.ui.*;
 import arc.scene.ui.layout.*;
@@ -14,6 +15,7 @@ import mindustry.gen.*;
 import mindustry.logic.*;
 import mindustry.type.*;
 import mindustry.ui.*;
+import mindustry.world.*;
 import mindustry.world.blocks.heat.*;
 import mindustry.world.blocks.production.*;
 import mindustry.world.consumers.*;
@@ -48,9 +50,13 @@ import static mindustry.Vars.*;
  * </pre>
  * A full liquid output stops the machine (waste must be removed), like the other ECLIPSE chemistry.
  * Heat: {@code .heat(8f)} on a recipe makes it need that much heat from adjacent heaters; below it the machine stops.
+ * {@code .heatOut(4f)} makes a recipe give heat out of the machine's front while it runs, like a heater; unused heat is lost.
  * Liquid-only recipes pass {@code ItemStack.empty} and are named by their first liquid output. {@code .sides(1, 3, 0)} sends
  * each liquid output out of a fixed side (1 left, 3 right, 0 front, relative to the machine's rotation).
- * Catalysts: {@code .catalyst(platinum, 60)} needs one platinum in the machine, used up every 60 crafts.
+ * Catalysts: {@code .catalyst(platinum, 60)} needs one platinum in the machine, used up every 60 crafts;
+ * {@code .catalyst(platinum, 60, spentPlatinum)} leaves the worn-out one as spent platinum.
+ * Filters: {@code .filter(ironOxide, 30, 1.5f)} runs 1.5x as fast while iron oxide is in the machine, using one every 30
+ * crafts; without it the recipe runs normally. {@code .vented(hydrogenSulfide)} vents just that output when nothing takes it.
  * Pressure: {@code .pressure(0.8f)} must pressurize (with power) to 80% before it runs; it loses pressure while idle.
  *
  * {@link #autoSelect}: with no recipe chosen, the machine runs whichever recipe its inputs complete, so a mixed belt never
@@ -76,6 +82,15 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
     public float pressurizeSpeed = 1f / 300f, depressurizeSpeed = 1f / 600f;
     /** The block was a {@link ChemicalReactor} in ECLIPSE 1.1 and earlier: its saves (revision 1) load into the first recipe. */
     public boolean wasChemicalReactor;
+    /** Some recipe gives heat out of the front (set in init). */
+    public boolean usesHeatOut;
+    /** How fast the heat output follows the recipe, per tick, as a fraction of its full value. */
+    public float heatOutWarmup = 0.02f;
+    /**
+     * Recipes that moved to another machine, by product name: a saved or pasted configuration that names one clears this
+     * machine's recipe, and its status says where the recipe went.
+     */
+    public final ObjectMap<String, Block> movedRecipes = new ObjectMap<>();
 
     public RecipeCrafter(String name){
         super(name);
@@ -89,10 +104,10 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         consumePowerDynamic((RecipeBuild b) -> b.powerUse());
 
         //logic: pick by output item, keep the overclock level
-        config(Item.class, (RecipeBuild b, Item item) -> b.select(recipeFor(item), b.level));
-        config(Liquid.class, (RecipeBuild b, Liquid liquid) -> b.select(recipeFor(liquid), b.level));
+        config(Item.class, (RecipeBuild b, Item item) -> b.pick(recipeFor(item), b.level, item));
+        config(Liquid.class, (RecipeBuild b, Liquid liquid) -> b.pick(recipeFor(liquid), b.level, liquid));
         //the recipe menu, schematics and copying: recipe and overclock together (see configOf)
-        config(String.class, (RecipeBuild b, String v) -> b.select(recipeOf(v), levelOf(v)));
+        config(String.class, (RecipeBuild b, String v) -> b.pick(recipeOf(v), levelOf(v), v));
         //schematics saved by ECLIPSE 1.0.1 and earlier: recipe by list position, overclock in the bits above it
         config(Integer.class, (RecipeBuild b, Integer v) -> b.select(recipeOf(v), v >> 8));
         configClear((RecipeBuild b) -> b.select(null, 0));
@@ -109,12 +124,24 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         return output == null ? null : recipes.find(r -> r.output() == output);
     }
 
+    /** Notes that the recipe named by {@code product} now lives in {@code machine} (see {@link #movedRecipes}). */
+    public void moved(UnlockableContent product, Block machine){
+        movedRecipes.put(product.name, machine);
+    }
+
+    /** The machine a recipe of this one moved to, by the configuration or product that named it, or null. */
+    public @Nullable Block movedTo(@Nullable Object config){
+        if(config instanceof String s) return movedRecipes.get(s.substring(s.indexOf(':') + 1));
+        if(config instanceof UnlockableContent c) return movedRecipes.get(c.name);
+        return null;
+    }
+
     public boolean usesItem(Item item){
         return recipes.contains(r -> r.uses(item));
     }
 
     public boolean catalyzes(Item item){
-        return recipes.contains(r -> r.catalyst == item);
+        return recipes.contains(r -> r.catalyst == item || r.filter == item);
     }
 
     public boolean usesLiquid(Liquid liquid){
@@ -183,6 +210,7 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         for(Recipe r : recipes){
             if(r.outputs.length == 0 && r.liquidOutputs.length == 0) throw new IllegalStateException(name + " has a recipe without outputs");
             if(!names.add(r.output().name)) throw new IllegalStateException(name + " has two recipes for " + r.output().name);
+            if(r.heat > 0f && r.heatOut > 0f) throw new IllegalStateException(name + ": a recipe can't both need heat and give it out (" + r.output().name + ")");
             for(ItemStack s : r.outputs) if(!outs.contains(o -> o.item == s.item)) outs.add(s);
             for(ItemStack s : r.inputs) itemCapacity = Math.max(itemCapacity, s.amount * 2);
             for(ItemStack s : r.outputs) itemCapacity = Math.max(itemCapacity, s.amount * 2);
@@ -192,8 +220,9 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         usesHeat = recipes.contains(r -> r.heat > 0f);
         usesCatalyst = recipes.contains(r -> r.catalyst != null);
         usesPressure = recipes.contains(r -> r.pressure > 0f);
-        //fixed liquid output sides turn with the machine (the sprite stays put)
-        if(recipes.contains(r -> r.liquidSides.length > 0)){
+        usesHeatOut = recipes.contains(r -> r.heatOut > 0f);
+        //fixed liquid output sides and the heat outlet turn with the machine (the sprite stays put)
+        if(recipes.contains(r -> r.liquidSides.length > 0) || usesHeatOut){
             rotate = true;
             rotateDraw = false;
         }
@@ -261,6 +290,15 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
                 c.add("[lightgray]" + Core.bundle.get("eclipse-recipe.catalyst") + " ");
                 c.image(r.catalyst.uiIcon).size(20f);
                 c.add(" [lightgray]" + Core.bundle.format("eclipse-recipe.catalyst-life", r.catalyst.localizedName, r.craftsPerCatalyst));
+                if(r.spentCatalyst != null) c.add(" [lightgray]" + Core.bundle.format("eclipse-recipe.catalyst-spent", r.spentCatalyst.localizedName));
+            }).left();
+        }
+        if(r.filter != null){
+            t.row();
+            t.table(c -> {
+                c.add("[lightgray]" + Core.bundle.get("eclipse-recipe.filter") + " ");
+                c.image(r.filter.uiIcon).size(20f);
+                c.add(" [lightgray]" + Core.bundle.format("eclipse-recipe.filter-info", r.filter.localizedName, Strings.autoFixed(r.filterBoost, 2), r.craftsPerFilter));
             }).left();
         }
         return t;
@@ -280,7 +318,7 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         if(usesCatalyst) addBar("eclipse-catalyst", Chemistry::catalystBar);
     }
 
-    public class RecipeBuild extends GenericCrafterBuild implements HeatConsumer, Chemistry.Build{
+    public class RecipeBuild extends GenericCrafterBuild implements HeatConsumer, HeatBlock, Chemistry.Build{
         /** The recipe the player chose (null: none, or automatic on autoSelect machines). */
         public @Nullable Recipe fixed;
         /** The recipe running now: the chosen one, or the one picked automatically. */
@@ -292,9 +330,15 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         /** Heat arriving from adjacent heaters, per side and in total. */
         public float[] sideHeat = new float[4];
         public float heat;
-        /** Current pressure (fraction of maximum) and crafts done on the current catalyst. */
+        /** Heat given out of the front now (recipes with {@code heatOut}). */
+        public float heatOut;
+        /** Current pressure (fraction of maximum), crafts done on the current catalyst and on the current filter. */
         public float pressure;
-        public int catalystUses;
+        public int catalystUses, filterUses;
+        /** The toxic gas a vented output is spilling right now (leak feedback), or null. */
+        public @Nullable Liquid leaking;
+        /** The machine this one's saved recipe moved to, if it moved; cleared when a recipe is chosen. */
+        public @Nullable Block movedTo;
         /** The recipe menu: showing the grid of recipes (else the chosen one), and the recipe it shows in full. */
         boolean picking;
         @Nullable Recipe shownRecipe;
@@ -336,7 +380,22 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         }
 
         boolean wanted(Item item){
-            return auto() ? usesItem(item) || catalyzes(item) : recipe != null && (recipe.uses(item) || recipe.catalyst == item);
+            return auto() ? usesItem(item) || catalyzes(item) : recipe != null && (recipe.uses(item) || recipe.catalyst == item || recipe.filter == item);
+        }
+
+        /** The running recipe's filter is in the machine. */
+        public boolean filtered(){
+            return recipe != null && recipe.filter != null && items.has(recipe.filter);
+        }
+
+        @Override
+        public float heat(){
+            return heatOut;
+        }
+
+        @Override
+        public float heatFrac(){
+            return recipe == null || recipe.heatOut <= 0f ? 0f : heatOut / recipe.heatOut;
         }
 
         @Override
@@ -354,8 +413,15 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
             return recipe != null && recipe.heat > 0f && heat < recipe.heat - 0.001f && !cheating();
         }
 
+        /** {@link #select}, noting where the recipe went when {@code named} names one that moved to another machine. */
+        public void pick(@Nullable Recipe r, int lvl, Object named){
+            select(r, lvl);
+            if(r == null) movedTo = movedTo(named);
+        }
+
         public void select(@Nullable Recipe r, int lvl){
             fixed = r;
+            movedTo = null;
             level = Math.max(0, Math.min(lvl, overclockSpeed.length - 1));
             activate(r);
         }
@@ -408,14 +474,15 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
 
         @Override
         public float efficiencyScale(){
-            return underpowered() || heatShort() || pressurizing() ? 0f : super.efficiencyScale();
+            if(underpowered() || heatShort() || pressurizing()) return 0f;
+            return super.efficiencyScale() * (filtered() ? recipe.filterBoost : 1f);
         }
 
         @Override
         public boolean shouldConsume(){
             if(recipe == null || !enabled || catalystMissing()) return false;
             for(ItemStack out : recipe.outputs) if(items.get(out.item) + out.amount > itemCapacity) return false;
-            if(!recipe.vented) for(LiquidStack out : recipe.liquidOutputs) if(liquids.get(out.liquid) >= liquidCapacity - 0.001f) return false;
+            for(LiquidStack out : recipe.liquidOutputs) if(!recipe.vents(out.liquid) && liquids.get(out.liquid) >= liquidCapacity - 0.001f) return false;
             return true;
         }
 
@@ -430,12 +497,20 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
                 if(next != null) activate(next);
             }
             super.updateTile();
+            if(usesHeatOut){
+                float target = recipe == null ? 0f : recipe.heatOut * Math.min(efficiency, 1f);
+                heatOut = Mathf.approachDelta(heatOut, target, heatOutWarmup * Math.max(target, heatOut));
+            }
+            leaking = null;
             if(recipe == null) return;
             if(efficiency > 0f){
                 float scale = edelta() * overclockSpeed[overclock];
                 for(LiquidStack out : recipe.liquidOutputs){
-                    handleLiquid(this, out.liquid, Math.min(out.amount * scale, liquidCapacity - liquids.get(out.liquid)));
+                    float room = liquidCapacity - liquids.get(out.liquid);
+                    if(room < out.amount * scale && recipe.vents(out.liquid) && Chemistry.toxic(out.liquid)) leaking = out.liquid;
+                    handleLiquid(this, out.liquid, Math.min(out.amount * scale, room));
                 }
+                if(leaking != null) Chemistry.leak(this, leaking);
             }
             for(int i = 0; i < recipe.liquidOutputs.length; i++) dumpLiquid(recipe.liquidOutputs[i].liquid, 2f, recipe.sideOf(i));
             //liquid left from a previous recipe leaves too
@@ -474,7 +549,11 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         public void craft(){
             if(recipe == null) return;
             consume();
-            if(recipe.catalyst != null && items.has(recipe.catalyst)) catalystUses = Chemistry.useCatalyst(this, recipe.catalyst, catalystUses, recipe.craftsPerCatalyst);
+            if(recipe.catalyst != null && items.has(recipe.catalyst)) catalystUses = Chemistry.useCatalyst(this, recipe.catalyst, recipe.spentCatalyst, catalystUses, recipe.craftsPerCatalyst);
+            if(filtered() && ++filterUses >= recipe.craftsPerFilter){
+                items.remove(recipe.filter, 1);
+                filterUses = 0;
+            }
             for(ItemStack out : recipe.outputs) for(int i = 0; i < out.amount; i++) offload(out.item);
             if(wasVisible) craftEffect.at(x, y);
             progress %= 1f;
@@ -622,7 +701,7 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
 
         @Override
         public double sense(LAccess sensor){
-            if(sensor == LAccess.heat) return heat;
+            if(sensor == LAccess.heat) return usesHeatOut && heatOut > 0f ? heatOut : heat;
             return super.sense(sensor);
         }
 
@@ -640,7 +719,7 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
 
         @Override
         public byte version(){
-            return 3;
+            return 4;
         }
 
         @Override
@@ -651,6 +730,7 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
             write.b(level);
             write.f(pressure);
             write.i(catalystUses);
+            write.i(filterUses);
         }
 
         @Override
@@ -667,12 +747,15 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
                 boolean liquid = revision >= 2 && read.b() == 1;
                 int lvl = read.b();
                 float saved = progress; //selecting resets progress; a loaded machine keeps it
-                select(id < 0 ? null : recipeFor(liquid ? content.liquid(id) : content.item(id)), lvl);
+                UnlockableContent product = id < 0 ? null : liquid ? content.liquid(id) : content.item(id);
+                select(recipeFor(product), lvl);
+                if(fixed == null) movedTo = movedTo(product);
                 progress = saved;
                 if(revision >= 3){
                     pressure = read.f();
                     catalystUses = read.i();
                 }
+                if(revision >= 4) filterUses = read.i();
             }else{
                 //saved as a GenericCrafter (gear press, ore crusher before 1.0): keep making the old product
                 float saved = progress;

@@ -1,6 +1,7 @@
 package eclipse.content.materials.acids;
 
 import arc.graphics.*;
+import eclipse.content.machines.*;
 import eclipse.content.materials.*;
 import eclipse.content.materials.nitrogenchemistry.*;
 import eclipse.content.materials.nuclear.*;
@@ -83,6 +84,8 @@ public class Acids extends MaterialFamily{
             effect = StatusEffects.corroded;
             coolant = false;
         }};
+
+        Chemistry.toxic(chlorine);
     }
 
     @Override

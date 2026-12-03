@@ -531,10 +531,12 @@ public class AugmentationCoupler extends Block{
             Effects e = Augmentation.effects(target);
             //power optimizer refund, only when sharing the machine's grid
             if(target.power != null && target.power.graph == power.graph) out += targetUsage() * e.powerReduction;
-            //thermal recovery: from a heat producer's heat, or from a hot machine while it runs
+            //thermal recovery: from a heat producer's (or a heat-giving recipe's) heat, or from a hot machine while it runs
             if(e.thermalRecovery > 0f){
                 if(target instanceof HeatProducer.HeatProducerBuild hp){
                     out += hp.heat * e.thermalRecovery * heatToPower;
+                }else if(target instanceof RecipeCrafter.RecipeBuild rb && rb.heatOut > 0f){
+                    out += rb.heatOut * e.thermalRecovery * heatToPower;
                 }else if(target.efficiency > 0f){
                     out += e.thermalRecovery * hotMachinePower;
                 }

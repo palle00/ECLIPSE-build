@@ -72,10 +72,15 @@ public class EclipseSettings{
         deployIntro = toggle(DeploymentIntro.setting, "visuals"),
         darkness = percent("eclipse-darkness", "visuals"),
         terrainParticles = toggle("eclipse-terrain-particles", "visuals"),
-        machineSounds = percent("eclipse-machine-sounds", "sound");
+        machineSounds = percent("eclipse-machine-sounds", "sound"),
+        leakSound = toggle("eclipse-leak-sound", "sound", 0);
 
     static Setting toggle(String key, String section){
-        Setting s = new Setting(key, section, Kind.toggle, 1);
+        return toggle(key, section, 1);
+    }
+
+    static Setting toggle(String key, String section, int def){
+        Setting s = new Setting(key, section, Kind.toggle, def);
         all.add(s);
         return s;
     }

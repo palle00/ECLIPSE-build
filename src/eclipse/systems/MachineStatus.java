@@ -28,7 +28,11 @@ import static mindustry.Vars.*;
  * stall on a full waste output, missing heat, a missing catalyst or pressure.
  */
 public class MachineStatus{
-    public enum Kind{working, disabled, outputFull, noPower, missing, noCatalyst, noHeat, pressurizing, lowHeat, noRecipe, autoWaiting, underpowered, heatShort}
+    public enum Kind{working, disabled, outputFull, noPower, missing, noCatalyst, noHeat, pressurizing, lowHeat, noRecipe, autoWaiting, underpowered, heatShort,
+        /** Working, but a toxic byproduct is vented because nothing takes it. */
+        venting,
+        /** No recipe: the saved one moved to another machine ({@link Status#block}). */
+        moved}
 
     public static class Status{
         public Kind kind = Kind.working;
@@ -37,6 +41,10 @@ public class MachineStatus{
         public float value;
         /** Power per second needed (underpowered). */
         public float need;
+        /** The machine a recipe moved to (moved). */
+        public @Nullable Block block;
+        /** Crafts' worth of filter left while working (0: no filter in use). */
+        public int filterLeft;
 
         /** A copy of another status (the wiki keeps why a machine stopped after the machine moves on). */
         public Status copy(Status o){
@@ -44,6 +52,8 @@ public class MachineStatus{
             content = o.content;
             value = o.value;
             need = o.need;
+            block = o.block;
+            filterLeft = o.filterLeft;
             return this;
         }
 
@@ -55,13 +65,14 @@ public class MachineStatus{
         }
 
         public boolean problem(){
-            return kind != Kind.working && kind != Kind.lowHeat && kind != Kind.pressurizing;
+            return kind != Kind.working && kind != Kind.lowHeat && kind != Kind.pressurizing && kind != Kind.venting;
         }
 
         public String text(){
             String name = content == null ? "" : content.localizedName;
             return switch(kind){
-                case working -> Core.bundle.get("eclipse-status.working");
+                case working -> filterLeft > 0 ? Core.bundle.get("eclipse-status.working") + " · " + Core.bundle.format("eclipse-status.filter", filterLeft)
+                    : Core.bundle.get("eclipse-status.working");
                 case disabled -> Core.bundle.get("eclipse-status.disabled");
                 case outputFull -> Core.bundle.format("eclipse-status.output-full", name);
                 case noPower -> Core.bundle.get("eclipse-status.no-power");
@@ -74,6 +85,8 @@ public class MachineStatus{
                 case autoWaiting -> Core.bundle.get("eclipse-status.auto-waiting");
                 case heatShort -> Core.bundle.format("eclipse-status.heat-short", Strings.autoFixed(value, 1), Strings.autoFixed(need, 1));
                 case underpowered -> Core.bundle.format("eclipse-status.underpowered", Strings.autoFixed(need, 1), (int)(value * 100));
+                case venting -> Core.bundle.format("eclipse-status.venting", name);
+                case moved -> Core.bundle.format("eclipse-status.moved", block == null ? "" : block.localizedName);
             };
         }
 
@@ -91,6 +104,8 @@ public class MachineStatus{
     public static Status of(Building b, Status s){
         s.set(Kind.working, null, 0f);
         s.need = 0f;
+        s.block = null;
+        s.filterLeft = 0;
         if(!b.enabled) return s.set(Kind.disabled, null, 0f);
         if(outputBlocked(b, s) != null) return s;
 
@@ -108,10 +123,14 @@ public class MachineStatus{
     static @Nullable Status outputBlocked(Building b, Status s){
         //universal machines: a recipe must be chosen, and only its own outputs can block it
         if(b instanceof RecipeBuild r){
+            if(r.recipe == null && r.movedTo != null){
+                s.block = r.movedTo;
+                return s.set(Kind.moved, null, 0f);
+            }
             if(r.recipe == null) return s.set(r.auto() ? Kind.autoWaiting : Kind.noRecipe, null, 0f);
             for(ItemStack out : r.recipe.outputs) if(b.items.get(out.item) + out.amount > b.block.itemCapacity) return s.set(Kind.outputFull, out.item, 0f);
-            if(!r.recipe.vented) for(LiquidStack out : r.recipe.liquidOutputs){
-                if(b.liquids.get(out.liquid) >= b.block.liquidCapacity - 0.001f) return s.set(Kind.outputFull, out.liquid, 0f);
+            for(LiquidStack out : r.recipe.liquidOutputs){
+                if(!r.recipe.vents(out.liquid) && b.liquids.get(out.liquid) >= b.block.liquidCapacity - 0.001f) return s.set(Kind.outputFull, out.liquid, 0f);
             }
         }
 
@@ -159,6 +178,11 @@ public class MachineStatus{
             float need = h.heatRequirement();
             if(need > 0f && h.heat <= 0.001f) return s.set(Kind.noHeat, null, need);
             if(need > 0f && h.heat < need) return s.set(Kind.lowHeat, null, h.heat / need);
+        }
+
+        if(b instanceof RecipeBuild r){
+            if(r.leaking != null) return s.set(Kind.venting, r.leaking, 0f);
+            if(r.filtered()) s.filterLeft = Math.max(b.items.get(r.recipe.filter) * r.recipe.craftsPerFilter - r.filterUses, 0);
         }
         return s;
     }

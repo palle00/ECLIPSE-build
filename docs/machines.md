@@ -150,13 +150,26 @@ Optional parts, chained after `recipe(...)`:
 | `.liquidsOut(waste, 1f / 60f)` | Liquid outputs, per tick. |
 | `.sides(1, 3)` | Each liquid output leaves from a fixed side, in output order: 0 front, 1 left, 2 back, 3 right, relative to the machine's rotation. |
 | `.vented()` | The liquid outputs are exhaust: vented when nothing takes them, so they never stop the machine. |
+| `.vented(hydrogenSulfide)` | Only these outputs vent; the others still stop the machine when full. A toxic gas that vents shows leak feedback. |
 | `.heat(8f)` | Needs that much heat from adjacent heaters; stops below it. |
+| `.heatOut(4f)` | Gives that much heat out of the machine's front while it runs, like a heater. Unused heat is lost; it never stops the machine. Can't be combined with `.heat()`. |
 | `.catalyst(platinum, 60)` | Needs one platinum in the machine, used up every 60 crafts. |
+| `.catalyst(platinum, 60, spentPlatinum)` | The same, and the worn-out catalyst leaves the machine as spent platinum. |
+| `.filter(ironOxide, 30, 1.5f)` | Optional: while iron oxide is in the machine the recipe runs 1.5x as fast, using one every 30 crafts. Without it, normal speed. |
 | `.pressure(0.8f)` | Builds up 80% pressure with power before it runs; loses it slowly while idle. |
 | `.named(cooperite)` | Names the recipe by other content (usually its input) when two recipes share a first output: the Platinum Refinery dissolves three ores into the same acid. |
 
 > [!WARNING]
-> A full liquid output stops the machine, unless the recipe is `.vented()`. Every waste liquid needs somewhere to go.
+> A full liquid output stops the machine, unless the recipe is `.vented()` or vents that output. Every waste liquid needs
+> somewhere to go.
+
+### Moving a recipe to another machine
+
+When an update moves a recipe (the Chemical Reactor's gas recipes went to the Absorption Tower), note it on the old
+machine with `oldMachine.moved(product, newMachine)` in the new machine's `create()`. A save or schematic that still
+names the recipe on the old machine then clears it there, and the status line says "This recipe moved to the Absorption
+Tower". A recipe keeps its name (its product, or its `.named(...)` content) when it moves, so schematics re-pointed at
+the new machine still find it.
 
 A recipe appears in the recipe menu once all its ingredients are unlocked (always, outside the campaign).
 
@@ -225,6 +238,10 @@ The shared mechanics are in `Chemistry`, used by `ChemicalReactor` (fixed machin
 | Catalyst | An item that must be in the machine, used up once every `craftsPerCatalyst` crafts. Counted, never random, so the server and clients agree. | Catalyst Optimizer: lasts longer |
 | Pressure | Built up with power while the machine wants to run (`pressurizeSpeed`, 1/300 per tick), lost while idle (`depressurizeSpeed`, 1/600). | Pressure Stabilizer: faster both ways |
 | Waste | A full waste output stops the machine. | Waste Recovery: turns part of the waste back into the acid the machine consumes |
+| Spent catalyst | A catalyst named with a spent item leaves as that item when it wears out, to be regenerated or recycled. | |
+| Filter | An optional item that speeds a recipe up while it lasts. | |
+| Heat output | `heatOut` recipes are heat sources for Heat Exchangers, Thermal Storage and boilers; the logic `heat` field reads it. | Thermal Recovery: power from the heat |
+| Leaks | `Chemistry.toxic(gas)` marks a gas; when a machine vents it, coloured puffs rise and the status says "Venting …". The Leak sound setting adds a quiet hiss. | |
 
 `ChemicalReactor` fields for a fixed machine: `catalyst`, `craftsPerCatalyst` (10), `catalystOptional` with
 `catalystBoost` (runs without the catalyst, faster with it), and `pressureRequired` (0 turns pressure off).
@@ -255,8 +272,9 @@ flowchart TD
     D -- yes --> W["Working"]
 ```
 
-The same status feeds the stall marks, the production panel and the logic `status` field. The Machine status line
-setting hides the bar.
+Two more lines never stop a machine: "Venting …" (a toxic gas leaks because nothing takes it) and "This recipe
+moved to …". A working machine with a filter shows how many crafts it has left. The same status feeds the stall marks,
+the production panel and the logic `status` field. The Machine status line setting hides the bar.
 
 ## Animations
 

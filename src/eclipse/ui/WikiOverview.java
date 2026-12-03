@@ -72,9 +72,9 @@ class WikiOverview{
         return switch(k){
             case noHeat, lowHeat, heatShort -> "heat";
             case noPower, underpowered -> "power";
-            case noCatalyst, pressurizing -> "chemistry";
+            case noCatalyst, pressurizing, venting -> "chemistry";
             case outputFull, missing -> "logistics";
-            case noRecipe, autoWaiting -> "industry";
+            case noRecipe, autoWaiting, moved -> "industry";
             default -> null;
         };
     }

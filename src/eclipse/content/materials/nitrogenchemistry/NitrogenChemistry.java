@@ -1,6 +1,7 @@
 package eclipse.content.materials.nitrogenchemistry;
 
 import arc.graphics.*;
+import eclipse.content.machines.*;
 import eclipse.content.materials.*;
 import eclipse.content.materials.petrochemicals.*;
 import eclipse.content.materials.water.*;
@@ -67,6 +68,8 @@ public class NitrogenChemistry extends MaterialFamily{
         ammoniumChloride = new Item("ammonium-chloride", Color.valueOf("eceee8")){{
             cost = 0.8f;
         }};
+
+        Chemistry.toxic(nitrogenDioxide);
     }
 
     @Override
