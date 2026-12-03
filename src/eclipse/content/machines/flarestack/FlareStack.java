@@ -10,6 +10,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.acids.Acids.*;
 import static eclipse.content.materials.petrochemicals.Petrochemicals.*;
 import static mindustry.type.ItemStack.*;
 
@@ -18,10 +19,10 @@ public class FlareStack extends Machine{
 
     public FlareStack(){
         name = "Flare Stack";
-        description = "Burns whatever combustible gas reaches it: hydrogen, methane, ethylene or propylene. Makes nothing; its exhaust is vented.";
+        description = "Burns whatever combustible gas reaches it: hydrogen, methane, ethylene, propylene or hydrogen sulfide. Makes nothing; its exhaust is vented (hydrogen sulfide burns to sulfur dioxide, which you can collect).";
         kind = Kind.combustion;
         wiki = """
-            The safety valve of a chemical plant: it burns the combustible gases you have no use for, so the machine making them never stops on a full output. It takes [accent]hydrogen[], [accent]methane[], [accent]ethylene[] and [accent]propylene[], whichever arrives (12 per second), and vents the exhaust.
+            The safety valve of a chemical plant: it burns the combustible gases you have no use for, so the machine making them never stops on a full output. It takes [accent]hydrogen[], [accent]methane[], [accent]ethylene[], [accent]propylene[] and [accent]hydrogen sulfide[], whichever arrives (12 per second), and vents the exhaust. Hydrogen sulfide burns into sulfur dioxide: pipe it to an Absorption Tower, or it leaks.
 
             It only burns what burns. Chlorine, nitrogen dioxide, sulfur dioxide and hydrogen chloride go to the Absorption Tower instead.
 
@@ -41,6 +42,7 @@ public class FlareStack extends Machine{
             recipe(1, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(methane, 12f / 60f).liquidsOut(flueGas, 12f / 60f).vented().named(methane);
             recipe(1, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(ethylene, 12f / 60f).liquidsOut(flueGas, 18f / 60f).vented().named(ethylene);
             recipe(1, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(propylene, 12f / 60f).liquidsOut(flueGas, 24f / 60f).vented().named(propylene);
+            recipe(1, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(hydrogenSulfide, 12f / 60f).liquidsOut(sulfurDioxide, 12f / 60f).vented(sulfurDioxide).named(hydrogenSulfide);
             drawer = new DrawMulti(new DrawDefault(),
                 new DrawGlowRegion("-flame"){{ color = EclipsePal.heatGlow; alpha = 0.95f; glowScale = 3f; glowIntensity = 0.6f; }});
         }};

@@ -69,7 +69,7 @@ public class NitrogenChemistry extends MaterialFamily{
             cost = 0.8f;
         }};
 
-        Chemistry.toxic(nitrogenDioxide);
+        Chemistry.markToxic(nitrogenDioxide);
     }
 
     @Override

@@ -34,7 +34,7 @@ public class Chemistry{
         Draw.reset();
     });
 
-    public static void toxic(Liquid... gases){
+    public static void markToxic(Liquid... gases){
         toxicGases.addAll(gases);
     }
 

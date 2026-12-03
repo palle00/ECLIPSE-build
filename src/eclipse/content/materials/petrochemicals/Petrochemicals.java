@@ -1,6 +1,7 @@
 package eclipse.content.materials.petrochemicals;
 
 import arc.graphics.*;
+import eclipse.content.machines.*;
 import eclipse.defs.*;
 import mindustry.content.*;
 import mindustry.type.*;
@@ -8,12 +9,12 @@ import mindustry.type.*;
 /** Oil refining and the C1-C3 chemistry: fuels, olefins, methanol, sulfur and coke, and the flue gas they leave. */
 public class Petrochemicals extends MaterialFamily{
     public static Item sulfur, petroleumCoke;
-    public static Liquid methane, naphtha, diesel, ethylene, propylene, acrylonitrile, methanol, flueGas, carbonDioxide;
+    public static Liquid methane, hydrogenSulfide, naphtha, diesel, ethylene, propylene, acrylonitrile, methanol, flueGas, carbonDioxide;
 
     public Petrochemicals(){
         text("sulfur", "Sulfur",
             "Recovered from crude oil during distillation. Burned with oxygen to make sulfuric acid. Also caustic shells for Hail and Ripple that etch enemy armour.", """
-            Sulfur is a byproduct of refining: the Distillation Column recovers it from crude oil. Most of it goes into the Sulfuric Acid Plant.
+            Sulfur is a byproduct of refining: the Distillation Column recovers some from crude oil, and the Claus process in the Chemical Reactor recovers much more from the column's hydrogen sulfide. Most of it goes into the Sulfuric Acid Plant.
 
             It is also caustic ammunition for Hail and Ripple: its shells etch enemy armor, so every other gun hits harder.
             """);
@@ -24,6 +25,11 @@ public class Petrochemicals extends MaterialFamily{
         text("methane", "Methane",
             "A light fuel gas boiled off crude oil. Burned for power or industrial heat.", """
             A light fuel gas from the Distillation Column or the Anaerobic Digester. Burn it in turbines and industrial heaters, or crack it into graphite and hydrogen.
+            """);
+        text("hydrogen-sulfide", "Hydrogen Sulfide",
+            "The sour gas in crude oil: toxic and flammable. The Claus process turns it into sulfur.", """
+            Sour gas from the Distillation Column (and, later, from hydrotreating naphtha). The column vents it when nothing takes it, with a leak warning. Two Chemical Reactor recipes recover it as sulfur, the Claus process: the thermal stage burns a third of it into sulfur dioxide (and gives off heat), the catalytic stage reacts the rest with that sulfur dioxide over alumina into sulfur. One reactor of each, at the same speed, balance exactly. The Flare Stack burns it too, into sulfur dioxide.
+            [scarlet]Toxic:[] vented hydrogen sulfide shows as a leak.
             """);
         text("naphtha", "Naphtha",
             "A light oil fraction. Cracked with steam and heat into ethylene.", """
@@ -75,6 +81,14 @@ public class Petrochemicals extends MaterialFamily{
             explosiveness = 0.6f;
             coolant = false;
         }};
+
+        hydrogenSulfide = new Liquid("hydrogen-sulfide", Color.valueOf("a8b894")){{
+            gas = true;
+            flammability = 0.5f;
+            effect = StatusEffects.corroded;
+            coolant = false;
+        }};
+        Chemistry.markToxic(hydrogenSulfide);
 
         naphtha = new Liquid("naphtha", Color.valueOf("d9a45a")){{
             flammability = 1.1f;
@@ -147,7 +161,7 @@ public class Petrochemicals extends MaterialFamily{
         m.after(Items.coal, sulfur);
         m.after(sulfur, petroleumCoke);
         m.after(Liquids.oil, methane);
-        m.after(methane, naphtha);
+        m.after(methane, hydrogenSulfide, naphtha);
         m.after(naphtha, diesel);
         m.after(diesel, ethylene);
         m.after(methanol, propylene);

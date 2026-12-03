@@ -118,7 +118,7 @@ public class Acids extends MaterialFamily{
             coolant = false;
         }};
 
-        Chemistry.toxic(chlorine, sulfurDioxide);
+        Chemistry.markToxic(chlorine, sulfurDioxide);
     }
 
     @Override

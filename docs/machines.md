@@ -247,7 +247,7 @@ The shared mechanics are in `Chemistry`, used by `ChemicalReactor` (fixed machin
 | Spent catalyst | A catalyst named with a spent item leaves as that item when it wears out, to be regenerated or recycled. | |
 | Filter | An optional item that speeds a recipe up while it lasts. | |
 | Heat output | `heatOut` recipes are heat sources for Heat Exchangers, Thermal Storage and boilers; the logic `heat` field reads it. | Thermal Recovery: power from the heat |
-| Leaks | `Chemistry.toxic(gas)` marks a gas; when a machine vents it, coloured puffs rise and the status says "Venting …". The Leak sound setting adds a quiet hiss. | |
+| Leaks | `Chemistry.markToxic(gas)` marks a gas; when a machine vents it, coloured puffs rise and the status says "Venting …". The Leak sound setting adds a quiet hiss. | |
 
 `ChemicalReactor` fields for a fixed machine: `catalyst`, `craftsPerCatalyst` (10), `catalystOptional` with
 `catalystBoost` (runs without the catalyst, faster with it), and `pressureRequired` (0 turns pressure off).
