@@ -425,7 +425,7 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
 
         /** The running recipe needs more heat than arrives: the machine stops. */
         public boolean heatShort(){
-            return recipe != null && recipe.heat > 0f && heat < recipe.heat - 0.001f && !cheating();
+            return recipe != null && recipe.heat > 0f && !recipe.heatScales && heat < recipe.heat - 0.001f && !cheating();
         }
 
         /** {@link #select}, noting where the recipe went when {@code named} names one that moved to another machine. */
@@ -490,7 +490,8 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         @Override
         public float efficiencyScale(){
             if(underpowered() || heatShort() || pressurizing()) return 0f;
-            return super.efficiencyScale() * (filtered() ? recipe.filterBoost : 1f);
+            float heatSpeed = recipe != null && recipe.heatScales && !cheating() ? Math.min(heat / recipe.heat, recipe.maxHeatBoost) : 1f;
+            return super.efficiencyScale() * heatSpeed * (filtered() ? recipe.filterBoost : 1f);
         }
 
         @Override

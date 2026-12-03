@@ -162,6 +162,12 @@ public class MachineStatus{
             if(c.pressure() < c.pressureNeeded()) return s.set(Kind.pressurizing, null, c.pressure() / c.pressureNeeded());
         }
 
+        //heat-scaled recipes slow down with too little heat instead of stopping, as vanilla heat crafters do
+        if(b instanceof RecipeBuild r && r.recipe != null && r.recipe.heatScales && r.heat < r.recipe.heat){
+            if(r.heat <= 0.001f) return s.set(Kind.noHeat, null, r.recipe.heat);
+            return s.set(Kind.lowHeat, null, r.heat / r.recipe.heat);
+        }
+
         if(b instanceof RecipeBuild r && r.heatShort()){
             if(r.heat <= 0.001f) return s.set(Kind.noHeat, null, r.recipe.heat);
             s.need = r.recipe.heat;

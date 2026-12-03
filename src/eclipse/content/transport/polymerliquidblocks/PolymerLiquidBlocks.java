@@ -13,12 +13,16 @@ import static mindustry.type.ItemStack.*;
 
 /** Polymer liquid blocks: conduit, router, bridge and tank that acids cannot corrode. */
 public class PolymerLiquidBlocks extends ContentFamily{
-    public static Block polymerConduit, polymerLiquidRouter, polymerBridgeConduit, polymerLiquidTank;
+    public static Block polymerConduit, pvcConduit, polymerLiquidRouter, polymerBridgeConduit, polymerLiquidTank;
 
     public PolymerLiquidBlocks(){
         text("polymer-conduit", "Polymer Conduit",
             "A polyethylene-lined conduit. Immune to corrosive chemicals that eat through ordinary conduits.", """
             The first corrosion-proof conduit. Use it for acids, chlorine, sodium hydroxide and acidic waste.
+            """);
+        text("pvc-conduit", "PVC Conduit",
+            "A cheap PVC pipe. Corrosion-proof, but holds half as much as a polymer conduit.", """
+            The cheap way to move acids: PVC and lead, no metaglass. It holds half as much as a Polymer Conduit, so use it for the smaller flows of waste, sodium hydroxide and gases.
             """);
         text("polymer-liquid-router", "Polymer Liquid Router",
             "A corrosion-resistant liquid router.", """
@@ -40,6 +44,13 @@ public class PolymerLiquidBlocks extends ContentFamily{
             requirements(Category.liquid, with(polyethylene, 1, Items.metaglass, 1));
             health = 90;
             liquidCapacity = 16f;
+            liquidPressure = 1.025f;
+        }};
+
+        pvcConduit = new Conduit("pvc-conduit"){{
+            requirements(Category.liquid, with(pvc, 1, Items.lead, 1));
+            health = 70;
+            liquidCapacity = 8f;
             liquidPressure = 1.025f;
         }};
 
@@ -73,6 +84,7 @@ public class PolymerLiquidBlocks extends ContentFamily{
     @Override
     public void research(Research r){
         r.after(SteamCracker.steamCracker, polymerConduit);
+        r.after(polymerConduit, pvcConduit);
         r.after(polymerConduit, polymerLiquidRouter);
         r.after(polymerConduit, polymerBridgeConduit);
         r.after(polymerConduit, polymerLiquidTank);
@@ -80,7 +92,7 @@ public class PolymerLiquidBlocks extends ContentFamily{
 
     @Override
     public void menu(Menu m){
-        m.after(Conduits.surgeConduit, polymerConduit);
+        m.after(Conduits.surgeConduit, polymerConduit, pvcConduit);
         m.after(Blocks.liquidRouter, polymerLiquidRouter);
         m.after(Blocks.bridgeConduit, polymerBridgeConduit);
         m.after(Blocks.liquidTank, polymerLiquidTank);

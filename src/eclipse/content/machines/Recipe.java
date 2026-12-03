@@ -20,6 +20,12 @@ public class Recipe{
     public LiquidStack[] liquidInputs = {}, liquidOutputs = {};
     /** Heat needed from adjacent heaters (0: none). Below it the machine stops. */
     public float heat;
+    /**
+     * Heat scales the speed instead of being a threshold (set by {@link #heat(float, float)}, as a vanilla heat crafter):
+     * below {@link #heat} the recipe runs slower in proportion, above it faster, up to {@link #maxHeatBoost} times.
+     */
+    public boolean heatScales;
+    public float maxHeatBoost = 1f;
     /** Side each liquid output leaves from (0 front, 1 left, 2 back, 3 right; -1 any), by output index. */
     public int[] liquidSides = {};
     /** Heat sent out of the machine's front while the recipe runs (0: none). Unused heat is lost. */
@@ -128,6 +134,13 @@ public class Recipe{
     public Recipe heat(float amount){
         heat = amount;
         return this;
+    }
+
+    /** Runs at {@code heat / amount} speed, as a vanilla heat crafter: slower with less heat, faster with more, up to {@code maxBoost} times. */
+    public Recipe heat(float amount, float maxBoost){
+        heatScales = true;
+        maxHeatBoost = maxBoost;
+        return heat(amount);
     }
 
     /** Liquid inputs as liquid/amount-per-tick pairs. */

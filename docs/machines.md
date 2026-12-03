@@ -152,6 +152,7 @@ Optional parts, chained after `recipe(...)`:
 | `.vented()` | The liquid outputs are exhaust: vented when nothing takes them, so they never stop the machine. |
 | `.vented(hydrogenSulfide)` | Only these outputs vent; the others still stop the machine when full. A toxic gas that vents shows leak feedback. |
 | `.heat(8f)` | Needs that much heat from adjacent heaters; stops below it. |
+| `.heat(10f, 2f)` | Heat scales the speed instead, as a vanilla heat crafter: half speed at 5 heat, double at 20 (the cap). The Steam Cracker's ethylene recipe keeps its 1.1 behaviour this way. |
 | `.heatOut(4f)` | Gives that much heat out of the machine's front while it runs, like a heater. Unused heat is lost; it never stops the machine. Can't be combined with `.heat()`. |
 | `.catalyst(platinum, 60)` | Needs one platinum in the machine, used up every 60 crafts. |
 | `.catalyst(platinum, 60, spentPlatinum)` | The same, and the worn-out catalyst leaves the machine as spent platinum. |
