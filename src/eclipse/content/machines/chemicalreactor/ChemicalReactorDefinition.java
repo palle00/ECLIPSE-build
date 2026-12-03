@@ -57,7 +57,7 @@ public class ChemicalReactorDefinition extends Machine{
             liquidCapacity = 20f;
             recipe(2, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(Liquids.hydrogen, 3f / 60f, chlorine, 3f / 60f).liquidsOut(hydrochloricAcid, 6f / 60f).heatOut(0.6f);
             recipe(2, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(acidicWaste, 6f / 60f, sodiumHydroxide, 3f / 60f)
-                .liquidsOut(brine, 8f / 60f);
+                .liquidsOut(brine, 8f / 60f).discharge();
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(hydrochloricAcid, 6f / 60f, nitricAcid, 2f / 60f).liquidsOut(aquaRegia, 8f / 60f);
             recipe(3, 60f, ItemStack.empty, with(ammoniumNitrate, 1)).liquidsIn(ammonia, 3f / 60f, nitricAcid, 3f / 60f);
             recipe(3, 60f, ItemStack.empty, with(fertilizer, 2)).liquidsIn(ammonia, 3f / 60f, sulfuricAcid, 3f / 60f);

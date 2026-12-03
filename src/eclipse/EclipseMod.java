@@ -53,6 +53,7 @@ public class EclipseMod extends Mod{
         TurretStats.init(); //after Augmentation, so its extra laser damage is counted
         MachineStatus.install();
         Milestones.init();
+        ZeroDischarge.init();
         EclipseEvent.init();
         RobotAI.registerEvents();
         LatticeDrill.registerEvents();

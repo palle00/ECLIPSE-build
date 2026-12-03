@@ -11,6 +11,7 @@ import arc.util.*;
 import arc.util.io.*;
 import eclipse.content.augments.*;
 import eclipse.content.materials.airgases.*;
+import eclipse.systems.*;
 import eclipse.ui.*;
 import mindustry.ctype.*;
 import mindustry.gen.*;
@@ -560,7 +561,10 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
                 float scale = edelta() * overclockSpeed[overclock];
                 for(LiquidStack out : recipe.liquidOutputs){
                     float room = liquidCapacity - liquids.get(out.liquid);
-                    if(room < out.amount * scale && recipe.vents(out.liquid) && Chemistry.toxic(out.liquid)) leaking = out.liquid;
+                    if(room < out.amount * scale && recipe.vents(out.liquid)){
+                        ZeroDischarge.discharge(team);
+                        if(Chemistry.toxic(out.liquid)) leaking = out.liquid;
+                    }
                     handleLiquid(this, out.liquid, Math.min(out.amount * scale, room));
                 }
                 if(leaking != null) Chemistry.leak(this, leaking);
@@ -602,6 +606,8 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         public void craft(){
             if(recipe == null) return;
             consume();
+            if(recipe.discharge) ZeroDischarge.discharge(team);
+            else if(recipe.usesAcid()) ZeroDischarge.acidCraft(team);
             if(recipe.catalyst != null && items.has(recipe.catalyst)) catalystUses = Chemistry.useCatalyst(this, recipe.catalyst, recipe.spentCatalyst, catalystUses, recipe.craftsPerCatalyst);
             if(recipe.heat > 0f && crucible != null && items.has(crucible) && ++crucibleUses >= craftsPerCrucible){
                 items.remove(crucible, 1);

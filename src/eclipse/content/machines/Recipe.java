@@ -4,6 +4,8 @@ import arc.*;
 import arc.util.*;
 import eclipse.content.augments.*;
 import eclipse.content.materials.*;
+import eclipse.content.materials.acids.*;
+import eclipse.content.materials.nitrogenchemistry.*;
 import mindustry.ctype.*;
 import mindustry.type.*;
 
@@ -44,7 +46,7 @@ public class Recipe{
     /** Operating pressure (fraction of maximum) to reach with power before the recipe runs; 0: none. */
     public float pressure;
     /** Liquid outputs are vented when nothing takes them (exhaust gases), instead of stopping the machine. */
-    public boolean vented;
+    public boolean vented, discharge;
     /** Single liquid outputs vented that way (see {@link #vented(Liquid...)}); the others still stop the machine when full. */
     public Liquid[] ventedLiquids = {};
     /** Names the recipe instead of its first output (see {@link #named}). */
@@ -96,6 +98,12 @@ public class Recipe{
     /** Sends this much heat out of the machine's front while it runs, as a heater does. */
     public Recipe heatOut(float amount){
         heatOut = amount;
+        return this;
+    }
+
+    /** Every craft throws something away (flared gas, neutralized waste): it counts as discharge for the zero-discharge milestone. */
+    public Recipe discharge(){
+        discharge = true;
         return this;
     }
 
@@ -161,6 +169,12 @@ public class Recipe{
     public Recipe liquidsOut(Object... stacks){
         liquidOutputs = LiquidStack.with(stacks);
         return this;
+    }
+
+    /** It consumes an acid (hydrochloric, sulfuric, nitric or aqua regia). */
+    public boolean usesAcid(){
+        return Structs.contains(liquidInputs, s -> s.liquid == Acids.hydrochloricAcid || s.liquid == Acids.sulfuricAcid
+            || s.liquid == Acids.aquaRegia || s.liquid == NitrogenChemistry.nitricAcid);
     }
 
     public boolean usesLiquid(Liquid liquid){

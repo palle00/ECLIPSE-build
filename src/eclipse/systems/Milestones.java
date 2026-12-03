@@ -83,6 +83,15 @@ public class Milestones{
         return fresh;
     }
 
+    /** Records a milestone reached some other way than holding an item (see ZeroDischarge). False if the team already had it. */
+    public static boolean reach(Team team, String id){
+        String tag = tag(team);
+        ObjectSet<String> done = ObjectSet.with(state.rules.tags.get(tag, "").split(","));
+        if(!done.add(id)) return false;
+        state.rules.tags.put(tag, String.join(",", done.toSeq().select(s -> !s.isEmpty())));
+        return true;
+    }
+
     /** The rules tag holding a team's milestones: the plain tag for the default team (as saves before PvP support), suffixed for others. */
     public static String tag(Team team){
         return team == state.rules.defaultTeam ? tag : tag + "-" + team.id;
