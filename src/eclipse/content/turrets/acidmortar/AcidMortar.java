@@ -49,7 +49,9 @@ public class AcidMortar extends BlockDefinition{
             velocityRnd = 0.15f;
             shootSound = Sounds.shootArtillerySap;
             ammo(
-                acidicWaste, acidShell(acidicWaste, 15f, 1), //the leaching byproduct: weaker, but free
+                acidicWaste, acidShell(acidicWaste, 15f, 1), //the leaching byproducts: weaker, but free
+                spentPickleLiquor, acidShell(spentPickleLiquor, 16f, 1),
+                spentSulfuricAcid, acidShell(spentSulfuricAcid, 18f, 1),
                 hydrochloricAcid, acidShell(hydrochloricAcid, 22f, 1),
                 sulfuricAcid, acidShell(sulfuricAcid, 26f, 1),
                 nitricAcid, acidShell(nitricAcid, 30f, 1),

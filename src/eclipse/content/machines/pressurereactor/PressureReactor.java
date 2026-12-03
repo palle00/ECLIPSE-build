@@ -11,6 +11,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.ironoxide.IronOxide.*;
 import static eclipse.content.materials.airgases.AirGases.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.molybdenum.Molybdenum.*;
@@ -30,7 +31,7 @@ public class PressureReactor extends Machine{
         description = "Catalytic and high-pressure synthesis: ammonia and methanol (pressurized first), olefins (propylene left, wastewater right), nitrogen dioxide for nitric acid (platinum catalyst, gives off heat), acrylonitrile (molybdenum catalyst), polyethylene, PVC and synthetic rubber (polymer catalyst). Catalysts wear out slowly. Tier III power.";
         kind = Kind.chemical;
         wiki = """
-            The big synthesis vessel. Tap it to pick: [accent]ammonia[] (Haber-Bosch: nitrogen + 3 hydrogen, needs 80% pressure), [accent]methanol[] (carbon dioxide + 3 hydrogen, 60% pressure), [accent]olefins[] (methanol into propylene out of the left and wastewater out of the right), [accent]nitrogen dioxide[] (Ostwald: ammonia burnt with oxygen over platinum gauze, a little heat out of the front; one platinum lasts 60 crafts. The Absorption Tower turns it into nitric acid), [accent]acrylonitrile[] (propylene, ammonia and oxygen over a molybdenum catalyst; 30 crafts each), [accent]polyethylene[], [accent]PVC[] (from vinyl chloride) and [accent]synthetic rubber[] (over the polymer catalyst; 12 crafts each). Pressure builds up with power and leaks away while the reactor is idle. All tier III.
+            The big synthesis vessel. Tap it to pick: [accent]ammonia[] (Haber-Bosch: nitrogen + 3 hydrogen, needs 80% pressure; iron oxide in the reactor, the real catalyst, makes it 1.5x as fast), [accent]methanol[] (carbon dioxide + 3 hydrogen, 60% pressure), [accent]olefins[] (methanol into propylene out of the left and wastewater out of the right), [accent]nitrogen dioxide[] (Ostwald: ammonia burnt with oxygen over platinum gauze, a little heat out of the front; one platinum lasts 60 crafts. The Absorption Tower turns it into nitric acid), [accent]acrylonitrile[] (propylene, ammonia and oxygen over a molybdenum catalyst; 30 crafts each), [accent]polyethylene[], [accent]PVC[] (from vinyl chloride) and [accent]synthetic rubber[] (over the polymer catalyst; 12 crafts each). Pressure builds up with power and leaks away while the reactor is idle. All tier III.
             """;
     }
 
@@ -43,7 +44,7 @@ public class PressureReactor extends Machine{
             itemCapacity = 20;
             liquidCapacity = 40f;
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(Liquids.nitrogen, 3f / 60f, Liquids.hydrogen, 9f / 60f)
-                .liquidsOut(ammonia, 6f / 60f).pressure(0.8f);
+                .liquidsOut(ammonia, 6f / 60f).pressure(0.8f).filter(ironOxide, 30, 1.5f);
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(carbonDioxide, 3f / 60f, Liquids.hydrogen, 9f / 60f)
                 .liquidsOut(methanol, 4f / 60f, wastewater, 2f / 60f).sides(1, 3).pressure(0.6f);
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(methanol, 8f / 60f)

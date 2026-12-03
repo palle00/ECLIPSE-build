@@ -21,10 +21,10 @@ public class AcidLeachingVat extends Machine{
 
     public AcidLeachingVat(){
         name = "Acid Leaching Vat";
-        description = "Dissolves scrap in hydrochloric acid and recovers titanium, copper and lead. Produces acidic waste that must be removed.";
+        description = "Dissolves scrap in hydrochloric acid and recovers titanium, copper and lead. The dissolved iron leaves as spent pickle liquor, which must be removed.";
         kind = Kind.chemical;
         wiki = """
-            Dissolves scrap in hydrochloric acid and recovers titanium, copper and lead. Acidic waste leaves as a liquid and must be removed, usually into an Chemical Reactor. A good use for scrap walls and sand-mining waste.
+            Dissolves scrap in hydrochloric acid and recovers titanium, copper and lead. Scrap is mostly iron: it leaves dissolved, as spent pickle liquor, and must be removed. Spray-roast it in the Blast Furnace and most of the hydrochloric acid comes back, with iron oxide. A good use for scrap walls and sand-mining waste.
             """;
     }
 
@@ -41,7 +41,7 @@ public class AcidLeachingVat extends Machine{
             consumeLiquid(hydrochloricAcid, 6f / 60f);
             consumePower(1f);
             outputItems = with(Items.titanium, 1, Items.copper, 1, Items.lead, 1);
-            outputLiquid = new LiquidStack(acidicWaste, 4f / 60f);
+            outputLiquid = new LiquidStack(spentPickleLiquor, 3f / 60f);
             craftEffect = Fx.smeltsmoke;
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(hydrochloricAcid, 4f),
                 new DrawBubbles(Color.valueOf("f4f7c8")){{ amount = 14; radius = 1.5f; spread = 4.5f; timeScl = 30f; }},

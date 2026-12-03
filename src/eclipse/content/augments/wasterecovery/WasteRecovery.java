@@ -18,11 +18,11 @@ public class WasteRecovery extends ModuleFamily{
 
     public WasteRecovery(){
         text("waste-recovery-1", "Waste Recovery I",
-            "Turns 25% of the machine's acidic waste back into the acid it consumes.");
+            "Turns 25% of the machine's waste acid back into the acid it consumes.");
         text("waste-recovery-2", "Waste Recovery II",
-            "Turns 50% of the machine's acidic waste back into the acid it consumes.");
+            "Turns 50% of the machine's waste acid back into the acid it consumes.");
         wiki = """
-            Turns part of the machine's acidic waste back into the acid it consumes: less waste to neutralize and less acid to make.
+            Turns part of the machine's waste acid (acidic waste, spent sulfuric acid or spent pickle liquor) back into the acid it consumes: less waste to recover or neutralize, and less acid to make.
             """;
     }
 

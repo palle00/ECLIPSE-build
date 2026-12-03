@@ -12,7 +12,7 @@ import mindustry.type.*;
 
 /** The chlor-alkali process and acids: chlorine, sodium hydroxide, hydrochloric, sulfuric and nitric-hydrochloric acid, sulfur dioxide and acidic waste. */
 public class Acids extends MaterialFamily{
-    public static Liquid chlorine, sodiumHydroxide, hydrochloricAcid, sulfuricAcid, sulfurDioxide, aquaRegia, acidicWaste;
+    public static Liquid chlorine, sodiumHydroxide, hydrochloricAcid, sulfuricAcid, sulfurDioxide, aquaRegia, acidicWaste, spentSulfuricAcid, spentPickleLiquor;
 
     public Acids(){
         text("chlorine", "Chlorine",
@@ -45,9 +45,19 @@ public class Acids extends MaterialFamily{
             Hydrochloric and nitric acid mixed; the only acid that dissolves platinum. The Platinum Refinery dissolves platinum ore and scrap in it.
             [scarlet]Corrosive.[]
             """);
+        text("spent-sulfuric-acid", "Spent Sulfuric Acid",
+            "Sulfuric acid that has done its job in leaching and electrowinning. Regenerated into sulfur dioxide, then fresh acid. [scarlet]Corrodes ordinary liquid blocks; use polymer conduits and tanks.[]", """
+            What the Electrolyzer's leaching and electrowinning leave: about half the acid, the rest bound into the metal. The Sulfuric Acid Plant cracks it with a methane flame into sulfur dioxide, and the Absorption Tower turns that back into fresh acid. The Crystallizer turns it into fertilizer with ammonia, and the Acid Mortar fires it.
+            [scarlet]Corrosive.[]
+            """);
+        text("spent-pickle-liquor", "Spent Pickle Liquor",
+            "Iron chloride in water, from dissolving scrap in hydrochloric acid. Roasted back into hydrochloric acid and iron oxide. [scarlet]Corrodes ordinary liquid blocks; use polymer conduits and tanks.[]", """
+            Scrap is mostly iron, and the Acid Leaching Vat's hydrochloric acid dissolves it: the iron chloride solution that leaves is spent pickle liquor, as steelworks call it. The Blast Furnace spray-roasts it into hydrochloric acid (most of it comes back) and iron oxide. The Crystallizer can make iron(III) chloride from it with chlorine, and the Acid Mortar fires it.
+            [scarlet]Corrosive.[]
+            """);
         text("acidic-waste", "Acidic Waste",
             "Spent acid from metal leaching. Must be neutralized or it will back up and stall production. [scarlet]Corrodes ordinary liquid blocks; use polymer conduits and tanks.[]", """
-            Spent acid from leaching, etching, electrowinning and reprocessing. If it has nowhere to go, the machine that makes it stops. Pipe it to an Chemical Reactor; Waste Recovery modules turn part of it back into acid.
+            Mixed spent acid from circuit etching, fuel reprocessing, gold refining and dissolving scrap in aqua regia. If it has nowhere to go, the machine that makes it stops. The Chemical Reactor neutralizes it into brine; Waste Recovery modules turn part of it back into acid. Sulfuric and hydrochloric acid leave as their own spent liquids, which can be recovered.
             [scarlet]Corrosive.[]
             """);
     }
@@ -96,6 +106,18 @@ public class Acids extends MaterialFamily{
             coolant = false;
         }};
 
+        spentSulfuricAcid = new CorrosiveLiquid("spent-sulfuric-acid", Color.valueOf("a8904a")){{
+            viscosity = 0.7f;
+            effect = StatusEffects.corroded;
+            coolant = false;
+        }};
+
+        spentPickleLiquor = new CorrosiveLiquid("spent-pickle-liquor", Color.valueOf("7a8a52")){{
+            viscosity = 0.6f;
+            effect = StatusEffects.corroded;
+            coolant = false;
+        }};
+
         Chemistry.toxic(chlorine, sulfurDioxide);
     }
 
@@ -116,6 +138,6 @@ public class Acids extends MaterialFamily{
         m.after(chlorine, hydrochloricAcid);
         m.after(hydrochloricAcid, sulfuricAcid);
         m.after(NitrogenChemistry.nitricAcid, aquaRegia);
-        m.after(sulfuricAcid, sulfurDioxide, acidicWaste);
+        m.after(sulfuricAcid, sulfurDioxide, acidicWaste, spentSulfuricAcid, spentPickleLiquor);
     }
 }

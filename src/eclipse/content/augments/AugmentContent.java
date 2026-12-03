@@ -65,7 +65,7 @@ public class AugmentContent{
 
     /** Runs once the module families exist: acidic waste for Waste Recovery, and a component in every module's recipe. */
     public static void load(){
-        AugmentationCoupler.wasteLiquids.add(Acids.acidicWaste);
+        AugmentationCoupler.wasteLiquids.addAll(Acids.acidicWaste, Acids.spentSulfuricAcid, Acids.spentPickleLiquor);
 
         //mechanical components by tier: gears (I), titanium gears (II), precision components (III), experimental cores (IV)
         for(Item item : Vars.content.items()){
