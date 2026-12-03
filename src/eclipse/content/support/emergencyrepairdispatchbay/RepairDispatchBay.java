@@ -29,6 +29,9 @@ public class RepairDispatchBay extends AnimatedBlock{
     public static final Stat serviceStat = new Stat("eclipse-repair-service", StatCat.function);
 
     public Item stock;
+    /** Optional stronger stock, used first when the bay holds it (thermite welding); null: none. */
+    public @Nullable Item strongStock;
+    public float healthPerStrongStock = 240f;
     public float range = 15f * tilesize;
     public float healthPerStock = 120f;
     /** Repair per second: this fraction of the target's max health, capped at {@link #maxRepairPerSecond}. */
@@ -84,13 +87,13 @@ public class RepairDispatchBay extends AnimatedBlock{
             if(b == null) return Core.bundle.get("eclipse-bay.invalid");
             if(b.health >= b.maxHealth) return Core.bundle.get("eclipse-bay.full");
             if(efficiency <= 0f) return Core.bundle.get("eclipse-bay.no-power");
-            if(items.get(stock) <= 0 && debt <= 0f) return Core.bundle.format("eclipse-bay.no-stock", stock.localizedName);
+            if(items.get(stock) <= 0 && (strongStock == null || items.get(strongStock) <= 0) && debt <= 0f) return Core.bundle.format("eclipse-bay.no-stock", stock.localizedName);
             return null;
         }
 
         @Override
         public boolean acceptItem(Building source, Item item){
-            return item == stock && items.get(stock) < itemCapacity;
+            return (item == stock || item == strongStock) && items.get(item) < itemCapacity;
         }
 
         @Override
@@ -101,9 +104,14 @@ public class RepairDispatchBay extends AnimatedBlock{
             if(b == null || b.health >= b.maxHealth || efficiency <= 0f) return;
             //pay for the next batch up front, so stock is never overdrawn
             if(debt <= 0f){
-                if(items.get(stock) <= 0) return;
-                items.remove(stock, 1);
-                debt += healthPerStock;
+                if(strongStock != null && items.has(strongStock)){
+                    items.remove(strongStock, 1);
+                    debt += healthPerStrongStock;
+                }else{
+                    if(items.get(stock) <= 0) return;
+                    items.remove(stock, 1);
+                    debt += healthPerStock;
+                }
             }
             float amount = Math.min(Math.min(b.maxHealth * repairFraction, maxRepairPerSecond) * efficiency * delta() / 60f, debt);
             amount = Math.min(amount, b.maxHealth - b.health);

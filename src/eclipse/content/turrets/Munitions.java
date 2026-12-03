@@ -12,6 +12,7 @@ import mindustry.world.blocks.defense.turrets.*;
 
 import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.lead.Lead.*;
+import static eclipse.content.materials.ironoxide.IronOxide.*;
 import static eclipse.content.materials.petrochemicals.Petrochemicals.*;
 
 /**
@@ -19,7 +20,8 @@ import static eclipse.content.materials.petrochemicals.Petrochemicals.*;
  * rather than more damage:
  * - tungsten carbide armour-piercing rounds (Duo, Fuse, Salvo, Spectre) ignore armour;
  * - sulfur caustic shells (Hail, Ripple) splash Etched, which halves armour so every other turret hits harder;
- * - lead-acid cell EMP shells (Hail, Ripple) Jam everything in the blast: the Jammer's effect at artillery range.
+ * - lead-acid cell EMP shells (Hail, Ripple) Jam everything in the blast: the Jammer's effect at artillery range;
+ * - thermite incendiary shells (Hail, Ripple) set the target melting (softer armour) and the ground burning.
  */
 public class Munitions{
     public static StatusEffect etched, jammed;
@@ -100,6 +102,22 @@ public class Munitions{
             lifetime = 80f;
         }});
 
+        incendiary((ItemTurret)Blocks.hail, new ArtilleryBulletType(3f, 18){{
+            splashDamage = 20f;
+            splashDamageRadius = 20f;
+            ammoMultiplier = 3f;
+            width = height = 11f;
+            lifetime = 80f;
+        }});
+        incendiary((ItemTurret)Blocks.ripple, new ArtilleryBulletType(3f, 32){{
+            splashDamage = 42f;
+            splashDamageRadius = 24f;
+            ammoMultiplier = 3f;
+            width = 12f;
+            height = 14f;
+            lifetime = 80f;
+        }});
+
         emp((ItemTurret)Blocks.hail, new ArtilleryBulletType(3f, 10){{
             splashDamage = 14f;
             splashDamageRadius = 26f;
@@ -129,6 +147,20 @@ public class Munitions{
         b.lightningLength = 5;
         b.lightningColor = EclipsePal.electric;
         turret.ammoTypes.put(leadAcidCell, b);
+    }
+
+    /** Thermite shells: the target melts (armour softens) and burns, and the blast starts fires. */
+    static void incendiary(ItemTurret turret, ArtilleryBulletType b){
+        b.status = StatusEffects.melting;
+        b.statusDuration = 60f * 4f;
+        b.frontColor = Color.valueOf("fff2c0");
+        b.backColor = Color.valueOf("e8703a");
+        b.hitEffect = Fx.blastExplosion;
+        b.makeFire = true;
+        b.incendAmount = 3;
+        b.incendSpread = 8f;
+        b.incendChance = 0.6f;
+        turret.ammoTypes.put(thermite, b);
     }
 
     static void armourPiercing(ItemTurret turret, BasicBulletType b){
