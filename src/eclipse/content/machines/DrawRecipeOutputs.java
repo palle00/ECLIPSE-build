@@ -1,10 +1,9 @@
-package eclipse.content.machines.distillationcolumn;
+package eclipse.content.machines;
 
 import arc.*;
 import arc.util.*;
 import arc.graphics.g2d.*;
 import arc.struct.*;
-import eclipse.content.machines.*;
 import eclipse.content.machines.RecipeCrafter.*;
 import mindustry.entities.units.*;
 import mindustry.gen.*;

@@ -8,7 +8,6 @@ import mindustry.content.*;
 import mindustry.ctype.*;
 import mindustry.type.*;
 import mindustry.world.*;
-import mindustry.world.blocks.production.*;
 import mindustry.world.draw.*;
 
 import static eclipse.content.materials.copper.Copper.*;
@@ -26,22 +25,23 @@ public class WastewaterTreatmentPlant extends Machine{
         rotorSpeed = 0.6f;
         wiki = """
             Settles wastewater into purified water and industrial sludge. Put one after scrubbers and the methanol route.
+
+            !tip Activated carbon|With activated carbon in it the plant runs 1.5x as fast, using one every 20 crafts.
             """;
     }
 
     @Override
     public Block create(){
-        return wastewaterTreatmentPlant = new GenericCrafter("wastewater-treatment-plant"){{
+        return wastewaterTreatmentPlant = new RecipeCrafter("wastewater-treatment-plant"){{
             requirements(Category.crafting, with(Items.copper, 60, Items.lead, 60, Items.metaglass, 40, Items.graphite, 30, copperGear, 15));
             size = 2;
             health = 320;
             liquidCapacity = 30f;
             itemCapacity = 10;
-            craftTime = 120f;
-            consumeLiquid(wastewater, 8f / 60f);
-            consumePower(0.6f);
-            outputItem = new ItemStack(industrialSludge, 1);
-            outputLiquid = new LiquidStack(purifiedWater, 6f / 60f);
+            //one recipe: it runs without being picked
+            autoSelect = true;
+            recipe(1, 120f, ItemStack.empty, with(industrialSludge, 1)).liquidsIn(wastewater, 8f / 60f).liquidsOut(purifiedWater, 6f / 60f)
+                .filter(activatedCarbon, 20, 1.5f);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(wastewater, 3f), new DrawDefault());
         }};
     }

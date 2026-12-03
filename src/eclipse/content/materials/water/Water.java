@@ -3,13 +3,15 @@ package eclipse.content.materials.water;
 import arc.graphics.*;
 import eclipse.content.materials.acids.*;
 import eclipse.content.materials.nuclear.*;
+import eclipse.content.materials.petrochemicals.*;
 import eclipse.defs.*;
 import mindustry.content.*;
 import mindustry.type.*;
 
-/** Water treatment and steam: purified and chilled water, brine, wastewater and steam. */
+/** Water treatment and steam: purified and chilled water, brine, wastewater and steam, and the activated carbon filter. */
 public class Water extends MaterialFamily{
     public static Liquid steam, purifiedWater, chilledWater, brine, wastewater;
+    public static Item activatedCarbon;
 
     public Water(){
         text("steam", "Steam",
@@ -27,6 +29,10 @@ public class Water extends MaterialFamily{
         text("brine", "Brine",
             "Concentrated salt water left over from water treatment. Feedstock for the chlor-alkali process.", """
             Concentrated salt water, the second output of water treatment. Do not let it back up: feed it to the Electrolyzer or the Lithium Extractor.
+            """);
+        text("activated-carbon", "Activated Carbon",
+            "Carbon opened up with steam into a sponge. A filter that speeds up both water treatment plants.", """
+            Petroleum coke or biomass steamed in the Blast Furnace (6 heat): half of the carbon burns away and what is left is all surface. In the Water Treatment Plant or the Wastewater Treatment Plant it is an optional filter: 1.5x as fast while it lasts, one used every 20 crafts. Both plants run without it.
             """);
         text("wastewater", "Wastewater",
             "Dirty process water left over from scrubbing. Treat it to recover purified water; it backs up and stalls the scrubber otherwise.", """
@@ -49,6 +55,8 @@ public class Water extends MaterialFamily{
         }};
 
         //a cheap coolant between water and cryofluid
+        activatedCarbon = new Item("activated-carbon", Color.valueOf("2a2a30")){{ cost = 0.8f; }};
+
         chilledWater = new Liquid("chilled-water", Color.valueOf("7fd8ff")){{
             temperature = 0.25f;
             heatCapacity = 0.6f;
@@ -85,5 +93,6 @@ public class Water extends MaterialFamily{
         m.after(Liquids.water, chilledWater);
         m.after(steam, brine);
         m.after(Acids.acidicWaste, wastewater);
+        m.after(Petrochemicals.petroleumCoke, activatedCarbon);
     }
 }

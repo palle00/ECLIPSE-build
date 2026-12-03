@@ -515,6 +515,8 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
             if(usesHeat) heat = calculateHeat(sideHeat);
             if(usesPressure) pressure = Chemistry.pressure(this, pressure, recipe != null && recipe.pressure > 0f && enabled && shouldConsume(),
                 pressurizeSpeed, depressurizeSpeed);
+            //automatic with one recipe: that recipe is always the running one, so its missing inputs are reported
+            if(auto() && recipe == null && recipes.size == 1) activate(recipes.first());
             //automatic: keep the running recipe while it has its inputs, otherwise switch to one that does
             if(auto() && (recipe == null || !ready(recipe))){
                 Recipe next = nextReady();

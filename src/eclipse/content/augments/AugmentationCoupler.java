@@ -120,10 +120,10 @@ public class AugmentationCoupler extends Block{
             () -> e.workingModules().isEmpty() ? 0f : 1f));
     }
 
-    /** A crafter's primary product liquid: its first liquid output that isn't waste. */
-    public static @Nullable LiquidStack primaryLiquid(GenericCrafter block){
-        if(block.outputLiquids == null) return null;
-        for(LiquidStack s : block.outputLiquids) if(!wasteLiquids.contains(s.liquid)) return s;
+    /** The primary product liquid of a list of outputs: the first that isn't waste. */
+    public static @Nullable LiquidStack primaryLiquid(@Nullable LiquidStack[] outputs){
+        if(outputs == null) return null;
+        for(LiquidStack s : outputs) if(!wasteLiquids.contains(s.liquid)) return s;
         return null;
     }
 
@@ -481,10 +481,13 @@ public class AugmentationCoupler extends Block{
         /** Extra primary product liquid (the first output, e.g. purified water but not brine), at the rate the machine makes it. */
         void amplifyLiquids(GenericCrafterBuild g, float yield){
             GenericCrafter block = (GenericCrafter)g.block;
-            LiquidStack s = primaryLiquid(block);
+            //a universal machine: its running recipe's outputs, at its overclock speed
+            RecipeCrafter.RecipeBuild r = g instanceof RecipeCrafter.RecipeBuild rb ? rb : null;
+            LiquidStack s = r != null ? (r.recipe == null ? null : primaryLiquid(r.recipe.liquidOutputs)) : primaryLiquid(block.outputLiquids);
             if(s == null) return;
+            float speed = r != null ? RecipeCrafter.overclockSpeed[r.overclock] : 1f;
             float room = block.liquidCapacity - g.liquids.get(s.liquid);
-            float bonus = Math.min(s.amount * yield * g.edelta(), room);
+            float bonus = Math.min(s.amount * speed * yield * g.edelta(), room);
             if(bonus > 0f) g.handleLiquid(g, s.liquid, bonus);
         }
 

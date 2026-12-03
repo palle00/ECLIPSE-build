@@ -8,7 +8,6 @@ import mindustry.content.*;
 import mindustry.ctype.*;
 import mindustry.type.*;
 import mindustry.world.*;
-import mindustry.world.blocks.production.*;
 import mindustry.world.draw.*;
 
 import static eclipse.content.materials.copper.Copper.*;
@@ -25,25 +24,25 @@ public class WaterTreatmentPlant extends Machine{
         wiki = """
             The root of the chemical industry. Feed it water (and power): purified water comes out of the left side, brine out of the right.
             Both outputs must be able to leave, or the plant stops: send brine to a Electrolyzer or Lithium Extractor.
+
+            !tip Activated carbon|With activated carbon in it the plant runs 1.5x as fast, using one every 20 crafts.
             """;
     }
 
     @Override
     public Block create(){
-        return waterTreatmentPlant = new GenericCrafter("water-treatment-plant"){{
+        return waterTreatmentPlant = new RecipeCrafter("water-treatment-plant"){{
             requirements(Category.crafting, with(copperPlate, 30, Items.lead, 50, Items.metaglass, 40, Items.graphite, 25, copperGear, 10));
             size = 2;
             health = 320;
-            rotate = true;
-            rotateDraw = false;
             liquidCapacity = 30f;
-            consumeLiquid(Liquids.water, 18f / 60f);
-            consumePower(0.5f);
-            outputLiquids = LiquidStack.with(purifiedWater, 13f / 60f, brine, 5f / 60f);
-            liquidOutputDirections = new int[]{1, 3};
+            //one recipe: it runs without being picked
+            autoSelect = true;
+            recipe(1, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(Liquids.water, 18f / 60f).liquidsOut(purifiedWater, 13f / 60f, brine, 5f / 60f)
+                .sides(1, 3).filter(activatedCarbon, 20, 1.5f);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(purifiedWater, 3f),
                 new DrawBubbles(Color.white){{ amount = 10; radius = 0.9f; spread = 4f; timeScl = 35f; }}, new DrawDefault(),
-                Animations.spin("-pump", 6f, -5.5f, 0f), new DrawLiquidOutputs());
+                Animations.spin("-pump", 6f, -5.5f, 0f), new DrawRecipeOutputs());
         }};
     }
 
