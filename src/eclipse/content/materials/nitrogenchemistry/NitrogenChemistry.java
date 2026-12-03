@@ -21,7 +21,7 @@ public class NitrogenChemistry extends MaterialFamily{
             """);
         text("nitric-acid", "Nitric Acid",
             "A strong oxidizing acid made from ammonia. Used to produce nitrates. [scarlet]Corrodes ordinary liquid blocks; use polymer conduits and tanks.[]", """
-            Made from ammonia in the Pressure Reactor (twice as fast with platinum), or by absorbing nitrogen dioxide in water in the Chemical Reactor. Used for nitrates, aqua regia, fuel reprocessing and superconductors.
+            Made in two steps: the Pressure Reactor burns ammonia over platinum into nitrogen dioxide (Ostwald), and the Absorption Tower absorbs it with oxygen in water. The Platinum Refinery's nitrogen dioxide goes the same way. Used for nitrates, aqua regia, fuel reprocessing and superconductors.
             [scarlet]Corrosive.[]
             """);
         text("ammonium-nitrate", "Ammonium Nitrate",
@@ -29,8 +29,8 @@ public class NitrogenChemistry extends MaterialFamily{
             A powerful oxidizer made from nitric acid and ammonia. The Chemical Reactor mixes it with coal into blast compound, and the Minelayer can fire it directly as mines.
             """);
         text("nitrogen-dioxide", "Nitrogen Dioxide",
-            "A toxic brown gas given off when aqua regia dissolves platinum. Absorbed in water, it becomes nitric acid again.", """
-            The brown fumes of the Platinum Refinery. The Chemical Reactor absorbs it in water back into nitric acid, so part of the nitric acid in aqua regia comes back.
+            "A toxic brown gas: ammonia burned over platinum, or the fumes of aqua regia. Absorbed in water, it becomes nitric acid.", """
+            Made by the Pressure Reactor's Ostwald recipe and given off by the Platinum Refinery. The Absorption Tower absorbs it with oxygen in water into nitric acid, so part of the nitric acid in aqua regia comes back.
             """);
         text("ammonium-chloride", "Ammonium Chloride",
             "A white salt from ammonia and hydrochloric acid. Precipitates platinum out of solution.", """

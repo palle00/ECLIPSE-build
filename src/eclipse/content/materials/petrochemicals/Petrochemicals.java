@@ -13,7 +13,7 @@ public class Petrochemicals extends MaterialFamily{
     public Petrochemicals(){
         text("sulfur", "Sulfur",
             "Recovered from crude oil during distillation. Burned with oxygen to make sulfuric acid. Also caustic shells for Hail and Ripple that etch enemy armour.", """
-            Sulfur is a byproduct of refining: the Distillation Column recovers it from crude oil, and the Chemical Reactor recovers it from flue gas. Most of it goes into the Sulfuric Acid Plant.
+            Sulfur is a byproduct of refining: the Distillation Column recovers it from crude oil. Most of it goes into the Sulfuric Acid Plant.
 
             It is also caustic ammunition for Hail and Ripple: its shells etch enemy armor, so every other gun hits harder.
             """);
@@ -51,7 +51,7 @@ public class Petrochemicals extends MaterialFamily{
             """);
         text("flue-gas", "Flue Gas",
             "Hot exhaust from burning methane and waste: nitrogen and carbon dioxide with traces of sulfur dioxide. Vented when not piped away, but worth processing in a scrubber or gas separator.", """
-            Exhaust from methane, biofuel and waste burners. It is vented if not piped away, so it never blocks anything. Piped into an Chemical Reactor it gives sulfur; into a Gas Separator, nitrogen and carbon dioxide.
+            Exhaust from methane, biofuel and waste burners. It is vented if not piped away, so it never blocks anything. Piped into an Absorption Tower it gives up its sulfur dioxide; into a Gas Separator, nitrogen and carbon dioxide.
             """);
         text("carbon-dioxide", "Carbon Dioxide",
             "Captured from flue gas by the gas separator. Combined with hydrogen into methanol.", """

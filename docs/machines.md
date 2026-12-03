@@ -165,8 +165,13 @@ Optional parts, chained after `recipe(...)`:
 
 ### Moving a recipe to another machine
 
-When an update moves a recipe (the Chemical Reactor's gas recipes went to the Absorption Tower), note it on the old
-machine with `oldMachine.moved(product, newMachine)` in the new machine's `create()`. A save or schematic that still
+When an update moves a recipe (the Chemical Reactor's gas recipes went to the Absorption Tower), note it in the old
+machine's `create()`: `moved(nitricAcid, "eclipse-absorption-tower")`, with the new machine's full name (looked up
+when needed, so it doesn't matter which definition loads first).
+
+When a recipe keeps its place but its product changes (Ostwald made nitric acid in 1.1 and nitrogen dioxide since
+1.2), keep old configurations working with `alias(nitricAcid, recipe(...))`: a configuration naming the old product finds
+the recipe. A save or schematic that still
 names the recipe on the old machine then clears it there, and the status line says "This recipe moved to the Absorption
 Tower". A recipe keeps its name (its product, or its `.named(...)` content) when it moves, so schematics re-pointed at
 the new machine still find it.

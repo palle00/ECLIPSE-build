@@ -24,7 +24,7 @@ public class Glass extends MaterialFamily{
             """);
         text("soda-ash", "Soda Ash",
             "Sodium carbonate: sodium hydroxide carbonated with captured carbon dioxide. The flux of soda-lime glass, and the precipitant for lithium.", """
-            Sodium carbonate, made in the Chemical Reactor from sodium hydroxide and carbon dioxide (2 NaOH + CO2). Real glassmaking melts sand with soda ash, and real brine lithium is precipitated as lithium carbonate with it: the Blast Furnace and the Lithium Extractor use it. A good home for the CO2 from the gas separator, the fermenter and the arc furnace.
+            Sodium carbonate, made in the Absorption Tower from sodium hydroxide and carbon dioxide (2 NaOH + CO2). Real glassmaking melts sand with soda ash, and real brine lithium is precipitated as lithium carbonate with it: the Blast Furnace and the Lithium Extractor use it. A good home for the CO2 from the gas separator, the fermenter and the arc furnace.
             """);
     }
 

@@ -10,9 +10,9 @@ import eclipse.defs.*;
 import mindustry.content.*;
 import mindustry.type.*;
 
-/** The chlor-alkali process and acids: chlorine, sodium hydroxide, hydrochloric, sulfuric and nitric-hydrochloric acid, and acidic waste. */
+/** The chlor-alkali process and acids: chlorine, sodium hydroxide, hydrochloric, sulfuric and nitric-hydrochloric acid, sulfur dioxide and acidic waste. */
 public class Acids extends MaterialFamily{
-    public static Liquid chlorine, sodiumHydroxide, hydrochloricAcid, sulfuricAcid, aquaRegia, acidicWaste;
+    public static Liquid chlorine, sodiumHydroxide, hydrochloricAcid, sulfuricAcid, sulfurDioxide, aquaRegia, acidicWaste;
 
     public Acids(){
         text("chlorine", "Chlorine",
@@ -34,6 +34,11 @@ public class Acids extends MaterialFamily{
             "The workhorse of heavy chemistry. Used as battery electrolyte. Corrosive to units. [scarlet]Corrodes ordinary liquid blocks; use polymer conduits and tanks.[]", """
             Sulfur burned in oxygen and absorbed in water. Batteries, metal leaching, fertilizer, the Mineral Separator and electrowinning use it. Its plant gives off waste heat you can recover.
             [scarlet]Corrosive.[]
+            """);
+        text("sulfur-dioxide", "Sulfur Dioxide",
+            "A choking gas from burning sulfur. Absorbed with oxygen and water into sulfuric acid; also reduces gold.", """
+            Burned from sulfur in the Sulfuric Acid Plant, recovered from flue gas in the Absorption Tower, and given off by the Claus process and by flared hydrogen sulfide. The Absorption Tower turns it into sulfuric acid; the Chemical Reactor uses it to reduce gold.
+            [scarlet]Toxic:[] vented sulfur dioxide shows as a leak.
             """);
         text("aqua-regia", "Aqua Regia",
             "A mixture of hydrochloric and nitric acid, the only acid that dissolves platinum. [scarlet]Corrodes ordinary liquid blocks; use polymer conduits and tanks.[]", """
@@ -85,7 +90,13 @@ public class Acids extends MaterialFamily{
             coolant = false;
         }};
 
-        Chemistry.toxic(chlorine);
+        sulfurDioxide = new Liquid("sulfur-dioxide", Color.valueOf("d8d07a")){{
+            gas = true;
+            effect = StatusEffects.corroded;
+            coolant = false;
+        }};
+
+        Chemistry.toxic(chlorine, sulfurDioxide);
     }
 
     @Override
@@ -105,6 +116,6 @@ public class Acids extends MaterialFamily{
         m.after(chlorine, hydrochloricAcid);
         m.after(hydrochloricAcid, sulfuricAcid);
         m.after(NitrogenChemistry.nitricAcid, aquaRegia);
-        m.after(sulfuricAcid, acidicWaste);
+        m.after(sulfuricAcid, sulfurDioxide, acidicWaste);
     }
 }

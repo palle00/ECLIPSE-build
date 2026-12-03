@@ -82,15 +82,19 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
     public float pressurizeSpeed = 1f / 300f, depressurizeSpeed = 1f / 600f;
     /** The block was a {@link ChemicalReactor} in ECLIPSE 1.1 and earlier: its saves (revision 1) load into the first recipe. */
     public boolean wasChemicalReactor;
+    /** The block was a heat producer in ECLIPSE 1.1 and earlier: its saves (revision 0, with the heat after the crafter's data) load into the first recipe. */
+    public boolean wasHeatProducer;
+    /** Old names of recipes whose product changed, so saved and pasted configurations that use them still find the recipe. */
+    public final ObjectMap<String, Recipe> aliases = new ObjectMap<>();
     /** Some recipe gives heat out of the front (set in init). */
     public boolean usesHeatOut;
     /** How fast the heat output follows the recipe, per tick, as a fraction of its full value. */
     public float heatOutWarmup = 0.02f;
     /**
-     * Recipes that moved to another machine, by product name: a saved or pasted configuration that names one clears this
-     * machine's recipe, and its status says where the recipe went.
+     * Recipes that moved to another machine: product name to that machine's name. A saved or pasted configuration that
+     * names one clears this machine's recipe, and its status says where the recipe went.
      */
-    public final ObjectMap<String, Block> movedRecipes = new ObjectMap<>();
+    public final ObjectMap<String, String> movedRecipes = new ObjectMap<>();
 
     public RecipeCrafter(String name){
         super(name);
@@ -121,19 +125,29 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
     }
 
     public @Nullable Recipe recipeFor(@Nullable UnlockableContent output){
-        return output == null ? null : recipes.find(r -> r.output() == output);
+        if(output == null) return null;
+        Recipe r = recipes.find(rec -> rec.output() == output);
+        return r != null ? r : aliases.get(output.name);
     }
 
-    /** Notes that the recipe named by {@code product} now lives in {@code machine} (see {@link #movedRecipes}). */
-    public void moved(UnlockableContent product, Block machine){
+    /** Lets configurations that name {@code oldProduct} (what the recipe made before) still find {@code recipe}. */
+    public void alias(UnlockableContent oldProduct, Recipe recipe){
+        aliases.put(oldProduct.name, recipe);
+    }
+
+    /**
+     * Notes that the recipe named by {@code product} now lives in the machine named {@code machine} (its full name, e.g.
+     * "eclipse-absorption-tower"; looked up when needed, so the definitions can load in any order).
+     */
+    public void moved(UnlockableContent product, String machine){
         movedRecipes.put(product.name, machine);
     }
 
     /** The machine a recipe of this one moved to, by the configuration or product that named it, or null. */
     public @Nullable Block movedTo(@Nullable Object config){
-        if(config instanceof String s) return movedRecipes.get(s.substring(s.indexOf(':') + 1));
-        if(config instanceof UnlockableContent c) return movedRecipes.get(c.name);
-        return null;
+        String product = config instanceof String s ? s.substring(s.indexOf(':') + 1) : config instanceof UnlockableContent c ? c.name : null;
+        String machine = product == null ? null : movedRecipes.get(product);
+        return machine == null ? null : content.block(machine);
     }
 
     public boolean usesItem(Item item){
@@ -180,7 +194,8 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
     public @Nullable Recipe recipeOf(@Nullable Object config){
         if(config instanceof String s){
             String product = s.substring(s.indexOf(':') + 1);
-            return recipes.find(r -> r.output().name.equals(product));
+            Recipe r = recipes.find(rec -> rec.output().name.equals(product));
+            return r != null ? r : aliases.get(product);
         }
         if(config instanceof Integer v){
             int i = (v & 0xff) - 1;
@@ -757,10 +772,11 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
                 }
                 if(revision >= 4) filterUses = read.i();
             }else{
-                //saved as a GenericCrafter (gear press, ore crusher before 1.0): keep making the old product
+                //saved as a GenericCrafter (gear press, ore crusher before 1.0) or a heat producer: keep making the old product
                 float saved = progress;
                 select(recipes.first(), 0);
                 progress = saved;
+                if(wasHeatProducer) heatOut = read.f();
             }
         }
     }

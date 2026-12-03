@@ -32,7 +32,7 @@ public class PlatinumRefinery extends Machine{
             - [accent]Cooperite[]: the same, plus sulfuric acid out of the front.
             - [accent]Scrap[]: a little platinum directly, with acidic waste (tier II). Slow, but platinum anywhere.
 
-            Precipitate the chloroplatinic acid with ammonium chloride in the Chemical Reactor, then heat the salt in the Blast Furnace: 2.5 platinum per ore. The Chemical Reactor also absorbs the nitrogen dioxide in water back into nitric acid.
+            Precipitate the chloroplatinic acid with ammonium chloride in the Chemical Reactor, then heat the salt in the Blast Furnace: 2.5 platinum per ore. The Absorption Tower absorbs the nitrogen dioxide back into nitric acid.
 
             !warn Every output needs somewhere to go|A full output stops the refinery. Pipe the nitrogen dioxide (and the sulfuric acid) away, not only the chloroplatinic acid.
             """;
