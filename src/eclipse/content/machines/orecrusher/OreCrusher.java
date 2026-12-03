@@ -28,7 +28,7 @@ public class OreCrusher extends Machine{
         description = "Crushes scrap into crushed ore and sand, and crushes and sorts ore minerals into their metal (1 metal per ore, the simplest route).";
         kind = Kind.grind;
         wiki = """
-            Two jobs. Scrap: crushed into crushed ore (for the Ore Washer) and sand, on any map (tier I). Ore minerals from the ECLIPSE veins: crushed and sorted into their metal, 1 metal per ore, with no byproducts (tier II). For more metal per ore, use the Flotation Cell (1.5) or leach in the Electrolyzer (2).
+            Two jobs. Scrap: crushed into crushed ore (for the Ore Washer) and sand, on any map (tier I). Ore minerals from the ECLIPSE veins: crushed and sorted into their metal, 1 metal per ore, with no byproducts (tier II). For more metal per ore, use the Flotation Cell (1.5) or leach in the Electrolyzer (2). Of the platinum ores it takes only native platinum, which is already metal.
             """;
     }
 
@@ -46,7 +46,7 @@ public class OreCrusher extends Machine{
             recipe(2, 40f, with(cobaltite, 2), with(cobalt, 2));
             recipe(2, 40f, with(wolframite, 2), with(tungsten, 2));
             recipe(2, 40f, with(molybdenite, 2), with(molybdenum, 2));
-            recipe(2, 40f, with(sperrylite, 2), with(platinum, 2));
+            recipe(2, 40f, with(nativePlatinum, 2), with(platinum, 2));
             craftEffect = Fx.pulverize;
         }};
     }

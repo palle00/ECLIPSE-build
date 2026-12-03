@@ -139,7 +139,8 @@ return wireDrawer = new RecipeCrafter("wire-drawer"){{
 
 > [!IMPORTANT]
 > Each recipe is named by its first output, so two recipes of one machine can't share a first output. A recipe with
-> only liquid outputs passes `ItemStack.empty` and is named by its first liquid output.
+> only liquid outputs passes `ItemStack.empty` and is named by its first liquid output. When two recipes must share
+> one, `.named(...)` names one by something else.
 
 Optional parts, chained after `recipe(...)`:
 
@@ -152,6 +153,7 @@ Optional parts, chained after `recipe(...)`:
 | `.heat(8f)` | Needs that much heat from adjacent heaters; stops below it. |
 | `.catalyst(platinum, 60)` | Needs one platinum in the machine, used up every 60 crafts. |
 | `.pressure(0.8f)` | Builds up 80% pressure with power before it runs; loses it slowly while idle. |
+| `.named(cooperite)` | Names the recipe by other content (usually its input) when two recipes share a first output: the Platinum Refinery dissolves three ores into the same acid. |
 
 > [!WARNING]
 > A full liquid output stops the machine, unless the recipe is `.vented()`. Every waste liquid needs somewhere to go.

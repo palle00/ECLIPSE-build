@@ -29,6 +29,8 @@ public class Recipe{
     public float pressure;
     /** Liquid outputs are vented when nothing takes them (exhaust gases), instead of stopping the machine. */
     public boolean vented;
+    /** Names the recipe instead of its first output (see {@link #named}). */
+    public @Nullable UnlockableContent name;
 
     public Recipe(int tier, float time, ItemStack[] inputs, ItemStack[] outputs){
         if(tier < 1 || tier > RecipeCrafter.maxTier) throw new IllegalArgumentException("recipe tier must be 1-" + RecipeCrafter.maxTier + ", got " + tier);
@@ -55,6 +57,12 @@ public class Recipe{
     /** The liquid outputs are exhaust: vented when nothing takes them, so they never stop the machine. */
     public Recipe vented(){
         vented = true;
+        return this;
+    }
+
+    /** Names the recipe by this content (usually its input) when two recipes of the machine share a first output. */
+    public Recipe named(UnlockableContent content){
+        name = content;
         return this;
     }
 
@@ -111,8 +119,9 @@ public class Recipe{
         return acid() != null && Structs.contains(liquidOutputs, s -> AugmentationCoupler.wasteLiquids.contains(s.liquid));
     }
 
-    /** What names this recipe: its first item output, or its first liquid output for liquid-only recipes. */
+    /** What names this recipe: its {@link #name}, else its first item output, or its first liquid output for liquid-only recipes. */
     public UnlockableContent output(){
+        if(name != null) return name;
         return outputs.length > 0 ? outputs[0].item : liquidOutputs[0].liquid;
     }
 

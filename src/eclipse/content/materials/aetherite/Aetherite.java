@@ -60,6 +60,6 @@ public class Aetherite extends MaterialFamily{
         m.after(Items.phaseFabric, aetherite);
         m.after(aetherite, superconductor);
         m.after(superconductor, superconductingMotor);
-        m.after(Platinum.orePlatinum, oreAetherite);
+        m.after(Platinum.oreCooperite, oreAetherite);
     }
 }

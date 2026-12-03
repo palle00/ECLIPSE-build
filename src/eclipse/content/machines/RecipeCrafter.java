@@ -74,6 +74,8 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
     public boolean usesCatalyst, usesPressure;
     /** Pressure gained per tick at full power / lost per tick while idle. */
     public float pressurizeSpeed = 1f / 300f, depressurizeSpeed = 1f / 600f;
+    /** The block was a {@link ChemicalReactor} in ECLIPSE 1.1 and earlier: its saves (revision 1) load into the first recipe. */
+    public boolean wasChemicalReactor;
 
     public RecipeCrafter(String name){
         super(name);
@@ -654,7 +656,13 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         @Override
         public void read(Reads read, byte revision){
             super.read(read, revision);
-            if(revision >= 1){
+            if(wasChemicalReactor && revision == 1){
+                float saved = progress;
+                select(recipes.first(), 0);
+                progress = saved;
+                pressure = read.f();
+                catalystUses = read.i();
+            }else if(revision >= 1){
                 short id = read.s();
                 boolean liquid = revision >= 2 && read.b() == 1;
                 int lvl = read.b();

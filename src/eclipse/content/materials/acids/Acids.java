@@ -36,7 +36,7 @@ public class Acids extends MaterialFamily{
             """);
         text("aqua-regia", "Aqua Regia",
             "A mixture of hydrochloric and nitric acid, the only acid that dissolves platinum. [scarlet]Corrodes ordinary liquid blocks; use polymer conduits and tanks.[]", """
-            Hydrochloric and nitric acid mixed; the only acid that dissolves platinum. The Platinum Refinery uses it.
+            Hydrochloric and nitric acid mixed; the only acid that dissolves platinum. The Platinum Refinery dissolves platinum ore and scrap in it.
             [scarlet]Corrosive.[]
             """);
         text("acidic-waste", "Acidic Waste",

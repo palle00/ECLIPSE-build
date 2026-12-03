@@ -75,7 +75,7 @@ public class Titanium extends MaterialFamily{
 
     @Override
     public void menu(Menu m){
-        m.after(Platinum.sperrylite, hotTitanium);
+        m.after(Platinum.cooperite, hotTitanium);
         m.after(hotTitanium, titaniumRod);
         m.after(titaniumRod, titaniumGear);
         m.after(titaniumGear, titaniumPlate);

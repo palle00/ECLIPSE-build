@@ -18,6 +18,8 @@ import static eclipse.content.materials.glass.Glass.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.magnesium.Magnesium.*;
 import static eclipse.content.materials.nickel.Nickel.*;
+import static eclipse.content.materials.nitrogenchemistry.NitrogenChemistry.*;
+import static eclipse.content.materials.platinum.Platinum.*;
 import static eclipse.content.materials.superalloy.Superalloy.*;
 import static eclipse.content.materials.titanium.Titanium.*;
 import static mindustry.type.ItemStack.*;
@@ -27,10 +29,10 @@ public class BlastFurnace extends Machine{
 
     public BlastFurnace(){
         name = "Blast Furnace";
-        description = "Melts and hot-forms with heat from adjacent heaters: hot superalloy, superalloy frames, Kroll titanium (with magnesium under argon), soda-lime glass (sand with soda ash) and reinforced glass. Each recipe stops below the heat it needs.";
+        description = "Melts and hot-forms with heat from adjacent heaters: hot superalloy, superalloy frames, Kroll titanium (with magnesium under argon), soda-lime glass (sand with soda ash), reinforced glass, platinum sponge from ammonium hexachloroplatinate, and hydrochloric acid roasted out of iron(III) chloride. Each recipe stops below the heat it needs.";
         kind = Kind.furnace;
         wiki = """
-            The heat-driven furnace. Point heaters at it (industrial, electric or geothermal, through heat exchangers or thermal storage). Hot superalloy from nickel, chromium and cobalt (8 heat, tier III power); superalloy frames hot-formed from superalloy plates, titanium rods and bolts (8 heat, tier III); soda-lime glass from sand with a soda ash flux (6 heat, tier II); reinforced glass from metaglass and titanium (5 heat, tier II); hot titanium by the Kroll process: sand chlorinated with coal, the titanium chloride reduced with magnesium under argon (10 heat, tier III). Below a recipe's heat the furnace stops. Superalloy and glass come out hot: a Vacuum Freezer cools them.
+            The heat-driven furnace. Point heaters at it (industrial, electric or geothermal, through heat exchangers or thermal storage). Hot superalloy from nickel, chromium and cobalt (8 heat, tier III power); superalloy frames hot-formed from superalloy plates, titanium rods and bolts (8 heat, tier III); soda-lime glass from sand with a soda ash flux (6 heat, tier II); reinforced glass from metaglass and titanium (5 heat, tier II); hot titanium by the Kroll process: sand chlorinated with coal, the titanium chloride reduced with magnesium under argon (10 heat, tier III); [accent]platinum sponge[]: ammonium hexachloroplatinate broken down into platinum, giving back ammonium chloride, with hydrochloric acid and nitrogen that vent if nothing takes them (8 heat, tier III); [accent]acid regeneration[]: iron(III) chloride from the Platinum Refinery roasted with water into hydrochloric acid (6 heat, tier III). Below a recipe's heat the furnace stops. Superalloy and glass come out hot: a Vacuum Freezer cools them.
 
             !warn Most common mistake: not enough heat|A heater only gives its full heat when its whole side touches the furnace. Two Electric Heaters on two sides give 4 + 4 = 8, exactly what superalloy needs.
 
@@ -51,6 +53,9 @@ public class BlastFurnace extends Machine{
             recipe(2, 60f, with(Items.sand, 3, sodaAsh, 1), with(hotMetaglass, 3)).heat(6f);
             recipe(2, 60f, with(Items.metaglass, 2, Items.titanium, 1), with(hotReinforcedGlass, 1)).heat(5f);
             recipe(3, 60f, with(Items.sand, 4, Items.coal, 2, magnesium, 1), with(hotTitanium, 2)).liquidsIn(chlorine, 4f / 60f, argon, 1f / 60f).heat(10f);
+            recipe(3, 90f, with(ammoniumHexachloroplatinate, 2), with(platinum, 5, ammoniumChloride, 1))
+                .liquidsOut(hydrochloricAcid, 3f / 60f, Liquids.nitrogen, 1f / 60f).vented().heat(8f);
+            recipe(3, 60f, with(ferricChloride, 2), ItemStack.empty).liquidsIn(Liquids.water, 3f / 60f).liquidsOut(hydrochloricAcid, 4f / 60f).heat(6f);
             craftEffect = Fx.smeltsmoke;
             drawer = new DrawMulti(new DrawDefault(),
                 new DrawParticles(){{ color = Color.valueOf("ffb060"); particles = 10; particleRad = 4f; particleSize = 1f; particleLife = 45f; alpha = 0.8f; }},

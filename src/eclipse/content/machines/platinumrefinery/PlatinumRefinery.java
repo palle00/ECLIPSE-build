@@ -13,6 +13,7 @@ import mindustry.world.draw.*;
 
 import static eclipse.content.materials.acids.Acids.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
+import static eclipse.content.materials.nitrogenchemistry.NitrogenChemistry.*;
 import static eclipse.content.materials.platinum.Platinum.*;
 import static eclipse.content.materials.polymers.Polymers.*;
 import static mindustry.type.ItemStack.*;
@@ -22,27 +23,38 @@ public class PlatinumRefinery extends Machine{
 
     public PlatinumRefinery(){
         name = "Platinum Refinery";
-        description = "Dissolves trace platinum out of scrap with aqua regia. Produces acidic waste.";
+        description = "Dissolves platinum ore in aqua regia into chloroplatinic acid, or trace platinum out of scrap. Gives off nitrogen dioxide.";
         kind = Kind.chemical;
         wiki = """
-            Dissolves trace platinum out of scrap with aqua regia. Slow, but platinum anywhere. Its acidic waste must be neutralized.
+            The first step of platinum refining. Tap it to pick what to dissolve in aqua regia:
+            - [accent]Native platinum[]: chloroplatinic acid out of the left, nitrogen dioxide out of the right.
+            - [accent]Isoferroplatinum[]: the same, plus iron(III) chloride as an item.
+            - [accent]Cooperite[]: the same, plus sulfuric acid out of the front.
+            - [accent]Scrap[]: a little platinum directly, with acidic waste (tier II). Slow, but platinum anywhere.
+
+            Precipitate the chloroplatinic acid with ammonium chloride in the Chemical Reactor, then heat the salt in the Blast Furnace: 2.5 platinum per ore. The Chemical Reactor also absorbs the nitrogen dioxide in water back into nitric acid.
+
+            !warn Every output needs somewhere to go|A full output stops the refinery. Pipe the nitrogen dioxide (and the sulfuric acid) away, not only the chloroplatinic acid.
             """;
     }
 
     @Override
     public Block create(){
-        return platinumRefinery = new ChemicalReactor("platinum-refinery"){{
+        return platinumRefinery = new RecipeCrafter("platinum-refinery"){{
             requirements(Category.crafting, with(polyethylene, 40, Items.titanium, 50, Items.silicon, 40, Items.metaglass, 30, pressureCasing, 15));
             size = 2;
             health = 320;
             itemCapacity = 20;
             liquidCapacity = 30f;
-            craftTime = 120f;
-            consumeItems(with(Items.scrap, 4));
-            consumeLiquid(aquaRegia, 4f / 60f);
-            consumePower(1f);
-            outputItem = new ItemStack(platinum, 1);
-            outputLiquid = new LiquidStack(acidicWaste, 3f / 60f);
+            wasChemicalReactor = true;
+            //the 1.1 refinery's only recipe stays first: refineries in old saves keep making it
+            recipe(2, 120f, with(Items.scrap, 4), with(platinum, 1)).liquidsIn(aquaRegia, 4f / 60f).liquidsOut(acidicWaste, 3f / 60f).named(Items.scrap);
+            recipe(3, 120f, with(nativePlatinum, 2), ItemStack.empty).liquidsIn(aquaRegia, 4f / 60f)
+                .liquidsOut(chloroplatinicAcid, 4f / 60f, nitrogenDioxide, 2f / 60f).sides(1, 3).named(nativePlatinum);
+            recipe(3, 120f, with(isoferroplatinum, 2), with(ferricChloride, 1)).liquidsIn(aquaRegia, 5f / 60f)
+                .liquidsOut(chloroplatinicAcid, 4f / 60f, nitrogenDioxide, 2f / 60f).sides(1, 3).named(isoferroplatinum);
+            recipe(3, 120f, with(cooperite, 2), ItemStack.empty).liquidsIn(aquaRegia, 5f / 60f)
+                .liquidsOut(chloroplatinicAcid, 4f / 60f, nitrogenDioxide, 2f / 60f, sulfuricAcid, 1f / 60f).sides(1, 3, 0).named(cooperite);
             craftEffect = Fx.smeltsmoke;
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(aquaRegia, 3f),
                 new DrawBubbles(Color.valueOf("ffe0b0")){{ amount = 10; radius = 1f; spread = 3.5f; timeScl = 30f; }}, new DrawDefault());
