@@ -19,6 +19,7 @@ import static eclipse.content.materials.catalysts.SpentCatalysts.*;
 import static eclipse.content.materials.chromium.Chromium.*;
 import static eclipse.content.materials.cobalt.Cobalt.*;
 import static eclipse.content.materials.copper.Copper.*;
+import static eclipse.content.materials.lead.Lead.*;
 import static eclipse.content.materials.magnesium.Magnesium.*;
 import static eclipse.content.materials.molybdenum.Molybdenum.*;
 import static eclipse.content.materials.nickel.Nickel.*;
@@ -26,6 +27,7 @@ import static eclipse.content.materials.nuclear.Nuclear.*;
 import static eclipse.content.materials.petrochemicals.Petrochemicals.*;
 import static eclipse.content.materials.platinum.Platinum.*;
 import static eclipse.content.materials.preciousmetals.PreciousMetals.*;
+import static eclipse.content.materials.titanium.Titanium.*;
 import static eclipse.content.materials.tungsten.Tungsten.*;
 import static eclipse.content.materials.water.Water.*;
 import static mindustry.type.ItemStack.*;
@@ -39,6 +41,8 @@ public class Electrolyzer extends Machine{
         kind = Kind.electric;
         wiki = """
             Every electrolysis in one machine. Tap it to pick: [accent]water[] (purified water into hydrogen out of the left and oxygen out of the right, 2:1, tier II), [accent]chlor-alkali[] (brine into chlorine left, hydrogen right and sodium hydroxide out of the front, tier II), [accent]Hall-Heroult[] (alumina with petroleum coke anodes into hot aluminium, tier III) [accent]magnesium[] (from brine with hydrochloric acid, tier III), [accent]ore leaching[] (an ore mineral dissolved in sulfuric acid and electrowon: 2 metal per ore, plus byproducts such as cobalt and platinum from pentlandite (or, slower and with less nickel, anode slime with gold and palladium in it: [accent]pure refining[]); of the platinum ores it leaches isoferroplatinum; spent sulfuric acid out, for regeneration; tier III) or [accent]electrowinning[] (scrap dissolved in sulfuric acid plated out as copper and lead, tier II; the spent acid leaves as spent sulfuric acid). [accent]Heavy water[] (long electrolysis of purified water concentrates D2O: a trickle out of the front, hydrogen left, oxygen right, tier III), [accent]deuterium[] (heavy water into deuterium left and oxygen right, tier III) and [accent]sodium[] (brine into liquid sodium left and chlorine right, tier III) feed the fusion and breeder reactors. The output sides turn with the machine; arrows show them while you place it.
+
+            !warn Electrodes wear out|Chlor-alkali eats its titanium anode (one titanium plate per 40 crafts) and electrowinning its lead anode (one lead plate per 40 crafts). Feed plates in with the rest, or those recipes stop.
 
             !warn Each liquid leaves from its own side|Recipes with several liquid outputs send each out of a fixed side, relative to the way the machine faces. Coloured arrows show them while you place it, and the Build examples tab shows every recipe with its pipes on the right sides.
             """;
@@ -55,7 +59,7 @@ public class Electrolyzer extends Machine{
             recipe(2, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(purifiedWater, 12f / 60f)
                 .liquidsOut(Liquids.hydrogen, 8f / 60f, oxygen, 4f / 60f).sides(1, 3);
             recipe(2, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(brine, 6f / 60f)
-                .liquidsOut(chlorine, 3f / 60f, Liquids.hydrogen, 3f / 60f, sodiumHydroxide, 6f / 60f).sides(1, 3, 0);
+                .liquidsOut(chlorine, 3f / 60f, Liquids.hydrogen, 3f / 60f, sodiumHydroxide, 6f / 60f).sides(1, 3, 0).catalyst(titaniumPlate, 40);
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(purifiedWater, 24f / 60f)
                 .liquidsOut(heavyWater, 0.6f / 60f, Liquids.hydrogen, 15f / 60f, oxygen, 7.5f / 60f).sides(0, 1, 3);
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(heavyWater, 6f / 60f)
@@ -76,7 +80,7 @@ public class Electrolyzer extends Machine{
             recipe(3, 120f, with(spentMolybdenumCatalyst, 4), with(molybdenum, 2)).liquidsIn(sulfuricAcid, 4f / 60f)
                 .liquidsOut(spentSulfuricAcid, 2f / 60f).named(spentMolybdenumCatalyst);
             recipe(3, 120f, with(isoferroplatinum, 4), with(platinum, 8)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 2f / 60f);
-            recipe(2, 60f, with(Items.scrap, 2), with(Items.copper, 2, Items.lead, 1)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 1f / 60f);
+            recipe(2, 60f, with(Items.scrap, 2), with(Items.copper, 2, Items.lead, 1)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 1f / 60f).catalyst(leadPlate, 40);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(purifiedWater, 4f),
                 new DrawBubbles(Color.white){{ amount = 24; radius = 1.4f; spread = 9f; timeScl = 30f; }}, new DrawDefault(),
                 new DrawGlowRegion(){{ color = EclipsePal.electric; }});

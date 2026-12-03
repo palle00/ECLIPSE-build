@@ -29,7 +29,7 @@ public class SulfuricAcidPlant extends Machine{
         kind = Kind.chemical;
         wiki = """
             Tap it to pick a recipe:
-            - [accent]Sulfuric acid[]: sulfur burned in oxygen and absorbed in purified water, in one step. The reaction gives off 4 heat out of the front: put a Heat Exchanger and an Industrial Boiler there to turn it into steam.
+            - [accent]Sulfuric acid[]: sulfur burned in oxygen and absorbed in purified water, in one step. The reaction gives off 1.75 heat out of the front: lead it through a Heat Exchanger to a machine that needs a little heat, or gather several plants' heat for an Industrial Boiler.
             - [accent]Sulfur dioxide[]: sulfur burned in oxygen, with no water. For the Absorption Tower (which makes the acid from it) and for reducing gold. Less heat, since the absorption step happens elsewhere.
             - [accent]Regeneration[]: spent sulfuric acid cracked in a methane flame back into sulfur dioxide, out of the left (tier III). The flame's flue gas leaves out of the right, or is vented. The sulfur dioxide becomes fresh acid in the Absorption Tower: recovered acid costs methane and power, but no sulfur.
 
@@ -48,7 +48,7 @@ public class SulfuricAcidPlant extends Machine{
             wasHeatProducer = true;
             //the 1.1 plant's only recipe stays first: plants in old saves keep making it
             recipe(1, 60f, with(sulfur, 1), ItemStack.empty).liquidsIn(oxygen, 4f / 60f, purifiedWater, 4f / 60f)
-                .liquidsOut(sulfuricAcid, 8f / 60f).heatOut(4f);
+                .liquidsOut(sulfuricAcid, 8f / 60f).heatOut(1.75f);
             recipe(1, 60f, with(sulfur, 1), ItemStack.empty).liquidsIn(oxygen, 3f / 60f).liquidsOut(sulfurDioxide, 3f / 60f).heatOut(0.9f);
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(spentSulfuricAcid, 6f / 60f, methane, 2f / 60f)
                 .liquidsOut(sulfurDioxide, 6f / 60f, flueGas, 4f / 60f).sides(1, 3).vented(flueGas).named(spentSulfuricAcid);
