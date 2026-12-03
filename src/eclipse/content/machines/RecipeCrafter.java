@@ -223,7 +223,8 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         Seq<ItemStack> outs = new Seq<>();
         ObjectSet<String> names = new ObjectSet<>(); //by name: configurations name recipes that way
         for(Recipe r : recipes){
-            if(r.outputs.length == 0 && r.liquidOutputs.length == 0) throw new IllegalStateException(name + " has a recipe without outputs");
+            //a recipe without outputs only burns or disposes of its input (the Flare Stack): it must be named
+            if(r.outputs.length == 0 && r.liquidOutputs.length == 0 && r.name == null) throw new IllegalStateException(name + " has a recipe without outputs");
             if(!names.add(r.output().name)) throw new IllegalStateException(name + " has two recipes for " + r.output().name);
             if(r.heat > 0f && r.heatOut > 0f) throw new IllegalStateException(name + ": a recipe can't both need heat and give it out (" + r.output().name + ")");
             for(ItemStack s : r.outputs) if(!outs.contains(o -> o.item == s.item)) outs.add(s);

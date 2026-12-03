@@ -1,0 +1,58 @@
+package eclipse.content.machines.flarestack;
+
+import eclipse.content.machines.*;
+import eclipse.content.machines.Polish.*;
+import eclipse.content.machines.absorptiontower.*;
+import eclipse.setup.*;
+import mindustry.content.*;
+import mindustry.ctype.*;
+import mindustry.type.*;
+import mindustry.world.*;
+import mindustry.world.draw.*;
+
+import static eclipse.content.materials.petrochemicals.Petrochemicals.*;
+import static mindustry.type.ItemStack.*;
+
+public class FlareStack extends Machine{
+    public static Block flareStack;
+
+    public FlareStack(){
+        name = "Flare Stack";
+        description = "Burns whatever combustible gas reaches it: hydrogen, methane, ethylene or propylene. Makes nothing; its exhaust is vented.";
+        kind = Kind.combustion;
+        wiki = """
+            The safety valve of a chemical plant: it burns the combustible gases you have no use for, so the machine making them never stops on a full output. It takes [accent]hydrogen[], [accent]methane[], [accent]ethylene[] and [accent]propylene[], whichever arrives (12 per second), and vents the exhaust.
+
+            It only burns what burns. Chlorine, nitrogen dioxide, sulfur dioxide and hydrogen chloride go to the Absorption Tower instead.
+
+            !warn It's a waste|Every unit it burns could have been fuel or feedstock. A flare that is always lit means a gas has no proper home yet.
+            """;
+    }
+
+    @Override
+    public Block create(){
+        return flareStack = new RecipeCrafter("flare-stack"){{
+            requirements(Category.crafting, with(Items.lead, 20, Items.titanium, 15, Items.graphite, 10));
+            size = 1;
+            health = 150;
+            liquidCapacity = 24f;
+            autoSelect = true;
+            recipe(1, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(Liquids.hydrogen, 12f / 60f).named(Liquids.hydrogen);
+            recipe(1, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(methane, 12f / 60f).liquidsOut(flueGas, 12f / 60f).vented().named(methane);
+            recipe(1, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(ethylene, 12f / 60f).liquidsOut(flueGas, 18f / 60f).vented().named(ethylene);
+            recipe(1, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(propylene, 12f / 60f).liquidsOut(flueGas, 24f / 60f).vented().named(propylene);
+            drawer = new DrawMulti(new DrawDefault(),
+                new DrawGlowRegion("-flame"){{ color = EclipsePal.heatGlow; alpha = 0.95f; glowScale = 3f; glowIntensity = 0.6f; }});
+        }};
+    }
+
+    @Override
+    public UnlockableContent researchAfter(){
+        return AbsorptionTower.absorptionTower;
+    }
+
+    @Override
+    public Content menuAfter(){
+        return AbsorptionTower.absorptionTower;
+    }
+}
