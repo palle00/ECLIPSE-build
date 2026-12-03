@@ -12,7 +12,7 @@ import mindustry.type.*;
 /** Nitrogen chemistry: ammonia, nitric acid, nitrogen dioxide, ammonium nitrate and ammonium chloride. */
 public class NitrogenChemistry extends MaterialFamily{
     public static Liquid ammonia, nitricAcid, nitrogenDioxide;
-    public static Item ammoniumNitrate, ammoniumChloride;
+    public static Item ammoniumNitrate, ammoniumChloride, urea;
 
     public NitrogenChemistry(){
         text("ammonia", "Ammonia",
@@ -27,6 +27,10 @@ public class NitrogenChemistry extends MaterialFamily{
         text("ammonium-nitrate", "Ammonium Nitrate",
             "A powerful oxidizer. Mixed with coal into blast compound. Highly explosive.", """
             A powerful oxidizer made from nitric acid and ammonia. The Chemical Reactor mixes it with coal into blast compound, and the Minelayer can fire it directly as mines.
+            """);
+        text("urea", "Urea",
+            "Ammonia and carbon dioxide combined under pressure. A rich fertilizer, and it scrubs nitrogen dioxide into plain nitrogen.", """
+            Made in the Pressure Reactor from ammonia and captured carbon dioxide (70% pressure): a second big use for carbon dioxide. The Chemical Reactor granulates it into fertilizer (3 per urea), and the Absorption Tower uses it to turn nitrogen dioxide into nitrogen, the alternative to making nitric acid from it.
             """);
         text("nitrogen-dioxide", "Nitrogen Dioxide",
             "A toxic brown gas: ammonia burned over platinum, or the fumes of aqua regia. Absorbed in water, it becomes nitric acid.", """
@@ -69,6 +73,10 @@ public class NitrogenChemistry extends MaterialFamily{
             cost = 0.8f;
         }};
 
+        urea = new Item("urea", Color.valueOf("f4f4ee")){{
+            cost = 0.9f;
+        }};
+
         Chemistry.markToxic(nitrogenDioxide);
     }
 
@@ -84,6 +92,6 @@ public class NitrogenChemistry extends MaterialFamily{
         m.after(Water.wastewater, ammonia);
         m.after(ammonia, nitricAcid);
         m.after(nitricAcid, nitrogenDioxide);
-        m.after(Items.blastCompound, ammoniumNitrate, ammoniumChloride);
+        m.after(Items.blastCompound, ammoniumNitrate, ammoniumChloride, urea);
     }
 }

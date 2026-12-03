@@ -32,6 +32,7 @@ public class AbsorptionTower extends Machine{
             - [accent]Flue gas scrubbing[]: sodium sulfite in the tower takes the sulfur dioxide out of flue gas and gives it back pure, out of the left; a little sodium hydroxide makes up what is lost with the wastewater, out of the right. The rest of the flue gas leaves clean.
             - [accent]Soda ash[]: carbon dioxide with sodium hydroxide.
             - [accent]Chlorine scrubbing[]: chlorine with sodium hydroxide, through a nickel bed that breaks the bleach down: brine out of the left, oxygen out of the right. The safe way to get rid of chlorine, and the brine goes back to chlor-alkali.
+            - [accent]NO2 scrubbing[]: nitrogen dioxide reduced with urea into plain nitrogen (tier III), when you need the nitrogen dioxide gone rather than turned into acid.
 
             !tip Put one on every vent|A machine venting a toxic gas shows puffs and says so in its status. Pipe the gas here instead.
             """;
@@ -53,6 +54,7 @@ public class AbsorptionTower extends Machine{
             recipe(2, 60f, ItemStack.empty, with(sodaAsh, 1)).liquidsIn(sodiumHydroxide, 4f / 60f, carbonDioxide, 2f / 60f);
             recipe(2, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(chlorine, 3f / 60f, sodiumHydroxide, 6f / 60f)
                 .liquidsOut(brine, 6f / 60f, oxygen, 1.5f / 60f).sides(1, 3);
+            recipe(3, 60f, with(urea, 2), ItemStack.empty).liquidsIn(nitrogenDioxide, 9f / 60f).liquidsOut(Liquids.nitrogen, 10f / 60f);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(), new DrawDefault());
         }};
     }
