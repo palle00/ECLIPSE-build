@@ -9,7 +9,7 @@ import mindustry.type.*;
 /** Oil refining and the C1-C3 chemistry: fuels, olefins, methanol, sulfur and coke, and the flue gas they leave. */
 public class Petrochemicals extends MaterialFamily{
     public static Item sulfur, petroleumCoke;
-    public static Liquid methane, hydrogenSulfide, naphtha, hydrotreatedNaphtha, diesel, ethylene, propylene, acrylonitrile, methanol, flueGas, carbonDioxide;
+    public static Liquid methane, hydrogenSulfide, naphtha, hydrotreatedNaphtha, reformate, diesel, ethylene, propylene, acrylonitrile, methanol, flueGas, carbonDioxide;
 
     public Petrochemicals(){
         text("sulfur", "Sulfur",
@@ -38,6 +38,10 @@ public class Petrochemicals extends MaterialFamily{
         text("hydrotreated-naphtha", "Hydrotreated Naphtha",
             "Naphtha with its sulfur taken out with hydrogen. Cracks into more ethylene, and burns as clean fuel.", """
             The Pressure Reactor hydrotreats naphtha with hydrogen over a molybdenum catalyst: the sulfur leaves as hydrogen sulfide (for the Claus process). The clean naphtha gives the Steam Cracker 20% more ethylene than plain naphtha, and the Biofuel Engine burns it like diesel. A place for spare hydrogen.
+            """);
+        text("reformate", "Reformate",
+            "High-octane aromatic fuel reformed from naphtha over platinum. Gives 1.5x the power in the Biofuel Engine.", """
+            The Pressure Reactor reforms naphtha over a platinum catalyst into reformate and a lot of hydrogen. Use hydrotreated naphtha: plain naphtha's sulfur poisons the platinum, which then lasts half as long. Reformate gives the Biofuel Engine 1.5x the power of diesel, and it is the steadier solvent for the Solvent Extraction Unit's gold step (it breaks down half as fast).
             """);
         text("diesel", "Diesel",
             "A middle distillate of crude oil. Fuel in ANFO explosives and the solvent carrier in fuel reprocessing.", """
@@ -90,6 +94,13 @@ public class Petrochemicals extends MaterialFamily{
             flammability = 1.1f;
             explosiveness = 0.5f;
             viscosity = 0.6f;
+            coolant = false;
+        }};
+
+        reformate = new Liquid("reformate", Color.valueOf("f0d070")){{
+            flammability = 1.2f;
+            explosiveness = 0.6f;
+            viscosity = 0.55f;
             coolant = false;
         }};
 
@@ -172,7 +183,7 @@ public class Petrochemicals extends MaterialFamily{
         m.after(Items.coal, sulfur);
         m.after(sulfur, petroleumCoke);
         m.after(Liquids.oil, methane);
-        m.after(methane, hydrogenSulfide, naphtha, hydrotreatedNaphtha);
+        m.after(methane, hydrogenSulfide, naphtha, hydrotreatedNaphtha, reformate);
         m.after(naphtha, diesel);
         m.after(diesel, ethylene);
         m.after(methanol, propylene);

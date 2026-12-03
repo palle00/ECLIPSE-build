@@ -24,7 +24,7 @@ public class BiofuelEngine extends Machine{
 
     public BiofuelEngine(){
         name = "Biofuel Engine";
-        description = "Burns biofuel, diesel or hydrotreated naphtha for power. Exhaust leaves as flue gas; pipe it away to use it, or it is vented.";
+        description = "Burns biofuel, diesel, hydrotreated naphtha or reformate (1.5x the power) for power. Exhaust leaves as flue gas; pipe it away to use it, or it is vented.";
         kind = Kind.combustion;
         wiki = """
             Burns biofuel or diesel for power (150/s either way). Biofuel is renewable if you run biomass growers and a fermenter; diesel is the Distillation Column's surplus, which little else uses.
@@ -39,7 +39,13 @@ public class BiofuelEngine extends Machine{
             health = 300;
             liquidCapacity = 20f;
             powerProduction = 2.5f;
-            consume(new ConsumeLiquidFilter(l -> l == biofuel || l == diesel || l == hydrotreatedNaphtha, 4f / 60f)); //diesel too: the distillation column makes more than anything else uses
+            //diesel too: the distillation column makes more than anything else uses
+            consume(new ConsumeLiquidFilter(l -> l == biofuel || l == diesel || l == hydrotreatedNaphtha || l == reformate, 4f / 60f){
+                @Override
+                public float liquidEfficiencyMultiplier(Liquid liquid){
+                    return liquid == reformate ? 1.5f : 1f;
+                }
+            });
             outputLiquid = new LiquidStack(flueGas, 6f / 60f);
             generateEffect = Fx.generatespark;
             effectChance = 0.05f;

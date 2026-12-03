@@ -45,6 +45,8 @@ public class MachineStatus{
         public @Nullable Block block;
         /** Crafts' worth of filter left while working (0: no filter in use). */
         public int filterLeft;
+        /** What is poisoning the running recipe's catalyst, or null. */
+        public @Nullable UnlockableContent poisonedBy;
 
         /** A copy of another status (the wiki keeps why a machine stopped after the machine moves on). */
         public Status copy(Status o){
@@ -54,6 +56,7 @@ public class MachineStatus{
             need = o.need;
             block = o.block;
             filterLeft = o.filterLeft;
+            poisonedBy = o.poisonedBy;
             return this;
         }
 
@@ -71,8 +74,9 @@ public class MachineStatus{
         public String text(){
             String name = content == null ? "" : content.localizedName;
             return switch(kind){
-                case working -> filterLeft > 0 ? Core.bundle.get("eclipse-status.working") + " · " + Core.bundle.format("eclipse-status.filter", filterLeft)
-                    : Core.bundle.get("eclipse-status.working");
+                case working -> Core.bundle.get("eclipse-status.working")
+                    + (filterLeft > 0 ? " · " + Core.bundle.format("eclipse-status.filter", filterLeft) : "")
+                    + (poisonedBy != null ? " · " + Core.bundle.format("eclipse-status.poisoned", poisonedBy.localizedName) : "");
                 case disabled -> Core.bundle.get("eclipse-status.disabled");
                 case outputFull -> Core.bundle.format("eclipse-status.output-full", name);
                 case noPower -> Core.bundle.get("eclipse-status.no-power");
@@ -106,6 +110,7 @@ public class MachineStatus{
         s.need = 0f;
         s.block = null;
         s.filterLeft = 0;
+        s.poisonedBy = null;
         if(!b.enabled) return s.set(Kind.disabled, null, 0f);
         if(outputBlocked(b, s) != null) return s;
 
@@ -189,6 +194,7 @@ public class MachineStatus{
         if(b instanceof RecipeBuild r){
             if(r.leaking != null) return s.set(Kind.venting, r.leaking, 0f);
             if(r.filtered()) s.filterLeft = Math.max(b.items.get(r.recipe.filter) * r.recipe.craftsPerFilter - r.filterUses, 0);
+            s.poisonedBy = r.recipe.poisonedBy;
         }
         return s;
     }

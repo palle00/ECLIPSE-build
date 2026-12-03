@@ -35,6 +35,8 @@ public class Recipe{
     public int craftsPerCatalyst = 10;
     /** What a worn-out catalyst leaves the machine as (null: nothing). */
     public @Nullable Item spentCatalyst;
+    /** What poisons this recipe's catalyst (it lasts half as long), shown before the recipe is picked and while it runs; null: nothing. */
+    public @Nullable UnlockableContent poisonedBy;
     /** An optional item that makes the recipe {@link #filterBoost} times faster while it is in the machine, used up once every {@link #craftsPerFilter} crafts. */
     public @Nullable Item filter;
     public int craftsPerFilter = 10;
@@ -75,6 +77,12 @@ public class Recipe{
     public Recipe catalyst(Item item, int crafts, Item spent){
         spentCatalyst = spent;
         return catalyst(item, crafts);
+    }
+
+    /** The catalyst is poisoned by {@code cause} (the recipe's {@code crafts} should already be halved): said in the picker and the status. */
+    public Recipe poisoned(UnlockableContent cause){
+        poisonedBy = cause;
+        return this;
     }
 
     /** Runs {@code boost} times faster while {@code item} is in the machine, using one up every {@code crafts} crafts; runs normally without it. */

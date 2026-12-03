@@ -312,6 +312,10 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
                 if(r.spentCatalyst != null) c.add(" [lightgray]" + Core.bundle.format("eclipse-recipe.catalyst-spent", r.spentCatalyst.localizedName));
             }).left();
         }
+        if(r.poisonedBy != null){
+            t.row();
+            t.add("[scarlet]" + Core.bundle.format("eclipse-recipe.poisoned", r.poisonedBy.localizedName)).left();
+        }
         if(r.filter != null){
             t.row();
             t.table(c -> {
