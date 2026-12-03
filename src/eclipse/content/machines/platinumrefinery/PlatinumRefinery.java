@@ -12,6 +12,7 @@ import mindustry.world.*;
 import mindustry.world.draw.*;
 
 import static eclipse.content.materials.acids.Acids.*;
+import static eclipse.content.materials.catalysts.SpentCatalysts.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.nitrogenchemistry.NitrogenChemistry.*;
 import static eclipse.content.materials.platinum.Platinum.*;
@@ -30,6 +31,7 @@ public class PlatinumRefinery extends Machine{
             - [accent]Native platinum[]: chloroplatinic acid out of the left, nitrogen dioxide out of the right.
             - [accent]Isoferroplatinum[]: the same, plus iron(III) chloride as an item.
             - [accent]Cooperite[]: the same, plus sulfuric acid out of the front.
+            - [accent]Spent platinum[]: worn catalyst gauze, recycled: like an ore, 2.5 platinum per 4 spent through the chain.
             - [accent]Scrap[]: a little platinum directly, with acidic waste (tier II). Slow, but platinum anywhere.
 
             Precipitate the chloroplatinic acid with ammonium chloride in the Chemical Reactor, then heat the salt in the Blast Furnace: 2.5 platinum per ore. The Absorption Tower absorbs the nitrogen dioxide back into nitric acid.
@@ -55,6 +57,8 @@ public class PlatinumRefinery extends Machine{
                 .liquidsOut(chloroplatinicAcid, 4f / 60f, nitrogenDioxide, 2f / 60f).sides(1, 3).named(isoferroplatinum);
             recipe(3, 120f, with(cooperite, 2), ItemStack.empty).liquidsIn(aquaRegia, 5f / 60f)
                 .liquidsOut(chloroplatinicAcid, 4f / 60f, nitrogenDioxide, 2f / 60f, sulfuricAcid, 1f / 60f).sides(1, 3, 0).named(cooperite);
+            recipe(3, 120f, with(spentPlatinum, 4), ItemStack.empty).liquidsIn(aquaRegia, 4f / 60f)
+                .liquidsOut(chloroplatinicAcid, 4f / 60f, nitrogenDioxide, 2f / 60f).sides(1, 3).named(spentPlatinum);
             craftEffect = Fx.smeltsmoke;
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(aquaRegia, 3f),
                 new DrawBubbles(Color.valueOf("ffe0b0")){{ amount = 10; radius = 1f; spread = 3.5f; timeScl = 30f; }}, new DrawDefault());

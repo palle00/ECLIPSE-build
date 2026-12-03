@@ -9,7 +9,7 @@ import mindustry.type.*;
 /** Oil refining and the C1-C3 chemistry: fuels, olefins, methanol, sulfur and coke, and the flue gas they leave. */
 public class Petrochemicals extends MaterialFamily{
     public static Item sulfur, petroleumCoke;
-    public static Liquid methane, hydrogenSulfide, naphtha, diesel, ethylene, propylene, acrylonitrile, methanol, flueGas, carbonDioxide;
+    public static Liquid methane, hydrogenSulfide, naphtha, hydrotreatedNaphtha, diesel, ethylene, propylene, acrylonitrile, methanol, flueGas, carbonDioxide;
 
     public Petrochemicals(){
         text("sulfur", "Sulfur",
@@ -34,6 +34,10 @@ public class Petrochemicals extends MaterialFamily{
         text("naphtha", "Naphtha",
             "A light oil fraction. Cracked with steam and heat into ethylene.", """
             A light oil fraction from the Distillation Column. The Steam Cracker turns it into ethylene.
+            """);
+        text("hydrotreated-naphtha", "Hydrotreated Naphtha",
+            "Naphtha with its sulfur taken out with hydrogen. Cracks into more ethylene, and burns as clean fuel.", """
+            The Pressure Reactor hydrotreats naphtha with hydrogen over a molybdenum catalyst: the sulfur leaves as hydrogen sulfide (for the Claus process). The clean naphtha gives the Steam Cracker 20% more ethylene than plain naphtha, and the Biofuel Engine burns it like diesel. A place for spare hydrogen.
             """);
         text("diesel", "Diesel",
             "A middle distillate of crude oil. Fuel in ANFO explosives and the solvent carrier in fuel reprocessing.", """
@@ -79,6 +83,13 @@ public class Petrochemicals extends MaterialFamily{
             gas = true;
             flammability = 1f;
             explosiveness = 0.6f;
+            coolant = false;
+        }};
+
+        hydrotreatedNaphtha = new Liquid("hydrotreated-naphtha", Color.valueOf("ecc98a")){{
+            flammability = 1.1f;
+            explosiveness = 0.5f;
+            viscosity = 0.6f;
             coolant = false;
         }};
 
@@ -161,7 +172,7 @@ public class Petrochemicals extends MaterialFamily{
         m.after(Items.coal, sulfur);
         m.after(sulfur, petroleumCoke);
         m.after(Liquids.oil, methane);
-        m.after(methane, hydrogenSulfide, naphtha);
+        m.after(methane, hydrogenSulfide, naphtha, hydrotreatedNaphtha);
         m.after(naphtha, diesel);
         m.after(diesel, ethylene);
         m.after(methanol, propylene);

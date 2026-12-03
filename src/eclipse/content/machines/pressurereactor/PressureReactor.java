@@ -11,6 +11,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.catalysts.SpentCatalysts.*;
 import static eclipse.content.materials.ironoxide.IronOxide.*;
 import static eclipse.content.materials.airgases.AirGases.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
@@ -31,7 +32,9 @@ public class PressureReactor extends Machine{
         description = "Catalytic and high-pressure synthesis: ammonia and methanol (pressurized first), olefins (propylene left, wastewater right), nitrogen dioxide for nitric acid (platinum catalyst, gives off heat), acrylonitrile (molybdenum catalyst), polyethylene, PVC and synthetic rubber (polymer catalyst). Catalysts wear out slowly. Tier III power.";
         kind = Kind.chemical;
         wiki = """
-            The big synthesis vessel. Tap it to pick: [accent]ammonia[] (Haber-Bosch: nitrogen + 3 hydrogen, needs 80% pressure; iron oxide in the reactor, the real catalyst, makes it 1.5x as fast), [accent]methanol[] (carbon dioxide + 3 hydrogen, 60% pressure), [accent]olefins[] (methanol into propylene out of the left and wastewater out of the right), [accent]nitrogen dioxide[] (Ostwald: ammonia burnt with oxygen over platinum gauze, a little heat out of the front; one platinum lasts 60 crafts. The Absorption Tower turns it into nitric acid), [accent]acrylonitrile[] (propylene, ammonia and oxygen over a molybdenum catalyst; 30 crafts each), [accent]polyethylene[], [accent]PVC[] (from vinyl chloride) and [accent]synthetic rubber[] (over the polymer catalyst; 12 crafts each). Pressure builds up with power and leaks away while the reactor is idle. All tier III.
+            The big synthesis vessel. Tap it to pick: [accent]ammonia[] (Haber-Bosch: nitrogen + 3 hydrogen, needs 80% pressure; iron oxide in the reactor, the real catalyst, makes it 1.5x as fast), [accent]methanol[] (carbon dioxide + 3 hydrogen, 60% pressure), [accent]olefins[] (methanol into propylene out of the left and wastewater out of the right), [accent]nitrogen dioxide[] (Ostwald: ammonia burnt with oxygen over platinum gauze, a little heat out of the front; one platinum lasts 60 crafts. The Absorption Tower turns it into nitric acid), [accent]acrylonitrile[] (propylene, ammonia and oxygen over a molybdenum catalyst; 30 crafts each), [accent]hydrotreating[] (naphtha with hydrogen over molybdenum: the sulfur leaves as hydrogen sulfide out of the right, cleaner naphtha out of the left), [accent]polyethylene[], [accent]PVC[] (from vinyl chloride) and [accent]synthetic rubber[] (over the polymer catalyst; 12 crafts each). Pressure builds up with power and leaks away while the reactor is idle. All tier III.
+
+            !tip Spent catalysts|A worn-out catalyst stays in the reactor as a spent catalyst (up to its item capacity; more is thrown away). Take it out with an unloader and regenerate it in the Blast Furnace, or recycle it.
             """;
     }
 
@@ -51,12 +54,14 @@ public class PressureReactor extends Machine{
                 .liquidsOut(propylene, 4f / 60f, wastewater, 3f / 60f).sides(1, 3);
             //nitric acid itself is finished in the Absorption Tower since 1.2; older configurations name this recipe by nitric acid
             alias(nitricAcid, recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(ammonia, 4f / 60f, oxygen, 7f / 60f)
-                .liquidsOut(nitrogenDioxide, 4f / 60f).catalyst(platinum, 60).heatOut(1.25f));
+                .liquidsOut(nitrogenDioxide, 4f / 60f).catalyst(platinum, 60, spentPlatinum).heatOut(1.25f));
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(propylene, 3f / 60f, ammonia, 3f / 60f, oxygen, 4f / 60f)
-                .liquidsOut(acrylonitrile, 4f / 60f).catalyst(molybdenum, 30);
-            recipe(3, 60f, ItemStack.empty, with(polyethylene, 1)).liquidsIn(ethylene, 5f / 60f).catalyst(polymerCatalyst, 12);
-            recipe(3, 60f, ItemStack.empty, with(pvc, 2)).liquidsIn(vinylChloride, 6f / 60f).catalyst(polymerCatalyst, 12);
-            recipe(3, 60f, with(sulfur, 1), with(syntheticRubber, 2)).liquidsIn(ethylene, 3f / 60f, propylene, 3f / 60f).catalyst(polymerCatalyst, 12);
+                .liquidsOut(acrylonitrile, 4f / 60f).catalyst(molybdenum, 30, spentMolybdenumCatalyst);
+            recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(naphtha, 6f / 60f, Liquids.hydrogen, 3f / 60f)
+                .liquidsOut(hydrotreatedNaphtha, 6f / 60f, hydrogenSulfide, 1f / 60f).sides(1, 3).catalyst(molybdenum, 30, spentMolybdenumCatalyst);
+            recipe(3, 60f, ItemStack.empty, with(polyethylene, 1)).liquidsIn(ethylene, 5f / 60f).catalyst(polymerCatalyst, 12, spentPolymerCatalyst);
+            recipe(3, 60f, ItemStack.empty, with(pvc, 2)).liquidsIn(vinylChloride, 6f / 60f).catalyst(polymerCatalyst, 12, spentPolymerCatalyst);
+            recipe(3, 60f, with(sulfur, 1), with(syntheticRubber, 2)).liquidsIn(ethylene, 3f / 60f, propylene, 3f / 60f).catalyst(polymerCatalyst, 12, spentPolymerCatalyst);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(),
                 new DrawBubbles(Color.white){{ amount = 5; radius = 0.8f; spread = 1.4f; timeScl = 30f; }}, new DrawDefault(),
                 new Animations.DrawMove("-needle"){{ pivotX = 8f; pivotY = 8f; swing = 40f; period = 120f; }});

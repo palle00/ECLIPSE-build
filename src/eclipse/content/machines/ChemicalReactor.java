@@ -25,7 +25,7 @@ public class ChemicalReactor extends GenericCrafter implements Chemistry.Machine
 
     public @Nullable Item catalyst;
     public int craftsPerCatalyst = 10;
-    /** What a worn-out catalyst leaves as (null: nothing). */
+    /** What a worn-out catalyst becomes, kept in the machine for an unloader (null: nothing; see Chemistry.useCatalyst). */
     public @Nullable Item spentCatalyst;
     /** If true, the reactor also runs without the catalyst; with it, it runs {@link #catalystBoost} times faster. */
     public boolean catalystOptional = false;
@@ -156,12 +156,6 @@ public class ChemicalReactor extends GenericCrafter implements Chemistry.Machine
         public void craft(){
             super.craft();
             if(catalyst != null && items.has(catalyst)) catalystUses = Chemistry.useCatalyst(this, catalyst, spentCatalyst, catalystUses, craftsPerCatalyst);
-        }
-
-        @Override
-        public void dumpOutputs(){
-            super.dumpOutputs();
-            if(spentCatalyst != null) dump(spentCatalyst);
         }
 
         /** Waste Recovery modules: part of each batch of waste is turned back into the acid this reactor consumes. */

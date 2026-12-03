@@ -13,6 +13,7 @@ import mindustry.world.draw.*;
 import static eclipse.content.materials.acids.Acids.*;
 import static eclipse.content.materials.airgases.AirGases.*;
 import static eclipse.content.materials.aluminium.Aluminium.*;
+import static eclipse.content.materials.catalysts.SpentCatalysts.*;
 import static eclipse.content.materials.biology.Biology.*;
 import static eclipse.content.materials.glass.Glass.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
@@ -29,7 +30,7 @@ public class ChemicalReactorDefinition extends Machine{
 
     public ChemicalReactorDefinition(){
         name = "Chemical Reactor";
-        description = "Small-batch chemistry. Select a reaction: hydrochloric acid (gives off heat), neutralizing acidic waste into brine (tier II), pyratite, aqua regia, ammonium nitrate, fertilizer, polymer catalyst, epoxy resin, blast compound (ANFO, with diesel), ammonium chloride, platinum salt, vinyl chloride or the two Claus stages for sulfur (tier III). Gas washing is done in the Absorption Tower.";
+        description = "Small-batch chemistry. Select a reaction: hydrochloric acid (gives off heat), neutralizing acidic waste into brine (tier II), pyratite, aqua regia, ammonium nitrate, fertilizer, polymer catalyst, epoxy resin, blast compound (ANFO, with diesel), ammonium chloride, platinum salt, vinyl chloride, the two Claus stages for sulfur, or renewing spent polymer catalyst with chlorine (tier III). Gas washing is done in the Absorption Tower.";
         kind = Kind.chemical;
         wiki = """
             The workhorse of small-batch chemistry. Tap it to pick a reaction: [accent]hydrochloric acid[] (hydrogen burned in chlorine; the reaction gives a little heat out of the front) and [accent]neutralizing[] acidic waste with sodium hydroxide into brine (salt water, back to chlor-alkali) (tier II); [accent]pyratite[] (magnesium and ammonium nitrate); [accent]aqua regia[] (3 hydrochloric : 1 nitric acid), [accent]ammonium nitrate[] (ammonia + nitric acid), [accent]fertilizer[] (ammonia + sulfuric acid), the [accent]polymer catalyst[] (titanium chlorinated with chlorine), [accent]epoxy resin[] (propylene, chlorine and sodium hydroxide; wastewater out) [accent]blast compound[] (ANFO: ammonium nitrate + diesel), [accent]ammonium chloride[] (ammonia + hydrochloric acid) and [accent]ammonium hexachloroplatinate[] (chloroplatinic acid precipitated with ammonium chloride; hydrochloric acid out) (tier III).
@@ -64,7 +65,8 @@ public class ChemicalReactorDefinition extends Machine{
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(ethylene, 3f / 60f, hydrochloricAcid, 3f / 60f, oxygen, 1.5f / 60f)
                 .liquidsOut(vinylChloride, 3f / 60f).heatOut(0.75f);
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(hydrogenSulfide, 6f / 60f, oxygen, 9f / 60f).liquidsOut(sulfurDioxide, 6f / 60f).heatOut(3f);
-            recipe(3, 60f, ItemStack.empty, with(sulfur, 6)).liquidsIn(hydrogenSulfide, 12f / 60f, sulfurDioxide, 6f / 60f).catalyst(alumina, 40);
+            recipe(3, 60f, ItemStack.empty, with(sulfur, 6)).liquidsIn(hydrogenSulfide, 12f / 60f, sulfurDioxide, 6f / 60f).catalyst(alumina, 40, spentAlumina);
+            recipe(3, 90f, with(spentPolymerCatalyst, 3), with(polymerCatalyst, 2)).liquidsIn(chlorine, 3f / 90f).named(spentPolymerCatalyst);
             //moved to the Absorption Tower in 1.2
             moved(sulfuricAcid, "eclipse-absorption-tower");
             moved(sodaAsh, "eclipse-absorption-tower");

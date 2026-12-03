@@ -88,14 +88,15 @@ public class Chemistry{
 
     /**
      * One craft done on the catalyst: the new use count, taking one catalyst out when its life is used up. A worn-out
-     * catalyst leaves as {@code spent} when the recipe names one.
+     * catalyst becomes {@code spent} when the recipe names one: it stays in the machine (for an unloader to take out) up
+     * to its item capacity, and beyond that is thrown away, so it never jams the product belt or stops the machine.
      */
     public static int useCatalyst(Building b, Item catalyst, @Nullable Item spent, int uses, int craftsPerCatalyst){
         //Catalyst Optimizer modules: more crafts per catalyst
         int life = Math.round(craftsPerCatalyst * (1f + Augmentation.effects(b).catalystLife));
         if(++uses < life) return uses;
         b.items.remove(catalyst, 1);
-        if(spent != null) b.offload(spent);
+        if(spent != null && b.items.get(spent) < b.block.itemCapacity) b.items.add(spent, 1);
         return 0;
     }
 

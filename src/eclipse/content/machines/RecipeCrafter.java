@@ -88,6 +88,8 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
     public final ObjectMap<String, Recipe> aliases = new ObjectMap<>();
     /** Some recipe gives heat out of the front (set in init). */
     public boolean usesHeatOut;
+    /** Spent catalysts the recipes leave: kept in the machine for unloaders, never dumped with the products (set in init). */
+    public final ObjectSet<Item> spentItems = new ObjectSet<>();
     /** How fast the heat output follows the recipe, per tick, as a fraction of its full value. */
     public float heatOutWarmup = 0.02f;
     /**
@@ -237,6 +239,7 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         usesCatalyst = recipes.contains(r -> r.catalyst != null);
         usesPressure = recipes.contains(r -> r.pressure > 0f);
         usesHeatOut = recipes.contains(r -> r.heatOut > 0f);
+        for(Recipe r : recipes) if(r.spentCatalyst != null) spentItems.add(r.spentCatalyst);
         //fixed liquid output sides and the heat outlet turn with the machine (the sprite stays put)
         if(recipes.contains(r -> r.liquidSides.length > 0) || usesHeatOut){
             rotate = true;
@@ -589,7 +592,7 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
 
         @Override
         public boolean canDump(Building to, Item item){
-            return !wanted(item);
+            return !wanted(item) && !spentItems.contains(item);
         }
 
         @Override

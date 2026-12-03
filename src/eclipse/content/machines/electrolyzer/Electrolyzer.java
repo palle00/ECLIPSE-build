@@ -23,6 +23,7 @@ import static eclipse.content.materials.molybdenum.Molybdenum.*;
 import static eclipse.content.materials.nickel.Nickel.*;
 import static eclipse.content.materials.nuclear.Nuclear.*;
 import static eclipse.content.materials.petrochemicals.Petrochemicals.*;
+import static eclipse.content.materials.catalysts.SpentCatalysts.*;
 import static eclipse.content.materials.platinum.Platinum.*;
 import static eclipse.content.materials.tungsten.Tungsten.*;
 import static eclipse.content.materials.water.Water.*;
@@ -69,6 +70,8 @@ public class Electrolyzer extends Machine{
             recipe(3, 120f, with(cobaltite, 4), with(cobalt, 8, nickel, 2)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 2f / 60f);
             recipe(3, 120f, with(wolframite, 4), with(tungsten, 8, molybdenum, 2)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 2f / 60f);
             recipe(3, 120f, with(molybdenite, 4), with(molybdenum, 8, sulfur, 2)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 2f / 60f);
+            recipe(3, 120f, with(spentMolybdenumCatalyst, 4), with(molybdenum, 2)).liquidsIn(sulfuricAcid, 4f / 60f)
+                .liquidsOut(spentSulfuricAcid, 2f / 60f).named(spentMolybdenumCatalyst);
             recipe(3, 120f, with(isoferroplatinum, 4), with(platinum, 8)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 2f / 60f);
             recipe(2, 60f, with(Items.scrap, 2), with(Items.copper, 2, Items.lead, 1)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 1f / 60f);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(purifiedWater, 4f),

@@ -244,7 +244,7 @@ The shared mechanics are in `Chemistry`, used by `ChemicalReactor` (fixed machin
 | Catalyst | An item that must be in the machine, used up once every `craftsPerCatalyst` crafts. Counted, never random, so the server and clients agree. | Catalyst Optimizer: lasts longer |
 | Pressure | Built up with power while the machine wants to run (`pressurizeSpeed`, 1/300 per tick), lost while idle (`depressurizeSpeed`, 1/600). | Pressure Stabilizer: faster both ways |
 | Waste | A full waste output stops the machine. | Waste Recovery: turns part of the waste back into the acid the machine consumes |
-| Spent catalyst | A catalyst named with a spent item leaves as that item when it wears out, to be regenerated or recycled. | |
+| Spent catalyst | A catalyst named with a spent item becomes that item when it wears out. It stays in the machine (up to its item capacity; more is thrown away) for an unloader to take out and regenerate or recycle. It is never dumped with the products, so it can't jam a product belt. | |
 | Filter | An optional item that speeds a recipe up while it lasts. | |
 | Heat output | `heatOut` recipes are heat sources for Heat Exchangers, Thermal Storage and boilers; the logic `heat` field reads it. | Thermal Recovery: power from the heat |
 | Leaks | `Chemistry.markToxic(gas)` marks a gas; when a machine vents it, coloured puffs rise and the status says "Venting …". The Leak sound setting adds a quiet hiss. | |
