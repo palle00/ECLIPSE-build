@@ -9,6 +9,7 @@ import mindustry.content.*;
 
 import static eclipse.content.augments.AugmentContent.*;
 import static eclipse.content.materials.electronics.Electronics.*;
+import static eclipse.content.materials.preciousmetals.PreciousMetals.*;
 import static eclipse.content.materials.surgesuperalloy.SurgeSuperalloy.*;
 import static mindustry.type.ItemStack.*;
 
@@ -26,7 +27,7 @@ public class MatterReplicator extends ModuleFamily{
     @Override
     public void create(){
         matterReplicator = module("matter-replicator", ModuleCategory.legendary, 4, 4f, 3600f,
-            with(Items.phaseFabric, 60, surgeSuperalloy, 30, microchip, 60, highPuritySilicon, 40),
+            with(Items.phaseFabric, 60, surgeSuperalloy, 30, microchip, 60, highPuritySilicon, 40, rhodium, 10),
             m -> { m.yieldBonus = 0.8f; m.legendary = true; m.exclusiveGroup = "efficiency"; m.fit = itemProducers; });
     }
 

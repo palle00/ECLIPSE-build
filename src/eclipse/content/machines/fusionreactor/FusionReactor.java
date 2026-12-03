@@ -44,7 +44,8 @@ public class FusionReactor extends Machine{
             itemDuration = 180f;
             consumePower(50f);
             consumeItem(lithium, 1);
-            consumeLiquids(LiquidStack.with(deuterium, 2f / 60f, liquidNitrogen, 4f / 60f));
+            consumeLiquid(deuterium, 2f / 60f);
+            consume(new ConsumeCryogen(liquidNitrogen, 4f / 60f));
             explosionRadius = 26;
             explosionDamage = 2500 * 5;
             ambientSound = Sounds.loopPulse;

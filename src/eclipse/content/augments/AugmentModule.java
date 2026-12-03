@@ -116,6 +116,8 @@ public class AugmentModule extends Item{
     public float capacitorCapacity = 0f;
     /** Shows the ore deposits around a drill. */
     public boolean analyzer = false;
+    /** The machine needs no cryogen (liquid nitrogen): see ConsumeCryogen. */
+    public boolean cryoFree = false;
 
     /** Extra bullet damage (0.2 = +20%). */
     public float damageBonus = 0f;

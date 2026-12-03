@@ -36,7 +36,7 @@ public class PlatinumRefinery extends Machine{
             - [accent]Spent platinum[]: worn catalyst gauze, recycled: like an ore, 2.5 platinum per 4 spent through the chain.
             - [accent]Gold-bearing quartz[]: all its gold into chloroauric acid (left), nitrogen dioxide (right). The Chemical Reactor reduces the acid to gold with sulfur dioxide.
             - [accent]Chloroauric acid from heavy concentrate[]: a quick leach that takes only the gold; the platinum metals in it are lost.
-            - [accent]Precious-metal solution[]: anode slime or heavy concentrate dissolved whole (gold, palladium and platinum), for the Solvent Extraction Unit.
+            - [accent]Precious-metal solution[]: anode slime or heavy concentrate dissolved (gold, palladium and platinum), for the Solvent Extraction Unit. What aqua regia can't dissolve (rhodium, iridium, ruthenium) is left as insoluble residue.
             - [accent]Scrap[]: a little platinum directly, with acidic waste (tier II). Slow, but platinum anywhere.
 
             Precipitate the chloroplatinic acid with ammonium chloride in the Chemical Reactor, then heat the salt in the Blast Furnace: 2.5 platinum per ore. The Absorption Tower absorbs the nitrogen dioxide back into nitric acid.
@@ -66,9 +66,9 @@ public class PlatinumRefinery extends Machine{
                 .liquidsOut(chloroauricAcid, 6f / 120f, nitrogenDioxide, 2f / 120f).sides(1, 3).named(goldBearingQuartz);
             recipe(3, 120f, with(heavyConcentrate, 4), ItemStack.empty).liquidsIn(aquaRegia, 2f / 120f)
                 .liquidsOut(chloroauricAcid, 3f / 120f, nitrogenDioxide, 1f / 120f).sides(1, 3);
-            recipe(3, 120f, with(anodeSlime, 4), ItemStack.empty).liquidsIn(aquaRegia, 6f / 120f)
-                .liquidsOut(preciousMetalSolution, 12f / 120f, nitrogenDioxide, 3f / 120f).sides(1, 3);
-            recipe(3, 120f, with(heavyConcentrate, 4), ItemStack.empty).liquidsIn(aquaRegia, 6f / 120f)
+            recipe(3, 120f, with(anodeSlime, 4), with(insolubleResidue, 1)).liquidsIn(aquaRegia, 6f / 120f)
+                .liquidsOut(preciousMetalSolution, 12f / 120f, nitrogenDioxide, 3f / 120f).sides(1, 3).named(preciousMetalSolution);
+            recipe(3, 120f, with(heavyConcentrate, 4), with(insolubleResidue, 1)).liquidsIn(aquaRegia, 6f / 120f)
                 .liquidsOut(preciousMetalSolution, 12f / 120f, nitrogenDioxide, 3f / 120f).sides(1, 3).named(heavyConcentrate);
             recipe(3, 120f, with(spentPlatinum, 4), ItemStack.empty).liquidsIn(aquaRegia, 4f / 60f)
                 .liquidsOut(chloroplatinicAcid, 4f / 60f, nitrogenDioxide, 2f / 60f).sides(1, 3).named(spentPlatinum);

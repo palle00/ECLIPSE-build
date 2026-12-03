@@ -247,6 +247,8 @@ The shared mechanics are in `Chemistry`, used by `ChemicalReactor` (fixed machin
 | Spent catalyst | A catalyst named with a spent item becomes that item when it wears out. It stays in the machine (up to its item capacity; more is thrown away) for an unloader to take out and regenerate or recycle. It is never dumped with the products, so it can't jam a product belt. | |
 | Filter | An optional item that speeds a recipe up while it lasts. | |
 | Heat output | `heatOut` recipes are heat sources for Heat Exchangers, Thermal Storage and boilers; the logic `heat` field reads it. | Thermal Recovery: power from the heat |
+| Crucible | `crucible = iridium; crucibleHeat = 2f;` on a `RecipeCrafter`: while the item is in the machine its heated recipes need that much less heat; one wears out every `craftsPerCrucible` heated crafts. | |
+| Cryogen | `consume(new ConsumeCryogen(liquidNitrogen, amount))` on a fixed machine (and liquid nitrogen in any recipe): a coupled Superconducting Busbar removes the need. | Superconducting Busbar |
 | Leaks | `Chemistry.markToxic(gas)` marks a gas; when a machine vents it, coloured puffs rise and the status says "Venting …". The Leak sound setting adds a quiet hiss. | |
 
 `ChemicalReactor` fields for a fixed machine: `catalyst`, `craftsPerCatalyst` (10), `catalystOptional` with

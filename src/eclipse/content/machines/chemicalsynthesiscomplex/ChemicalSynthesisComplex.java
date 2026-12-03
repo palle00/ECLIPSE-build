@@ -47,7 +47,8 @@ public class ChemicalSynthesisComplex extends Machine{
             spentCatalyst = spentPlatinum;
             craftsPerCatalyst = 20;
             consumeItems(with(copperWire, 4, aetherite, 1));
-            consumeLiquids(LiquidStack.with(nitricAcid, 4f / 60f, liquidNitrogen, 6f / 60f));
+            consumeLiquid(nitricAcid, 4f / 60f);
+            consume(new ConsumeCryogen(liquidNitrogen, 6f / 60f));
             consumePower(6f);
             outputItem = new ItemStack(superconductor, 2);
             craftEffect = Fx.smeltsmoke;

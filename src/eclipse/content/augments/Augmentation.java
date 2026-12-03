@@ -45,7 +45,7 @@ public class Augmentation{
         public float thermal, pressure, catalystLife, liquidYield, wasteRecovery;
         public float thermalRecovery;
         public float damage, accuracy, projectileSpeed, cooling;
-        public boolean analyzer;
+        public boolean analyzer, cryoFree;
         /** Modules that are attached but blocked (exclusive group or unique). */
         public final ObjectSet<AugmentModule> conflicting = new ObjectSet<>();
 
@@ -176,7 +176,7 @@ public class Augmentation{
         float penalty = 0f;
         //a legendary lifts the cap of its own stat to its own value, so it can beat the best ordinary module
         float legendaryPower = 0f, legendaryYield = 0f;
-        boolean analyzer = false;
+        boolean analyzer = false, cryoFree = false;
 
         for(CouplerBuild c : couplers(target)){
             boolean overcharged = c.overchargeActive();
@@ -200,6 +200,7 @@ public class Augmentation{
                 if(overcharged) add(Bonus.speed, m.overchargeBonus);
                 penalty += m.speedPenalty;
                 analyzer |= m.analyzer;
+                cryoFree |= m.cryoFree;
                 if(m.legendary){
                     legendaryPower = Math.max(legendaryPower, m.powerReduction);
                     legendaryYield = Math.max(legendaryYield, m.yieldBonus);
@@ -223,6 +224,7 @@ public class Augmentation{
         e.projectileSpeed = combine(Bonus.projectile);
         e.cooling = combine(Bonus.cooling);
         e.analyzer = analyzer;
+        e.cryoFree = cryoFree;
 
         if(e.military()){
             armed.add(target);

@@ -10,6 +10,7 @@ import mindustry.content.*;
 import static eclipse.content.augments.AugmentContent.*;
 import static eclipse.content.materials.electronics.Electronics.*;
 import static eclipse.content.materials.platinum.Platinum.*;
+import static eclipse.content.materials.preciousmetals.PreciousMetals.*;
 import static eclipse.content.materials.vanadium.Vanadium.*;
 import static mindustry.type.ItemStack.*;
 
@@ -28,7 +29,7 @@ public class AncientEfficiencyCore extends ModuleFamily{
     public void create(){
         //internal name kept from before the rename so existing saves keep their modules
         zeroPointEfficiencyCore = module("ancient-efficiency-core", ModuleCategory.legendary, 4, 0f, 3600f,
-            with(Items.phaseFabric, 50, platinum, 40, vanadium, 40, microchip, 50),
+            with(Items.phaseFabric, 50, platinum, 40, vanadium, 40, microchip, 50, ruthenium, 10),
             m -> { m.powerReduction = 0.7f; m.inputSaving = 0.25f; m.legendary = true; m.exclusiveGroup = "efficiency";
                 m.fit = itemConsumers; });
     }

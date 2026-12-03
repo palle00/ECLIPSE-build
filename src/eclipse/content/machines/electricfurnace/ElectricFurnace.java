@@ -14,11 +14,13 @@ import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.airgases.AirGases.*;
 import static eclipse.content.materials.aluminium.Aluminium.*;
 import static eclipse.content.materials.cobalt.Cobalt.*;
+import static eclipse.content.materials.acids.Acids.*;
 import static eclipse.content.materials.ironoxide.IronOxide.*;
 import static eclipse.content.materials.electronics.Electronics.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.nickel.Nickel.*;
 import static eclipse.content.materials.petrochemicals.Petrochemicals.*;
+import static eclipse.content.materials.preciousmetals.PreciousMetals.*;
 import static eclipse.content.materials.superalloy.Superalloy.*;
 import static eclipse.content.materials.surgesuperalloy.SurgeSuperalloy.*;
 import static eclipse.content.materials.titanium.Titanium.*;
@@ -33,7 +35,7 @@ public class ElectricFurnace extends Machine{
         description = "Melts and sinters with electricity alone: AlNiCo magnets (induction), hot tungsten carbide (sintered with a cobalt binder), silicon (sand reduced with graphite in the arc; the CO2 is vented or piped off), graphite from petroleum coke, aluminium remelted from scrap, titanium out of red mud, and hot surge superalloy (electric arc under argon).";
         kind = Kind.electric;
         wiki = """
-            The power-only furnace: induction melting of aluminium, nickel and cobalt into AlNiCo magnets (tier III; with iron oxide reduced by graphite, real alnico's iron, 3 magnets instead of 2), sintering of tungsten and graphite in a cobalt binder into cemented tungsten carbide (tier III), silicon from sand and graphite in the arc, the real way (tier II; carbon dioxide out, vented when not piped), graphite from petroleum coke (tier III), secondary aluminium remelted from scrap (tier III; aluminium on any map), titanium smelted out of red mud (tier III), and the electric arc under argon that bonds surge alloy into superalloy (tier V, 7680 power/s). Carbide and surge superalloy come out hot: a Vacuum Freezer cools them. Built with heating coils.
+            The power-only furnace: the platinum metals' insoluble residue fused with sodium hydroxide into a residue solution (tier III), induction melting of aluminium, nickel and cobalt into AlNiCo magnets (tier III; with iron oxide reduced by graphite, real alnico's iron, 3 magnets instead of 2), sintering of tungsten and graphite in a cobalt binder into cemented tungsten carbide (tier III), silicon from sand and graphite in the arc, the real way (tier II; carbon dioxide out, vented when not piped), graphite from petroleum coke (tier III), secondary aluminium remelted from scrap (tier III; aluminium on any map), titanium smelted out of red mud (tier III), and the electric arc under argon that bonds surge alloy into superalloy (tier V, 7680 power/s). Carbide and surge superalloy come out hot: a Vacuum Freezer cools them. Built with heating coils.
 
             !next What comes next|Its metals come out hot: cool them in a Vacuum Freezer before use.
             """;
@@ -48,6 +50,7 @@ public class ElectricFurnace extends Machine{
             health = 700;
             itemCapacity = 20;
             recipe(3, 60f, with(aluminium, 1, nickel, 1, cobalt, 1), with(alnicoMagnet, 2));
+            recipe(3, 90f, with(insolubleResidue, 2), ItemStack.empty).liquidsIn(sodiumHydroxide, 4f / 90f).liquidsOut(residueSolution, 6f / 90f);
             recipe(3, 60f, with(aluminium, 1, nickel, 1, cobalt, 1, ironOxide, 1, Items.graphite, 1), with(alnicoMagnet, 3)).named(ironOxide);
             recipe(3, 120f, with(tungsten, 2, Items.graphite, 2, cobalt, 1), with(hotTungstenCarbide, 2));
             recipe(2, 60f, with(Items.sand, 2, Items.graphite, 1), with(hotSilicon, 2)).liquidsOut(carbonDioxide, 1f / 60f).vented();

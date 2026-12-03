@@ -26,6 +26,7 @@ import static eclipse.content.materials.nickel.Nickel.*;
 import static eclipse.content.materials.nitrogenchemistry.NitrogenChemistry.*;
 import static eclipse.content.materials.petrochemicals.Petrochemicals.*;
 import static eclipse.content.materials.platinum.Platinum.*;
+import static eclipse.content.materials.preciousmetals.PreciousMetals.*;
 import static eclipse.content.materials.superalloy.Superalloy.*;
 import static eclipse.content.materials.titanium.Titanium.*;
 import static eclipse.content.materials.water.Water.*;
@@ -39,7 +40,7 @@ public class BlastFurnace extends Machine{
         description = "Melts and hot-forms with heat from adjacent heaters: hot superalloy, superalloy frames, Kroll titanium (with magnesium under argon), soda-lime glass (sand with soda ash), reinforced glass, platinum sponge from ammonium hexachloroplatinate, and hydrochloric acid with iron oxide roasted out of iron(III) chloride or spent pickle liquor. Each recipe stops below the heat it needs.";
         kind = Kind.furnace;
         wiki = """
-            The heat-driven furnace. Point heaters at it (industrial, electric or geothermal, through heat exchangers or thermal storage). Hot superalloy from nickel, chromium and cobalt (8 heat, tier III power); superalloy frames hot-formed from superalloy plates, titanium rods and bolts (8 heat, tier III); soda-lime glass from sand with a soda ash flux (6 heat, tier II); reinforced glass from metaglass and titanium (5 heat, tier II); hot titanium by the Kroll process: sand chlorinated with coal, the titanium chloride reduced with magnesium under argon (10 heat, tier III); [accent]platinum sponge[]: ammonium hexachloroplatinate broken down into platinum, giving back ammonium chloride, with hydrochloric acid and nitrogen that vent if nothing takes them (8 heat, tier III); [accent]acid regeneration[]: iron(III) chloride from the Platinum Refinery roasted with water, and spent pickle liquor from the Acid Leaching Vat spray-roasted with oxygen, into hydrochloric acid and iron oxide (6 heat, tier III); [accent]catalyst regeneration[]: spent platinum, molybdenum catalyst or alumina burned clean with oxygen, 3 spent into 2 (6 heat, tier II), and spent polymer catalyst reduced back to titanium with magnesium under argon (10 heat, tier III); [accent]activated carbon[]: petroleum coke or biomass steamed until half the carbon burns away (6 heat, tier II). Below a recipe's heat the furnace stops. Superalloy and glass come out hot: a Vacuum Freezer cools them.
+            The heat-driven furnace. Point heaters at it (industrial, electric or geothermal, through heat exchangers or thermal storage). Hot superalloy from nickel, chromium and cobalt (8 heat, tier III power); superalloy frames hot-formed from superalloy plates, titanium rods and bolts (8 heat, tier III); soda-lime glass from sand with a soda ash flux (6 heat, tier II); reinforced glass from metaglass and titanium (5 heat, tier II); hot titanium by the Kroll process: sand chlorinated with coal, the titanium chloride reduced with magnesium under argon (10 heat, tier III); [accent]platinum sponge[]: ammonium hexachloroplatinate broken down into platinum, giving back ammonium chloride, with hydrochloric acid and nitrogen that vent if nothing takes them (8 heat, tier III); [accent]acid regeneration[]: iron(III) chloride from the Platinum Refinery roasted with water, and spent pickle liquor from the Acid Leaching Vat spray-roasted with oxygen, into hydrochloric acid and iron oxide (6 heat, tier III); [accent]catalyst regeneration[]: spent platinum, molybdenum catalyst or alumina burned clean with oxygen, 3 spent into 2 (6 heat, tier II), and spent polymer catalyst reduced back to titanium with magnesium under argon (10 heat, tier III); [accent]activated carbon[]: petroleum coke or biomass steamed until half the carbon burns away (6 heat, tier II). Below a recipe's heat the furnace stops. An [accent]iridium[] crucible in the furnace lowers every recipe's heat by 2 (one wears out every 100 heated crafts). Superalloy and glass come out hot: a Vacuum Freezer cools them.
 
             !warn Most common mistake: not enough heat|A heater only gives its full heat when its whole side touches the furnace. Two Electric Heaters on two sides give 4 + 4 = 8, exactly what superalloy needs.
 
@@ -55,6 +56,8 @@ public class BlastFurnace extends Machine{
             size = 3;
             health = 700;
             itemCapacity = 20;
+            crucible = iridium;
+            crucibleHeat = 2f;
             recipe(3, 90f, with(nickel, 2, chromium, 1, cobalt, 1), with(hotSuperalloy, 1)).heat(8f);
             recipe(3, 120f, with(superalloyPlate, 2, titaniumRod, 2, titaniumBolt, 2), with(superalloyFrame, 1)).heat(8f);
             recipe(2, 60f, with(Items.sand, 3, sodaAsh, 1), with(hotMetaglass, 3)).heat(6f);

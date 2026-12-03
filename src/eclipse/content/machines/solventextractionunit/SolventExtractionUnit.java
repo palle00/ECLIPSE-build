@@ -29,6 +29,8 @@ public class SolventExtractionUnit extends Machine{
             A mixer and a settler: the solvent takes up one metal, settles out, gives the metal up and goes round again. Each unit pulls [accent]one[] metal; build them in a row and each one's leftover solution (the raffinate, out of the left side) feeds the next.
             - [accent]Gold[]: from the precious-metal solution; the PGM solution leaves out of the left (tier III).
             - [accent]Palladium[]: from the PGM solution; chloroplatinic acid leaves out of the left, for the platinum chain (tier IV).
+            - [accent]Rhodium[]: from the residue solution (the Electric Furnace's, from insoluble residue); the iridium-ruthenium solution leaves out of the left (tier IV).
+            - [accent]Iridium and ruthenium[]: both from the iridium-ruthenium solution, the end of the cascade (tier IV).
 
             The solvent is diesel. It slowly breaks down under the acid: each craft uses a little (a twentieth of the solvent in the unit). For the gold step reformate works too, and breaks down half as fast.
 
@@ -49,6 +51,9 @@ public class SolventExtractionUnit extends Machine{
                 .liquidsOut(pgmSolution, 10f / 90f).sides(1).named(reformate);
             recipe(4, 120f, ItemStack.empty, with(palladium, 1)).liquidsIn(pgmSolution, 10f / 120f, diesel, 0.3f / 120f)
                 .liquidsOut(chloroplatinicAcid, 8f / 120f).sides(1);
+            recipe(4, 120f, ItemStack.empty, with(rhodium, 1)).liquidsIn(residueSolution, 6f / 120f, diesel, 0.3f / 120f)
+                .liquidsOut(iridiumRutheniumSolution, 4f / 120f).sides(1);
+            recipe(4, 120f, ItemStack.empty, with(iridium, 1, ruthenium, 1)).liquidsIn(iridiumRutheniumSolution, 4f / 120f, diesel, 0.3f / 120f);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(), new DrawDefault(), Animations.spin("-mixer", 4f, -5f, 0f));
         }};
     }
