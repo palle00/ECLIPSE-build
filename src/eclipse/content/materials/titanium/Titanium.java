@@ -30,8 +30,6 @@ public class Titanium extends MaterialFamily{
             Hydrolysed out of titanyl sulfate solution in the Crystallizer. The Blast Furnace reduces it to hot titanium with chlorine, coal, magnesium and argon, a simplified Kroll process (the titanium tetrachloride step is folded into the furnace).
             """);
         wiki(Items.titanium, """
-            Never mined as it is: its ore gives ilmenite, which you refine into titanium. The Ore Crusher does it one for one on power.
-
             !tip More titanium from the same drills|Refining further gets more metal per ore: up to 2.5 per ore through the sulfate process. See the Ores and Metals guide.
             """);
         text("hot-titanium", "Hot Titanium",

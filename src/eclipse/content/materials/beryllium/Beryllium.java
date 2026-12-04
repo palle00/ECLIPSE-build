@@ -21,8 +21,6 @@ public class Beryllium extends MaterialFamily{
             - [accent]Acid Leaching Vat[] (sulfuric acid), [accent]Crystallizer[] (ammonia) and [accent]Blast Furnace[] (magnesium): 2.5 per ore, with fertilizer on the side.
             """);
         wiki(Items.beryllium, """
-            Never mined as it is: its ore gives beryl, which you refine into beryllium. The Ore Crusher does it one for one on power.
-
             !tip More beryllium from the same drills|Refining further gets more metal per ore: up to 2.5 per ore through sulfuric acid and ammonia. See the Ores and Metals guide.
             """);
         text("beryllium-sulfate-solution", "Beryllium Sulfate Solution",

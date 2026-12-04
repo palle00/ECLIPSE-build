@@ -27,8 +27,6 @@ public class Copper extends MaterialFamily{
             Chalcocite dissolved in sulfuric acid with oxygen, in the Acid Leaching Vat (2 copper per ore) or under pressure in the Pressure Reactor (3 per ore). The Electrolyzer plates the copper out and gives most of the acid back; a little leaves as spent acid, to keep the impurities out.
             """);
         wiki(Items.copper, """
-            Never mined as it is: its ore gives chalcocite, which you refine into copper. The Stamp Mill does it from the first minute (one for one, no power); the Ore Crusher does it twice as fast on power.
-
             !tip More copper from the same drills|Refining further gets more metal per ore: up to 3 per ore with pressure leaching. See the Ores and Metals guide.
             """);
         text("copper-gear", "Copper Gear",

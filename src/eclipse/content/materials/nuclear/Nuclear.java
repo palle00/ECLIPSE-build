@@ -31,8 +31,6 @@ public class Nuclear extends MaterialFamily{
             Thorium stripped out of the solvent and crystallized. The Electric Furnace calcines it with graphite into thorium; all of its nitrate leaves as nitrogen dioxide, which the Absorption Tower turns back into nitric acid.
             """);
         wiki(Items.thorium, """
-            Never mined as it is: its ore gives monazite, which you refine into thorium. The Ore Crusher does it one for one on power.
-
             !tip More thorium from the same drills|Refining further gets more metal per ore: up to 2 per ore through nitric acid and solvent extraction. See the Ores and Metals guide.
             """);
         text("thorium-fuel-rod", "Thorium Fuel Rod",

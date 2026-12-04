@@ -31,8 +31,6 @@ public class Lead extends MaterialFamily{
             Crystals from cooled lead chloride solution. The Electrolyzer melts and splits them: lead, and most of the chlorine the leach used, back for the next batch.
             """);
         wiki(Items.lead, """
-            Never mined as it is: its ore gives galena, which you refine into lead. The Stamp Mill does it from the first minute (one for one, no power); the Ore Crusher does it twice as fast on power.
-
             !tip More lead from the same drills|Refining further gets more metal per ore: up to 3 per ore with pressure leaching. See the Ores and Metals guide.
             """);
         text("lead-plate", "Lead Plate",

@@ -1,5 +1,6 @@
 package eclipse.ui;
 
+import arc.*;
 import arc.files.*;
 import arc.struct.*;
 import arc.util.*;
@@ -7,6 +8,9 @@ import eclipse.*;
 import eclipse.defs.*;
 import eclipse.setup.*;
 import mindustry.ctype.*;
+import mindustry.type.*;
+import mindustry.world.*;
+import mindustry.world.blocks.environment.*;
 
 import static mindustry.Vars.*;
 
@@ -75,6 +79,27 @@ public class WikiTexts{
     }
 
     /** An entry's text, or null if it has none. */
+    /**
+     * The facts the mineral registry knows about an item, for the top of its page: for a mineral, the ores that drop it,
+     * its metal and what crushing gives; for a metal, the minerals it is mined as. Null for anything else.
+     */
+    public static @Nullable String mineralFacts(UnlockableContent c){
+        if(!(c instanceof Item item)) return null;
+        if(Minerals.isMineral(item)){
+            Seq<String> ores = new Seq<>();
+            for(Block b : content.blocks()) if((b instanceof Floor || b instanceof StaticWall) && b.itemDrop == item) ores.add(b.localizedName);
+            String from = ores.isEmpty() ? "-" : ores.toString(", ");
+            Item metal = Minerals.metalOf(item);
+            int yield = Minerals.basicYield(item);
+            return yield > 0 ? Core.bundle.format("eclipse-wiki.mineral.crushed", from, metal.localizedName, yield)
+                : Core.bundle.format("eclipse-wiki.mineral.chemistry", from, metal.localizedName);
+        }
+        Seq<Item> minerals = Minerals.minerals().select(m -> Minerals.metalOf(m) == item);
+        if(minerals.isEmpty()) return null;
+        boolean crushable = minerals.contains(m -> Minerals.basicYield(m) > 0);
+        return Core.bundle.format(crushable ? "eclipse-wiki.mineral.metal" : "eclipse-wiki.mineral.metal-chemistry", minerals.map(m -> m.localizedName).toString(", "), item.localizedName);
+    }
+
     public static @Nullable String text(UnlockableContent c){
         String translated = Languages.get("wiki." + Definitions.wikiOwner(c).name);
         return translated != null ? translated : Definitions.wiki(c);

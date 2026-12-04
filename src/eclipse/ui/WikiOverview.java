@@ -49,6 +49,10 @@ class WikiOverview{
                 .height(40f).left().padBottom(8f).row();
         }
 
+        //what the mineral registry knows (generated), above the authored text
+        String facts = WikiTexts.mineralFacts(c);
+        if(facts != null) wiki.page.add(EclipseWidgets.callout(3, Core.bundle.get("eclipse-wiki.mineral"), facts, w)).width(w).left().padBottom(8f).row();
+
         String text = WikiTexts.text(c);
         if(text == null) text = c.description;
         if(text != null) WikiUI.text(wiki.page, text, w);
