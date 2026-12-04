@@ -244,14 +244,14 @@ The shared mechanics are in `Chemistry`, used by `ChemicalReactor` (fixed machin
 | Catalyst | An item that must be in the machine, used up once every `craftsPerCatalyst` crafts. Counted, never random, so the server and clients agree. | Catalyst Optimizer: lasts longer |
 | Pressure | Built up with power while the machine wants to run (`pressurizeSpeed`, 1/300 per tick), lost while idle (`depressurizeSpeed`, 1/600). | Pressure Stabilizer: faster both ways |
 | Waste | A full waste output stops the machine. | Waste Recovery: turns part of the waste back into the acid the machine consumes |
-| Spent catalyst | A catalyst named with a spent item becomes that item when it wears out. It stays in the machine (up to its item capacity; more is thrown away) for an unloader to take out and regenerate or recycle. It is never dumped with the products, so it can't jam a product belt. | |
+| Spent catalyst | A catalyst named with a spent item becomes that item when it wears out. It stays in the machine (up to its item capacity; more is thrown away) for an unloader to take out and regenerate or recycle. It is never dumped with the products, so it can't jam a product belt. A Catalyst Bank next to the machine takes it out, and keeps the machine stocked with its catalyst and filter. | |
 | Filter | An optional item that speeds a recipe up while it lasts. | |
 | Heat output | `heatOut` recipes are heat sources for Heat Exchangers, Thermal Storage and boilers; the logic `heat` field reads it. | Thermal Recovery: power from the heat |
 | Discharge | `.discharge()` on a recipe that throws something away (flaring, neutralizing waste); vented outputs that overflow count by themselves. Either resets the zero-discharge milestone (`systems/ZeroDischarge.java`). | Flare Stack |
 | Crucible | `crucible = iridium; crucibleHeat = 2f;` on a `RecipeCrafter`: while the item is in the machine its heated recipes need that much less heat; one wears out every `craftsPerCrucible` heated crafts. | |
 | Cryogen | `consume(new ConsumeCryogen(liquidNitrogen, amount))` on a fixed machine (and liquid nitrogen in any recipe): a coupled Superconducting Busbar removes the need. | Superconducting Busbar |
 | Leaks | `Chemistry.markToxic(gas)` marks a gas; when a machine vents it, coloured puffs rise and the status says "Venting …". The Leak sound setting adds a quiet hiss. | |
-| Recovery | `Chemistry.markWaste(...)` marks wastes and spent catalysts. A recipe that takes one (and isn't `.discharge()`) recovers: the production panel shows what it makes as Recovered. | Sulfuric Acid Plant (regeneration) |
+| Recovery | `Chemistry.markWaste(...)` marks wastes and spent catalysts. A recipe that takes one (and isn't `.discharge()`) recovers: the production panel shows what it makes as Recovered. | |
 
 `ChemicalReactor` fields for a fixed machine: `catalyst`, `craftsPerCatalyst` (10), `catalystOptional` with
 `catalystBoost` (runs without the catalyst, faster with it), and `pressureRequired` (0 turns pressure off).
