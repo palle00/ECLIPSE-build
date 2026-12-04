@@ -166,4 +166,4 @@ Walls are `ContentFamily`s in `src/eclipse/content/walls/<family>/`, a wall and 
 
 ---
 
-<sub>[← Machines](machines.md) &nbsp;·&nbsp; [All pages](README.md) &nbsp;·&nbsp; [Units and factions →](units-and-factions.md)</sub>
+<sub>[← Ores and minerals](ores-and-minerals.md) &nbsp;·&nbsp; [All pages](README.md) &nbsp;·&nbsp; [Units and factions →](units-and-factions.md)</sub>

@@ -29,6 +29,7 @@ production panel and logic without being registered anywhere.
 | | Page | Covers |
 |:-:|---|---|
 | ![](../src/eclipse/content/materials/machineparts/electric-motor.png) | **[Machines](machines.md)** | Universal machines and their recipes, power tiers, overclocking, heat, catalysts, pressure, animations and sounds |
+| ![](../src/eclipse/content/materials/copper/chalcocite.png) | **[Ores and minerals](ores-and-minerals.md)** | Why every ore gives a mineral, adding an ore, the generated basic refining, refining routes, the mineral API for other mods |
 | ![](../src/eclipse/content/turrets/rivet/rivet.png) | **[Turrets and combat](turrets-and-combat.md)** | Turrets, bullets, ammunition for vanilla turrets, status effects, turret statistics, walls |
 | ![](../src/eclipse/content/units/tankline/reaper.png) | **[Units and factions](units-and-factions.md)** | Unit lines, abilities, the enemy factions, their waves and the eclipse |
 | ![](../src/eclipse/content/planets/tide/environment/tide-coral.png) | **[Planets](planets.md)** | The faction planets, their terrain and generators, ores on custom maps, Erekir |
@@ -50,6 +51,8 @@ production panel and logic without being registered anywhere.
 | I want to | Read |
 |---|---|
 | Add a machine | [Adding content](adding-content.md), then [Machines](machines.md) |
+| Add an ore or a metal | [Ores and minerals](ores-and-minerals.md) |
+| Add minerals from another mod | [Ores and minerals › For other mods](ores-and-minerals.md#for-other-mods) |
 | Add a recipe to an existing machine | [Machines › Recipes](machines.md#recipes) |
 | Add a turret | [Turrets and combat](turrets-and-combat.md) |
 | Add a unit, or change when a faction attacks | [Units and factions](units-and-factions.md) |

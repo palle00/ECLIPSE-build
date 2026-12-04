@@ -336,4 +336,4 @@ on phones; see [Logistics](logistics.md#block-menus).
 
 ---
 
-<sub>[← Adding content](adding-content.md) &nbsp;·&nbsp; [All pages](README.md) &nbsp;·&nbsp; [Turrets and combat →](turrets-and-combat.md)</sub>
+<sub>[← Adding content](adding-content.md) &nbsp;·&nbsp; [All pages](README.md) &nbsp;·&nbsp; [Ores and minerals →](ores-and-minerals.md)</sub>
