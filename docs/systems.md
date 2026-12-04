@@ -68,6 +68,7 @@ chime (`assets/sounds/milestone.ogg`).
 | <img src="../src/eclipse/content/materials/surgesuperalloy/surge-superalloy.png" height="24" alt=""> | `surge-superalloy` | Surge superalloy | Surge superalloy: the strongest metal yet. |
 | <img src="../src/eclipse/content/materials/machineparts/experimental-core.png" height="24" alt=""> | `experimental-core` | Experimental core | First experimental core assembled! |
 | <img src="../src/eclipse/content/materials/aetherite/superconductor.png" height="24" alt=""> | `superconductor` | Superconductor | Superconductors: the World Engine is within reach. |
+| | `refinery` | The first craft of a metal's top refining recipe (`.milestone("refinery")`): any Advanced Refining recipe, or titanium's, thorium's or beryllium's last step | Full refinery: the most metal a mined ore can give! |
 
 > [!TIP]
 > To add a milestone, add a row to `Milestones.list` (an id and the material's name, in progression order) and a

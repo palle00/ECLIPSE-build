@@ -47,6 +47,8 @@ public class Recipe{
     public float pressure;
     /** Liquid outputs are vented when nothing takes them (exhaust gases), instead of stopping the machine. */
     public boolean vented, discharge;
+    /** A milestone the team reaches with its first craft of this recipe (see {@link eclipse.systems.Milestones}), or null. */
+    public @Nullable String milestone;
     /** Single liquid outputs vented that way (see {@link #vented(Liquid...)}); the others still stop the machine when full. */
     public Liquid[] ventedLiquids = {};
     /** Names the recipe instead of its first output (see {@link #named}). */
@@ -98,6 +100,12 @@ public class Recipe{
     /** Sends this much heat out of the machine's front while it runs, as a heater does. */
     public Recipe heatOut(float amount){
         heatOut = amount;
+        return this;
+    }
+
+    /** The first craft reaches this milestone (bundle key eclipse-milestone.&lt;id&gt;). */
+    public Recipe milestone(String id){
+        milestone = id;
         return this;
     }
 

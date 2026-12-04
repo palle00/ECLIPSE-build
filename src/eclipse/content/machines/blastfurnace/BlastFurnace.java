@@ -82,8 +82,8 @@ public class BlastFurnace extends Machine{
             recipe(2, 60f, with(galena, 2), with(Items.lead, 3)).liquidsOut(sulfurDioxide, 6f / 60f).vented(sulfurDioxide).heat(2f);
             //simplified Kroll (the chlorination to titanium tetrachloride folded in), as the sand route above
             recipe(3, 60f, with(titaniumDioxide, 2, Items.coal, 2, magnesium, 2), with(hotTitanium, 4)).liquidsIn(chlorine, 8f / 60f, argon, 2f / 60f)
-                .heat(10f).named(titaniumDioxide);
-            recipe(3, 60f, with(berylliumHydroxide, 1, magnesium, 1), with(Items.beryllium, 2)).heat(6f);
+                .heat(10f).named(titaniumDioxide).milestone("refinery");
+            recipe(3, 60f, with(berylliumHydroxide, 1, magnesium, 1), with(Items.beryllium, 2)).heat(6f).milestone("refinery");
             craftEffect = Fx.smeltsmoke;
             drawer = new DrawMulti(new DrawDefault(),
                 new DrawParticles(){{ color = Color.valueOf("ffb060"); particles = 10; particleRad = 4f; particleSize = 1f; particleLife = 45f; alpha = 0.8f; }},

@@ -67,7 +67,7 @@ public class ElectricFurnace extends Machine{
             recipe(2, 60f, with(beryl, 2, Items.graphite, 1), with(Items.beryllium, 3, Items.sand, 1));
             //Th(NO3)4 -> ThO2 + 4NO2 + O2, then reduced: all the nitrate leaves as nitrogen dioxide for the Absorption Tower
             recipe(3, 60f, with(thoriumNitrate, 1, Items.graphite, 1), with(Items.thorium, 4)).liquidsOut(nitrogenDioxide, 12f / 60f, oxygen, 3f / 60f)
-                .sides(1, 3).vented(nitrogenDioxide, oxygen).named(thoriumNitrate);
+                .sides(1, 3).vented(nitrogenDioxide, oxygen).named(thoriumNitrate).milestone("refinery");
             craftEffect = Fx.smeltsmoke;
             drawer = new DrawMulti(new DrawDefault(), new DrawGlowRegion(){{ color = Color.valueOf("ff6a3d"); }},
                 new DrawArcSmelt(){{ x = -1f; particles = 14; particleRad = 3.5f; particleLen = 2f; alpha = 0.6f; }});

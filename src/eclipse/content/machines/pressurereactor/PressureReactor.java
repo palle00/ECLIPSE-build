@@ -84,29 +84,29 @@ public class PressureReactor extends Machine{
             recipe(3, 60f, with(sulfur, 1), with(syntheticRubber, 2)).liquidsIn(ethylene, 3f / 60f, propylene, 3f / 60f).catalyst(polymerCatalyst, 12, spentPolymerCatalyst);
             //advanced refining: pressure leaching gets 3 metal per ore out of every metal mineral
             recipe(4, 90f, with(chalcocite, 4), with(sulfur, 6)).liquidsIn(sulfuricAcid, 36f / 90f, oxygen, 18f / 90f)
-                .liquidsOut(copperSulfateSolution, 36f / 90f).pressure(0.8f).named(chalcocite);
+                .liquidsOut(copperSulfateSolution, 36f / 90f).pressure(0.8f).named(chalcocite).milestone("refinery");
             recipe(4, 45f, with(galena, 2), with(sulfur, 6)).liquidsIn(chlorine, 18f / 45f, brine, 18f / 45f, steam, 3f / 45f)
-                .liquidsOut(leadChlorideSolution, 18f / 45f).pressure(0.8f).named(galena);
+                .liquidsOut(leadChlorideSolution, 18f / 45f).pressure(0.8f).named(galena).milestone("refinery");
             recipe(4, 90f, with(pentlandite, 4), with(nickel, 12, cobalt, 2)).liquidsIn(sulfuricAcid, 12f / 90f, oxygen, 12f / 90f)
-                .liquidsOut(spentSulfuricAcid, 6f / 90f).pressure(0.8f).named(pentlandite);
+                .liquidsOut(spentSulfuricAcid, 6f / 90f).pressure(0.8f).named(pentlandite).milestone("refinery");
             recipe(4, 90f, with(chromite, 4), with(chromium, 12)).liquidsIn(sulfuricAcid, 12f / 90f, oxygen, 6f / 90f)
-                .liquidsOut(spentSulfuricAcid, 6f / 90f).pressure(0.8f).named(chromite);
+                .liquidsOut(spentSulfuricAcid, 6f / 90f).pressure(0.8f).named(chromite).milestone("refinery");
             recipe(4, 90f, with(cobaltite, 4), with(cobalt, 12, nickel, 2)).liquidsIn(sulfuricAcid, 12f / 90f, oxygen, 12f / 90f)
-                .liquidsOut(spentSulfuricAcid, 6f / 90f).pressure(0.8f).named(cobaltite);
+                .liquidsOut(spentSulfuricAcid, 6f / 90f).pressure(0.8f).named(cobaltite).milestone("refinery");
             recipe(4, 90f, with(wolframite, 4), with(Items.tungsten, 12, molybdenum, 1)).liquidsIn(sodiumHydroxide, 12f / 90f)
-                .liquidsOut(wastewater, 6f / 90f).pressure(0.8f).named(wolframite);
+                .liquidsOut(wastewater, 6f / 90f).pressure(0.8f).named(wolframite).milestone("refinery");
             recipe(4, 90f, with(molybdenite, 4), with(molybdenum, 12)).liquidsIn(oxygen, 18f / 90f, Liquids.water, 6f / 90f)
-                .liquidsOut(sulfuricAcid, 6f / 90f).pressure(0.8f).named(molybdenite);
+                .liquidsOut(sulfuricAcid, 6f / 90f).pressure(0.8f).named(molybdenite).milestone("refinery");
             recipe(4, 90f, with(bauxite, 3), with(alumina, 6, redMud, 1)).liquidsIn(sodiumHydroxide, 12f / 90f, steam, 6f / 90f)
-                .pressure(0.8f).named(bauxite);
+                .pressure(0.8f).named(bauxite).milestone("refinery");
             recipe(4, 120f, with(nativePlatinum, 5), ItemStack.empty).liquidsIn(aquaRegia, 15f / 120f)
-                .liquidsOut(chloroplatinicAcid, 24f / 120f, nitrogenDioxide, 6f / 120f).sides(1, 3).pressure(0.8f).named(nativePlatinum);
+                .liquidsOut(chloroplatinicAcid, 24f / 120f, nitrogenDioxide, 6f / 120f).sides(1, 3).pressure(0.8f).named(nativePlatinum).milestone("refinery");
             recipe(4, 120f, with(isoferroplatinum, 5), with(ferricChloride, 2)).liquidsIn(aquaRegia, 18f / 120f)
-                .liquidsOut(chloroplatinicAcid, 24f / 120f, nitrogenDioxide, 6f / 120f).sides(1, 3).pressure(0.8f).named(isoferroplatinum);
+                .liquidsOut(chloroplatinicAcid, 24f / 120f, nitrogenDioxide, 6f / 120f).sides(1, 3).pressure(0.8f).named(isoferroplatinum).milestone("refinery");
             recipe(4, 120f, with(cooperite, 5), ItemStack.empty).liquidsIn(aquaRegia, 18f / 120f)
-                .liquidsOut(chloroplatinicAcid, 24f / 120f, nitrogenDioxide, 6f / 120f, sulfuricAcid, 3f / 120f).sides(1, 3, 0).pressure(0.8f).named(cooperite);
+                .liquidsOut(chloroplatinicAcid, 24f / 120f, nitrogenDioxide, 6f / 120f, sulfuricAcid, 3f / 120f).sides(1, 3, 0).pressure(0.8f).named(cooperite).milestone("refinery");
             recipe(4, 120f, with(goldBearingQuartz, 2), ItemStack.empty).liquidsIn(aquaRegia, 6f / 120f)
-                .liquidsOut(chloroauricAcid, 9f / 120f, nitrogenDioxide, 3f / 120f).sides(1, 3).pressure(0.8f).named(goldBearingQuartz);
+                .liquidsOut(chloroauricAcid, 9f / 120f, nitrogenDioxide, 3f / 120f).sides(1, 3).pressure(0.8f).named(goldBearingQuartz).milestone("refinery");
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(),
                 new DrawBubbles(Color.white){{ amount = 5; radius = 0.8f; spread = 1.4f; timeScl = 30f; }}, new DrawDefault(),
                 new Animations.DrawMove("-needle"){{ pivotX = 8f; pivotY = 8f; swing = 40f; period = 120f; }});

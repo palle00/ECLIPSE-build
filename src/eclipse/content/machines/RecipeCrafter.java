@@ -606,6 +606,8 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         public void craft(){
             if(recipe == null) return;
             consume();
+            if(recipe.milestone != null && !state.rules.infiniteResources && !state.rules.editor && Milestones.reach(team, recipe.milestone)
+                && player != null && player.team() == team) Milestones.announce(recipe.milestone);
             if(recipe.discharge) ZeroDischarge.discharge(team);
             else if(recipe.usesAcid()) ZeroDischarge.acidCraft(team);
             if(recipe.catalyst != null && items.has(recipe.catalyst)) catalystUses = Chemistry.useCatalyst(this, recipe.catalyst, recipe.spentCatalyst, catalystUses, recipe.craftsPerCatalyst);
