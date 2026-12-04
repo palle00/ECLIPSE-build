@@ -54,6 +54,7 @@ public class EclipseMod extends Mod{
         MachineStatus.install();
         Milestones.init();
         ZeroDischarge.init();
+        Minerals.init(); //every metal is mined as its mineral: applied once all mods' content exists, before it is initialized
         EclipseEvent.init();
         RobotAI.registerEvents();
         LatticeDrill.registerEvents();
@@ -112,7 +113,6 @@ public class EclipseMod extends Mod{
         EclipseTechTree.load();
         EclipseItems.mergeIntoVanilla(); //after the planets: vanilla tungsten and carbide shown everywhere ECLIPSE is, old saves aliased
         ErekirSupport.load();
-        Minerals.load(); //after the planets, which copy vanilla ore drops: every metal is mined as its mineral
         UnitPolish.load(); //after every unit exists: pulsing accent lights, drone rotors, wasp wings
         Animations.load(); //after every crafter exists: product-coloured glow and turning parts while working
         Polish.load(); //after Animations: working sounds, lights and effects by kind of machine

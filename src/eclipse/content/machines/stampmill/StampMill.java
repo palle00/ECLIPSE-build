@@ -35,11 +35,13 @@ public class StampMill extends Machine{
             powered = false;
             autoSelect = true;
             alwaysUnlocked = true;
-            //every declared mineral (see Minerals), so a new ore can be refined from the first minute
-            for(Item m : Minerals.crushable()){
-                Recipe r = recipe(0, 80f, with(m, 2), with(Minerals.metalOf(m), Minerals.basicYield(m)));
-                if(Minerals.sharesMetal(m)) r.named(m);
-            }
+            //every declared mineral, from any mod (see Minerals), so a new ore can be refined from the first minute
+            generate = self -> {
+                for(Item m : Minerals.crushable()){
+                    Recipe r = recipe(0, 80f, with(m, 2), with(Minerals.metalOf(m), Minerals.basicYield(m)));
+                    if(Minerals.sharesMetal(m)) r.named(m);
+                }
+            };
         }};
     }
 

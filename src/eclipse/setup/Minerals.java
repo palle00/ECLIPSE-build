@@ -1,8 +1,10 @@
 package eclipse.setup;
 
+import arc.*;
 import arc.struct.*;
 import arc.util.*;
 import mindustry.content.*;
+import mindustry.game.EventType.*;
 import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.blocks.environment.*;
@@ -28,6 +30,8 @@ public class Minerals{
     /** Each metal's first declared mineral: what an ore dropping the bare metal drops instead. */
     private static final ObjectMap<Item, Item> fallbacks = new ObjectMap<>();
     private static final ObjectSet<Item> asIs = new ObjectSet<>();
+    /** {@link #finish()} has run: the registry is complete and can't change. */
+    private static boolean finished;
 
     //---- declaring ----
 
@@ -49,11 +53,13 @@ public class Minerals{
 
     /** Declares something ores may drop as it is, because it holds no metal to refine. */
     public static void minedAsIs(Item item){
+        checkOpen(item);
         if(metals.containsKey(item) || fallbacks.containsKey(item)) fail(item, "it is a declared mineral or metal");
         asIs.add(item);
     }
 
     static void register(Item mineral, Item metal, int metalPerTwo){
+        checkOpen(mineral);
         String problem = problem(mineral, metal);
         if(problem != null) fail(mineral, problem);
         metals.put(mineral, metal);
@@ -71,6 +77,15 @@ public class Minerals{
         if(metals.containsKey(metal)) return metal.name + " is a declared mineral, not a metal";
         if(asIs.contains(mineral) || asIs.contains(metal)) return "it is marked minedAsIs";
         return null;
+    }
+
+    static void checkOpen(Item item){
+        if(finished) fail(item, "declared too late: declare minerals in your mod's loadContent, before the game initializes content");
+    }
+
+    /** Whether the registry is complete (after every mod's loadContent). */
+    public static boolean finished(){
+        return finished;
     }
 
     static void fail(Item item, String why){
@@ -126,8 +141,18 @@ public class Minerals{
 
     //---- applying ----
 
-    /** After every block and unit exists: the planets copy vanilla ore drops while they are made. */
-    public static void load(){
+    /** Applies the registry once on ModContentLoadEvent (every mod's content exists, none is initialized yet). */
+    public static void init(){
+        Events.on(ModContentLoadEvent.class, e -> finish());
+    }
+
+    /**
+     * Completes the registry, once every mod has loaded its content and before any is initialized: ores that drop a
+     * declared metal drop its first mineral instead (ores that already drop a mineral are left as they are, and so are
+     * other mods' own metals), and units that mined the metal mine the mineral. Then the registry is frozen.
+     */
+    public static void finish(){
+        if(finished) return;
         asIs.addAll(Items.sand, Items.coal, Items.scrap, Items.graphite);
         for(Block b : content.blocks()){
             if(!(b instanceof Floor || b instanceof StaticWall) || b.itemDrop == null) continue;
@@ -137,5 +162,6 @@ public class Minerals{
         for(UnitType u : content.units()){
             for(var e : fallbacks) if(u.mineItems.contains(e.key) && !u.mineItems.contains(e.value)) u.mineItems.add(e.value);
         }
+        finished = true;
     }
 }

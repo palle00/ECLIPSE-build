@@ -1,6 +1,7 @@
 package eclipse.content.machines;
 
 import arc.*;
+import arc.func.*;
 import arc.graphics.g2d.*;
 import arc.math.*;
 import arc.scene.style.*;
@@ -100,6 +101,11 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
     public int craftsPerCrucible = 100;
     /** Spent catalysts the recipes leave: kept in the machine for unloaders, never dumped with the products (set in init). */
     public final ObjectSet<Item> spentItems = new ObjectSet<>();
+    /**
+     * Adds recipes made from a registry when the block initializes, after every mod has loaded its content (the Stamp
+     * Mill and Ore Crusher: one per declared mineral, see {@link eclipse.setup.Minerals}). Null for most machines.
+     */
+    public @Nullable Cons<RecipeCrafter> generate;
     /** False: a hand-sized machine that runs without power (its recipes are tier 0) and has no overclock. */
     public boolean powered = true;
     /** How fast the heat output follows the recipe, per tick, as a fraction of its full value. */
@@ -232,6 +238,7 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
 
     @Override
     public void init(){
+        if(generate != null) generate.get(this);
         if(recipes.isEmpty()) throw new IllegalStateException(name + " has no recipes");
         //every product, so generic code (wiki, augmentation filters, animations) sees what this machine can make
         Seq<ItemStack> outs = new Seq<>();

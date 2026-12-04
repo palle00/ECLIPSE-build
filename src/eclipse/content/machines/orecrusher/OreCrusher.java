@@ -38,11 +38,14 @@ public class OreCrusher extends Machine{
             health = 320;
             itemCapacity = 10;
             recipe(1, 60f, with(Items.scrap, 3), with(crushedOre, 2, Items.sand, 1)); //scrap for the ore washer, on any map
-            //every declared mineral, crushed into its metal (see Minerals): twice as fast as the Stamp Mill, tier II for hard ores
-            for(Item m : Minerals.crushable()){
-                Recipe r = recipe(m.hardness <= 1 ? 1 : 2, 40f, with(m, 2), with(Minerals.metalOf(m), Minerals.basicYield(m)));
-                if(Minerals.sharesMetal(m)) r.named(m);
-            }
+            //every declared mineral, from any mod, crushed into its metal (see Minerals): twice as fast as the Stamp Mill,
+            //tier II for hard ores
+            generate = self -> {
+                for(Item m : Minerals.crushable()){
+                    Recipe r = recipe(m.hardness <= 1 ? 1 : 2, 40f, with(m, 2), with(Minerals.metalOf(m), Minerals.basicYield(m)));
+                    if(Minerals.sharesMetal(m)) r.named(m);
+                }
+            };
             recipe(1, 60f, with(redMud, 3), with(ironOxide, 1, Items.sand, 1));
             craftEffect = Fx.pulverize;
         }};
