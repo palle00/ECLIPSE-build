@@ -30,6 +30,11 @@ public class Nuclear extends MaterialFamily{
             "Purified thorium nitrate crystals. Calcined and reduced to thorium.", """
             Thorium stripped out of the solvent and crystallized. The Electric Furnace calcines it with graphite into thorium; all of its nitrate leaves as nitrogen dioxide, which the Absorption Tower turns back into nitric acid.
             """);
+        wiki(Items.thorium, """
+            Never mined as it is: its ore gives monazite, which you refine into thorium. The Ore Crusher does it one for one on power.
+
+            !tip More thorium from the same drills|Refining further gets more metal per ore: up to 2 per ore through nitric acid and solvent extraction. See the Ores and Metals guide.
+            """);
         text("thorium-fuel-rod", "Thorium Fuel Rod",
             "Thorium pellets sealed in superalloy cladding. Fuel for the fission reactor. Radioactive.", """
             Thorium sealed in superalloy cladding by the Assembler. It fuels the Fission Reactor. Each spent rod can be reprocessed with nitric acid to recover thorium, so a reactor does not need endless mining.
@@ -59,6 +64,7 @@ public class Nuclear extends MaterialFamily{
             cost = Items.thorium.cost * 0.6f;
             radioactivity = Items.thorium.radioactivity * 0.5f;
         }};
+        mineral(monazite, Items.thorium);
         thoriumNitrate = new Item("thorium-nitrate", Color.valueOf("e0e6c2")){{ cost = 1.2f; radioactivity = 0.5f; }};
         thoriumNitrateSolution = new CorrosiveLiquid("thorium-nitrate-solution", Color.valueOf("bcd99a")){{
             effect = StatusEffects.corroded;

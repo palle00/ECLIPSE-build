@@ -42,6 +42,7 @@ public class Nickel extends MaterialFamily{
         pentlandite = new Item("pentlandite", Color.valueOf("b8a46a")){{ hardness = nickel.hardness; cost = nickel.cost * 0.6f; }};
 
         oreNickel = new OreBlock("ore-nickel", pentlandite);
+        mineral(pentlandite, nickel);
         vein(oreNickel, 26f, 0.84f, 0.79f, 0.00f);
     }
 

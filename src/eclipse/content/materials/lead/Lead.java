@@ -30,6 +30,11 @@ public class Lead extends MaterialFamily{
             "White lead chloride crystals. Melted and electrolysed into lead and chlorine.", """
             Crystals from cooled lead chloride solution. The Electrolyzer melts and splits them: lead, and most of the chlorine the leach used, back for the next batch.
             """);
+        wiki(Items.lead, """
+            Never mined as it is: its ore gives galena, which you refine into lead. The Stamp Mill does it from the first minute (one for one, no power); the Ore Crusher does it twice as fast on power.
+
+            !tip More lead from the same drills|Refining further gets more metal per ore: up to 3 per ore with pressure leaching. See the Ores and Metals guide.
+            """);
         text("lead-plate", "Lead Plate",
             "Rolled lead sheet. The plates of lead-acid cells, and the lining of acid plants.", """
             Lead rolled flat in the Metal Press (tier I). Lead-acid cells are built round lead plates, and the Sulfuric Acid Plant is lined with them, as real lead chambers were.
@@ -43,6 +48,7 @@ public class Lead extends MaterialFamily{
     @Override
     public void create(){
         galena = new Item("galena", Color.valueOf("8c919e")){{ hardness = Items.lead.hardness; cost = Items.lead.cost * 0.6f; }};
+        mineral(galena, Items.lead);
         leadChloride = new Item("lead-chloride", Color.valueOf("ecece6")){{ cost = 0.8f; }};
         leadChlorideSolution = new Liquid("lead-chloride-solution", Color.valueOf("c9cdbb")){{
             temperature = 0.65f;

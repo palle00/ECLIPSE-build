@@ -43,6 +43,7 @@ public class Molybdenum extends MaterialFamily{
         molybdenite = new Item("molybdenite", Color.valueOf("6f7686")){{ hardness = molybdenum.hardness; cost = molybdenum.cost * 0.6f; }};
 
         oreMolybdenum = new OreBlock("ore-molybdenum", molybdenite);
+        mineral(molybdenite, molybdenum);
         vein(oreMolybdenum, 22f, 0.86f, 0.81f, 0.15f);
     }
 

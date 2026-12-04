@@ -39,6 +39,7 @@ public class Chromium extends MaterialFamily{
         chromite = new Item("chromite", Color.valueOf("4e4a52")){{ hardness = chromium.hardness; cost = chromium.cost * 0.6f; }};
 
         oreChromium = new OreBlock("ore-chromium", chromite);
+        mineral(chromite, chromium);
         vein(oreChromium, 24f, 0.85f, 0.80f, 0.10f);
     }
 

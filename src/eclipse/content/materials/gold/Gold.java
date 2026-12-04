@@ -50,6 +50,7 @@ public class Gold extends MaterialFamily{
             coolant = false;
         }};
         oreGold = new OreBlock("ore-gold", goldBearingQuartz);
+        mineral(goldBearingQuartz, gold);
         vein(oreGold, 18f, 0.88f, 0.84f, 0.25f);
     }
 

@@ -81,6 +81,7 @@ public class Aluminium extends MaterialFamily{
         aluminiumWire = new Item("aluminium-wire", Color.valueOf("c9d2da")){{ cost = 1.1f; }};
 
         oreBauxite = new OreBlock("ore-bauxite", bauxite);
+        mineral(bauxite, aluminium);
         vein(oreBauxite, 25f, 0.845f, 0.795f, 0.05f);
     }
 

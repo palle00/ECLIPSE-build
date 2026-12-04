@@ -37,7 +37,7 @@ public class Tungsten extends MaterialFamily{
             A hard ore far from the starting core. It needs a laser drill or better.
             """);
         wiki(Items.tungsten, """
-            An extremely hard metal. Its ore lies far from the core and needs a laser drill or better. It can also be washed out of crushed scrap or leached from slag.
+            An extremely hard metal, never mined as it is: its ore gives wolframite, which the Ore Crusher (1 per ore), the Flotation Cell (1.5), leaching in the Electrolyzer (2) or pressure leaching in the Pressure Reactor (3) refines into tungsten. The ore lies far from the core and needs a laser drill or better. It can also be washed out of crushed scrap or leached from slag.
 
             Sintered with graphite it becomes tungsten carbide, which makes the fastest drill, armor-piercing ammunition and late machinery.
             """);
@@ -62,6 +62,7 @@ public class Tungsten extends MaterialFamily{
         }};
 
         oreTungsten = new OreBlock("ore-tungsten", wolframite);
+        mineral(wolframite, Items.tungsten);
         vein(oreTungsten, 20f, 0.87f, 0.82f, 0.35f);
     }
 

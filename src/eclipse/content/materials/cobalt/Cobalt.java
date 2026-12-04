@@ -49,6 +49,7 @@ public class Cobalt extends MaterialFamily{
         alnicoMagnet = new Item("alnico-magnet", Color.valueOf("c04a4a")){{ cost = 1.6f; }};
 
         oreCobalt = new OreBlock("ore-cobalt", cobaltite);
+        mineral(cobaltite, cobalt);
         vein(oreCobalt, 22f, 0.86f, 0.81f, 0.20f);
     }
 

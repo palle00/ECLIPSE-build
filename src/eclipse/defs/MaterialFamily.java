@@ -1,7 +1,9 @@
 package eclipse.defs;
 
 import arc.struct.*;
+import eclipse.setup.*;
 import eclipse.world.EclipseSerpuloGenerator.*;
+import mindustry.type.*;
 import mindustry.world.*;
 
 /**
@@ -21,5 +23,19 @@ public abstract class MaterialFamily extends ContentFamily{
      */
     protected void vein(Block ore, float scale, float near, float far, float minDst){
         veins.add(new OreVein(ore, scale, near, far, minDst));
+    }
+
+    /**
+     * Declares an ore mineral and the metal it refines into. Every ore must drop a mineral, never the metal: ores of the
+     * metal drop the mineral instead (see {@link Minerals}), and test.ps1 fails on an ore that drops a metal without one.
+     * Call in {@link #create()}, after making the items.
+     */
+    protected void mineral(Item mineral, Item metal){
+        Minerals.add(mineral, metal);
+    }
+
+    /** Something an ore drops as it is, because it holds no metal to refine (aetherite). Call in {@link #create()}. */
+    protected void minedAsIs(Item item){
+        Minerals.asIs.add(item);
     }
 }

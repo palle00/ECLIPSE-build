@@ -82,7 +82,7 @@ The constructor gives each piece its texts with `text(name, title, description, 
 
 | Class | Adds |
 |---|---|
-| `MaterialFamily` | `vein(ore, scale, near, far, minDst)`: where its ores form on generated maps. Material families load before any other content. |
+| `MaterialFamily` | `vein(ore, scale, near, far, minDst)`: where its ores form on generated maps. `mineral(mineral, metal)`: the raw mineral its ore drops and the metal it refines into (every ore needs one, see below); `minedAsIs(item)` for an ore drop with no metal in it. Material families load before any other content. |
 | `UnitLine` | `unit(...)` for texts, `counter(...)` for how to beat an enemy unit. Unit lines load before every block, so a block may build their units. |
 | `ModuleFamily` | `text(module, title, description)` per tier, and one `wiki` page all tiers share. |
 
@@ -156,6 +156,9 @@ For anything new:
 - [ ] `name` and `description` (or `text(...)` for each piece of a family), and a wiki page.
 - [ ] A place in the tech tree (`researchAfter()` or `research(r)`), unless it should be unlocked by producing it.
 - [ ] A place in the menus (`menuAfter()` or `menu(m)`).
+- [ ] An ore drops a raw mineral, never the metal: `mineral(zincblende, zinc)` in its family, and recipes that refine it
+  (at least the Ore Crusher's 1 per ore). `test.ps1` fails on an ore that drops anything else (`metals are mined as
+  minerals`), unless it holds no metal and is marked `minedAsIs(...)`.
 - [ ] Its sprites, named after the content (see [Sprites and sounds](sprites-and-sounds.md)).
 - [ ] A `Machine` has a `kind`.
 - [ ] A building with a tap menu uses `BlockMenu` (see [Logistics](logistics.md#block-menus)).

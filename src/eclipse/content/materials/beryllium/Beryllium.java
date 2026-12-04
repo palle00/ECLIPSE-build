@@ -20,6 +20,11 @@ public class Beryllium extends MaterialFamily{
             - [accent]Electric Furnace[] (tier II): 1.5 per ore, with graphite; the silica leaves as sand.
             - [accent]Acid Leaching Vat[] (sulfuric acid), [accent]Crystallizer[] (ammonia) and [accent]Blast Furnace[] (magnesium): 2.5 per ore, with fertilizer on the side.
             """);
+        wiki(Items.beryllium, """
+            Never mined as it is: its ore gives beryl, which you refine into beryllium. The Ore Crusher does it one for one on power.
+
+            !tip More beryllium from the same drills|Refining further gets more metal per ore: up to 2.5 per ore through sulfuric acid and ammonia. See the Ores and Metals guide.
+            """);
         text("beryllium-sulfate-solution", "Beryllium Sulfate Solution",
             "Beryl dissolved in sulfuric acid. Ammonia precipitates beryllium hydroxide out of it.", """
             Beryl leached with sulfuric acid in the Acid Leaching Vat; the silica stays behind as sand. Ammonia in the Crystallizer precipitates beryllium hydroxide, and the sulfate leaves as ammonium sulfate fertilizer.
@@ -33,6 +38,7 @@ public class Beryllium extends MaterialFamily{
     @Override
     public void create(){
         beryl = new Item("beryl", Color.valueOf("86c4aa")){{ hardness = Items.beryllium.hardness; cost = Items.beryllium.cost * 0.6f; }};
+        mineral(beryl, Items.beryllium);
         berylliumHydroxide = new Item("beryllium-hydroxide", Color.valueOf("e4eef0")){{ cost = 1f; }};
         berylliumSulfateSolution = new CorrosiveLiquid("beryllium-sulfate-solution", Color.valueOf("a9d6cc")){{
             effect = StatusEffects.corroded;

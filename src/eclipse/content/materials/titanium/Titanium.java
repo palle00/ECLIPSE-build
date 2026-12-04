@@ -29,6 +29,11 @@ public class Titanium extends MaterialFamily{
             "Pure white titanium oxide. Reduced to titanium with chlorine and magnesium.", """
             Hydrolysed out of titanyl sulfate solution in the Crystallizer. The Blast Furnace reduces it to hot titanium with chlorine, coal, magnesium and argon, a simplified Kroll process (the titanium tetrachloride step is folded into the furnace).
             """);
+        wiki(Items.titanium, """
+            Never mined as it is: its ore gives ilmenite, which you refine into titanium. The Ore Crusher does it one for one on power.
+
+            !tip More titanium from the same drills|Refining further gets more metal per ore: up to 2.5 per ore through the sulfate process. See the Ores and Metals guide.
+            """);
         text("hot-titanium", "Hot Titanium",
             "Titanium sponge fresh from the chloride titanium plant. Cool it in a vacuum freezer before use.", """
             Titanium from the Blast Furnace, too hot to use. A Vacuum Freezer cools it (tier II power). Titanium from ore is never hot.
@@ -67,6 +72,7 @@ public class Titanium extends MaterialFamily{
     public void create(){
         //tier II: only the ECLIPSE routes make these hot; vanilla titanium, silicon and metaglass stay as they are
         ilmenite = new Item("ilmenite", Color.valueOf("3d393b")){{ hardness = Items.titanium.hardness; cost = Items.titanium.cost * 0.6f; }};
+        mineral(ilmenite, Items.titanium);
         titaniumDioxide = new Item("titanium-dioxide", Color.valueOf("f3f3f0")){{ cost = 1f; }};
         titanylSulfateSolution = new CorrosiveLiquid("titanyl-sulfate-solution", Color.valueOf("d9d29a")){{
             effect = StatusEffects.corroded;
