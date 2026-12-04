@@ -81,6 +81,11 @@ public class Electrolyzer extends Machine{
                 .liquidsOut(spentSulfuricAcid, 2f / 60f).named(spentMolybdenumCatalyst);
             recipe(3, 120f, with(isoferroplatinum, 4), with(platinum, 8)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 2f / 60f);
             recipe(2, 60f, with(Items.scrap, 2), with(Items.copper, 2, Items.lead, 1)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 1f / 60f).catalyst(leadPlate, 40);
+            //CuSO4 + H2O -> Cu + H2SO4 + O2: the acid goes back to the leach, less a bleed that carries the impurities out
+            recipe(3, 90f, ItemStack.empty, with(Items.copper, 8, anodeSlime, 1)).liquidsIn(copperSulfateSolution, 24f / 90f)
+                .liquidsOut(sulfuricAcid, 21f / 90f, spentSulfuricAcid, 3f / 90f, oxygen, 12f / 90f).sides(1, 3, 0).named(copperSulfateSolution);
+            //molten PbCl2 -> Pb + Cl2: most of the chlorine goes back to the leach
+            recipe(3, 90f, with(leadChloride, 8), with(Items.lead, 8)).liquidsOut(chlorine, 21f / 90f).named(leadChloride);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(purifiedWater, 4f),
                 new DrawBubbles(Color.white){{ amount = 24; radius = 1.4f; spread = 9f; timeScl = 30f; }}, new DrawDefault(),
                 new DrawGlowRegion(){{ color = EclipsePal.electric; }});

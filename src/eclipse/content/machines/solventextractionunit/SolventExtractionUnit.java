@@ -16,6 +16,8 @@ import static eclipse.content.materials.petrochemicals.Petrochemicals.*;
 import static eclipse.content.materials.platinum.Platinum.*;
 import static eclipse.content.materials.polymers.Polymers.*;
 import static eclipse.content.materials.preciousmetals.PreciousMetals.*;
+import static eclipse.content.materials.acids.Acids.*;
+import static eclipse.content.materials.nuclear.Nuclear.*;
 import static mindustry.type.ItemStack.*;
 
 public class SolventExtractionUnit extends Machine{
@@ -54,6 +56,7 @@ public class SolventExtractionUnit extends Machine{
             recipe(4, 120f, ItemStack.empty, with(rhodium, 1)).liquidsIn(residueSolution, 6f / 120f, diesel, 0.3f / 120f)
                 .liquidsOut(iridiumRutheniumSolution, 4f / 120f).sides(1);
             recipe(4, 120f, ItemStack.empty, with(iridium, 1, ruthenium, 1)).liquidsIn(iridiumRutheniumSolution, 4f / 120f, diesel, 0.3f / 120f);
+            recipe(3, 120f, ItemStack.empty, with(thoriumNitrate, 2)).liquidsIn(thoriumNitrateSolution, 6f / 120f, diesel, 0.3f / 120f).liquidsOut(acidicWaste, 3f / 120f);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(), new DrawDefault(), Animations.spin("-mixer", 4f, -5f, 0f));
         }};
     }

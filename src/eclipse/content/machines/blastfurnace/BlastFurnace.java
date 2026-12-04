@@ -30,6 +30,9 @@ import static eclipse.content.materials.preciousmetals.PreciousMetals.*;
 import static eclipse.content.materials.superalloy.Superalloy.*;
 import static eclipse.content.materials.titanium.Titanium.*;
 import static eclipse.content.materials.water.Water.*;
+import static eclipse.content.materials.beryllium.Beryllium.*;
+import static eclipse.content.materials.copper.Copper.*;
+import static eclipse.content.materials.lead.Lead.*;
 import static mindustry.type.ItemStack.*;
 
 public class BlastFurnace extends Machine{
@@ -74,6 +77,13 @@ public class BlastFurnace extends Machine{
             recipe(2, 90f, with(spentAlumina, 3), with(alumina, 2)).liquidsIn(oxygen, 3f / 90f).liquidsOut(flueGas, 3f / 90f).vented().heat(6f).named(spentAlumina);
             recipe(3, 60f, with(spentPolymerCatalyst, 3, magnesium, 4), with(hotTitanium, 2)).liquidsIn(argon, 1f / 60f).heat(10f).named(spentPolymerCatalyst);
             recipe(3, 60f, ItemStack.empty, with(ironOxide, 1)).liquidsIn(spentPickleLiquor, 6f / 60f, oxygen, 1.5f / 60f).liquidsOut(hydrochloricAcid, 10f / 60f).heat(6f).named(spentPickleLiquor);
+            //smelting sulfide minerals in air: 1.5 metal per ore, the sulfur dioxide vented unless captured
+            recipe(2, 60f, with(chalcocite, 2), with(Items.copper, 3)).liquidsOut(sulfurDioxide, 6f / 60f).vented(sulfurDioxide).heat(2f);
+            recipe(2, 60f, with(galena, 2), with(Items.lead, 3)).liquidsOut(sulfurDioxide, 6f / 60f).vented(sulfurDioxide).heat(2f);
+            //simplified Kroll (the chlorination to titanium tetrachloride folded in), as the sand route above
+            recipe(3, 60f, with(titaniumDioxide, 2, Items.coal, 2, magnesium, 2), with(hotTitanium, 4)).liquidsIn(chlorine, 8f / 60f, argon, 2f / 60f)
+                .heat(10f).named(titaniumDioxide);
+            recipe(3, 60f, with(berylliumHydroxide, 1, magnesium, 1), with(Items.beryllium, 2)).heat(6f);
             craftEffect = Fx.smeltsmoke;
             drawer = new DrawMulti(new DrawDefault(),
                 new DrawParticles(){{ color = Color.valueOf("ffb060"); particles = 10; particleRad = 4f; particleSize = 1f; particleLife = 45f; alpha = 0.8f; }},

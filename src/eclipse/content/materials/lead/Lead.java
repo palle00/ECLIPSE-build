@@ -8,9 +8,27 @@ import mindustry.type.*;
 
 /** Lead plate and the lead-acid cells made from it. */
 public class Lead extends MaterialFamily{
-    public static Item leadPlate, leadAcidCell;
+    public static Item galena, leadChloride, leadPlate, leadAcidCell;
+    public static Liquid leadChlorideSolution;
 
     public Lead(){
+        text("galena", "Galena",
+            "Lead sulfide, what lead ore is mined as. Refined into lead: slowly in the core, faster and with more lead per ore in the refining line.", """
+            Lead sulfide (PbS): every drill on lead ore mines this, not lead. The core refines what it receives into lead, one for one but slowly. Refine it yourself for more:
+            - [accent]Ore Crusher[]: 1 lead per ore, anywhere.
+            - [accent]Flotation Cell[] (tier I): 1.25 per ore, with water.
+            - [accent]Blast Furnace[] (tier II, heat 2): 1.5 per ore, with sulfur dioxide to vent or capture.
+            - [accent]Acid Leaching Vat[] (chlorine in hot brine), [accent]Crystallizer[], [accent]Electrolyzer[] (tier III): 2 per ore. The electrolysis gives back most of the chlorine, and sulfur comes out on the side.
+            - The same with the [accent]Pressure Reactor[] leaching (tier IV): 3 per ore.
+            """);
+        text("lead-chloride-solution", "Lead Chloride Solution",
+            "Lead chloride dissolved in hot brine. Cooled in the Crystallizer, the lead chloride drops out.", """
+            Galena leached with chlorine in hot brine (the Acid Leaching Vat, or the Pressure Reactor for more). Lead chloride dissolves well only while the brine is hot, so cooling it in the Crystallizer drops it out as crystals and the brine goes back to the leach.
+            """);
+        text("lead-chloride", "Lead Chloride",
+            "White lead chloride crystals. Melted and electrolysed into lead and chlorine.", """
+            Crystals from cooled lead chloride solution. The Electrolyzer melts and splits them: lead, and most of the chlorine the leach used, back for the next batch.
+            """);
         text("lead-plate", "Lead Plate",
             "Rolled lead sheet. The plates of lead-acid cells, and the lining of acid plants.", """
             Lead rolled flat in the Metal Press (tier I). Lead-acid cells are built round lead plates, and the Sulfuric Acid Plant is lined with them, as real lead chambers were.
@@ -23,6 +41,13 @@ public class Lead extends MaterialFamily{
 
     @Override
     public void create(){
+        galena = new Item("galena", Color.valueOf("8c919e")){{ hardness = Items.lead.hardness; cost = Items.lead.cost * 0.6f; }};
+        leadChloride = new Item("lead-chloride", Color.valueOf("ecece6")){{ cost = 0.8f; }};
+        leadChlorideSolution = new Liquid("lead-chloride-solution", Color.valueOf("c9cdbb")){{
+            temperature = 0.65f;
+            coolant = false;
+        }};
+
         leadPlate = new Item("lead-plate", Color.valueOf("8c7fa9")){{ cost = 0.6f; }};
 
         leadAcidCell = new Item("lead-acid-cell", Color.valueOf("7f9a63")){{

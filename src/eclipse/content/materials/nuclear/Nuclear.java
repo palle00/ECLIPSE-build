@@ -1,6 +1,7 @@
 package eclipse.content.materials.nuclear;
 
 import arc.graphics.*;
+import eclipse.content.materials.*;
 import eclipse.content.materials.acids.*;
 import eclipse.content.materials.water.*;
 import eclipse.defs.*;
@@ -9,10 +10,26 @@ import mindustry.type.*;
 
 /** The nuclear fuel cycle: fuel rods, heavy water, deuterium and the liquid sodium coolant. */
 public class Nuclear extends MaterialFamily{
-    public static Item thoriumFuelRod, spentFuelRod;
-    public static Liquid heavyWater, deuterium, liquidSodium;
+    public static Item monazite, thoriumNitrate, thoriumFuelRod, spentFuelRod;
+    public static Liquid thoriumNitrateSolution, heavyWater, deuterium, liquidSodium;
 
     public Nuclear(){
+        text("monazite", "Monazite",
+            "A rare-earth phosphate carrying thorium, what thorium ore is mined as. Refined into thorium: slowly in the core, faster and with more thorium per ore in the refining line.", """
+            A phosphate mineral carrying thorium: every drill on thorium ore mines this, not thorium. The core refines what it receives into thorium, one for one but slowly. Refine it yourself for more:
+            - [accent]Ore Crusher[]: 1 thorium per ore, anywhere.
+            - [accent]Flotation Cell[] (tier I): 1.25 per ore, with water.
+            - [accent]Electric Furnace[] (tier II): 1.5 per ore, with graphite.
+            - [accent]Acid Leaching Vat[] (nitric acid), [accent]Solvent Extraction Unit[] and [accent]Electric Furnace[]: 2 per ore. The calcining gives off nitrogen dioxide, which the Absorption Tower turns back into the nitric acid the leach needs.
+            """);
+        text("thorium-nitrate-solution", "Thorium Nitrate Solution",
+            "Monazite dissolved in nitric acid. Purified by solvent extraction.", """
+            Monazite leached with nitric acid in the Acid Leaching Vat. The Solvent Extraction Unit pulls the thorium out with diesel as the solvent (real plants use kerosene), leaving the impurities as acidic waste.
+            """);
+        text("thorium-nitrate", "Thorium Nitrate",
+            "Purified thorium nitrate crystals. Calcined and reduced to thorium.", """
+            Thorium stripped out of the solvent and crystallized. The Electric Furnace calcines it with graphite into thorium; all of its nitrate leaves as nitrogen dioxide, which the Absorption Tower turns back into nitric acid.
+            """);
         text("thorium-fuel-rod", "Thorium Fuel Rod",
             "Thorium pellets sealed in superalloy cladding. Fuel for the fission reactor. Radioactive.", """
             Thorium sealed in superalloy cladding by the Assembler. It fuels the Fission Reactor. Each spent rod can be reprocessed with nitric acid to recover thorium, so a reactor does not need endless mining.
@@ -37,6 +54,17 @@ public class Nuclear extends MaterialFamily{
 
     @Override
     public void create(){
+        monazite = new Item("monazite", Color.valueOf("b0704a")){{
+            hardness = Items.thorium.hardness;
+            cost = Items.thorium.cost * 0.6f;
+            radioactivity = Items.thorium.radioactivity * 0.5f;
+        }};
+        thoriumNitrate = new Item("thorium-nitrate", Color.valueOf("e0e6c2")){{ cost = 1.2f; radioactivity = 0.5f; }};
+        thoriumNitrateSolution = new CorrosiveLiquid("thorium-nitrate-solution", Color.valueOf("bcd99a")){{
+            effect = StatusEffects.corroded;
+            coolant = false;
+        }};
+
         thoriumFuelRod = new Item("thorium-fuel-rod", Color.valueOf("c96fa0")){{
             radioactivity = 1.2f;
             explosiveness = 0.3f;

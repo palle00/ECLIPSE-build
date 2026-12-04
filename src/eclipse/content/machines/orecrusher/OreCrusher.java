@@ -9,6 +9,9 @@ import mindustry.world.*;
 import mindustry.world.draw.*;
 
 import static eclipse.content.materials.EclipseItems.*;
+import static eclipse.content.materials.beryllium.Beryllium.*;
+import static eclipse.content.materials.lead.Lead.*;
+import static eclipse.content.materials.nuclear.Nuclear.*;
 import static eclipse.content.materials.chromium.Chromium.*;
 import static eclipse.content.materials.aluminium.Aluminium.*;
 import static eclipse.content.materials.cobalt.Cobalt.*;
@@ -44,6 +47,12 @@ public class OreCrusher extends Machine{
             health = 320;
             itemCapacity = 10;
             recipe(1, 60f, with(Items.scrap, 3), with(crushedOre, 2, Items.sand, 1)); //scrap for the ore washer, on any map
+            //the vanilla metals' minerals, one metal per ore (the core does the same, slowly)
+            recipe(1, 40f, with(chalcocite, 2), with(Items.copper, 2));
+            recipe(1, 40f, with(galena, 2), with(Items.lead, 2));
+            recipe(1, 40f, with(ilmenite, 2), with(Items.titanium, 2));
+            recipe(1, 40f, with(monazite, 2), with(Items.thorium, 2));
+            recipe(1, 40f, with(beryl, 2), with(Items.beryllium, 2));
             recipe(2, 40f, with(pentlandite, 2), with(nickel, 2));
             recipe(2, 40f, with(chromite, 2), with(chromium, 2));
             recipe(2, 40f, with(cobaltite, 2), with(cobalt, 2));

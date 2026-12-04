@@ -19,6 +19,12 @@ import static eclipse.content.materials.nickel.Nickel.*;
 import static eclipse.content.materials.petrochemicals.Petrochemicals.*;
 import static eclipse.content.materials.platinum.Platinum.*;
 import static eclipse.content.materials.tungsten.Tungsten.*;
+import static eclipse.content.materials.beryllium.Beryllium.*;
+import static eclipse.content.materials.copper.Copper.*;
+import static eclipse.content.materials.lead.Lead.*;
+import static eclipse.content.materials.nuclear.Nuclear.*;
+import static eclipse.content.materials.titanium.Titanium.*;
+import static eclipse.content.materials.water.Water.*;
 import static mindustry.type.ItemStack.*;
 
 public class FlotationCell extends Machine{
@@ -47,6 +53,12 @@ public class FlotationCell extends Machine{
             recipe(2, 90f, with(wolframite, 4), with(tungsten, 6, molybdenum, 1)).liquidsIn(Liquids.water, 6f / 60f);
             recipe(2, 90f, with(molybdenite, 4), with(molybdenum, 6, sulfur, 1)).liquidsIn(Liquids.water, 6f / 60f);
             recipe(2, 90f, with(cooperite, 4), with(platinum, 6, nickel, 1)).liquidsIn(Liquids.water, 6f / 60f);
+            //basic recovery of the vanilla metals' minerals: 1.25 metal per ore
+            recipe(1, 120f, with(chalcocite, 4), with(Items.copper, 5)).liquidsIn(Liquids.water, 12f / 120f).liquidsOut(wastewater, 12f / 120f);
+            recipe(1, 120f, with(galena, 4), with(Items.lead, 5)).liquidsIn(Liquids.water, 12f / 120f).liquidsOut(wastewater, 12f / 120f);
+            recipe(1, 120f, with(ilmenite, 4), with(Items.titanium, 5)).liquidsIn(Liquids.water, 12f / 120f).liquidsOut(wastewater, 12f / 120f);
+            recipe(1, 120f, with(monazite, 4), with(Items.thorium, 5)).liquidsIn(Liquids.water, 12f / 120f).liquidsOut(wastewater, 12f / 120f);
+            recipe(1, 120f, with(beryl, 4), with(Items.beryllium, 5)).liquidsIn(Liquids.water, 12f / 120f).liquidsOut(wastewater, 12f / 120f);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(Liquids.water, 3f),
                 new DrawBubbles(Color.white){{ amount = 22; radius = 1.1f; spread = 3f; timeScl = 30f; }}, new DrawDefault());
         }};

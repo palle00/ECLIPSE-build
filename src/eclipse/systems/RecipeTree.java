@@ -3,6 +3,7 @@ package eclipse.systems;
 import arc.struct.*;
 import arc.util.*;
 import eclipse.*;
+import eclipse.setup.*;
 import mindustry.ctype.*;
 import mindustry.type.*;
 import mindustry.world.*;
@@ -81,7 +82,8 @@ public class RecipeTree{
      */
     public static boolean raw(Item item){
         scan();
-        if(!minable.isEmpty()) return minable.contains(item) || sourceOf(item) == null;
+        //a metal mined as its mineral counts as mined: the core refines it
+        if(!minable.isEmpty()) return minable.contains(item) || Minerals.refined(item) && minable.contains(Minerals.mineralOf.get(item)) || sourceOf(item) == null;
         if(!EclipseMod.owns(item)) return true;
         for(Block b : content.blocks()) if(b instanceof OreBlock o && o.itemDrop == item) return true;
         return false;
@@ -144,6 +146,8 @@ public class RecipeTree{
             for(MachineIO job : MachineIO.jobs(b)){
                 //a random output (a separator) has no fixed rate to plan a chain with
                 if(job.randomOutput) continue;
+                //a metal's mineral that can't be mined here is no way to get the metal
+                if(!minable.isEmpty() && job.in.contains(s -> Minerals.mineral(s.item) && !minable.contains(s.item))) continue;
                 Source s = Source.of(job, item);
                 if(s == null) continue;
                 if(job.recipe != null){

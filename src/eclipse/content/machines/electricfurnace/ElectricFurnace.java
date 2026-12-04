@@ -25,6 +25,9 @@ import static eclipse.content.materials.superalloy.Superalloy.*;
 import static eclipse.content.materials.surgesuperalloy.SurgeSuperalloy.*;
 import static eclipse.content.materials.titanium.Titanium.*;
 import static eclipse.content.materials.tungsten.Tungsten.*;
+import static eclipse.content.materials.beryllium.Beryllium.*;
+import static eclipse.content.materials.nitrogenchemistry.NitrogenChemistry.*;
+import static eclipse.content.materials.nuclear.Nuclear.*;
 import static mindustry.type.ItemStack.*;
 
 public class ElectricFurnace extends Machine{
@@ -58,6 +61,13 @@ public class ElectricFurnace extends Machine{
             recipe(3, 120f, with(petroleumCoke, 2), with(Items.graphite, 2));
             recipe(3, 90f, with(Items.scrap, 4), with(hotAluminium, 1)); //aluminium from scrap, on any map
             recipe(3, 120f, with(redMud, 4), with(hotTitanium, 1));
+            //oxide minerals reduced with graphite: 1.5 metal per ore (a game-level step)
+            recipe(2, 60f, with(ilmenite, 2, Items.graphite, 1), with(Items.titanium, 3, ironOxide, 1));
+            recipe(2, 60f, with(monazite, 2, Items.graphite, 1), with(Items.thorium, 3));
+            recipe(2, 60f, with(beryl, 2, Items.graphite, 1), with(Items.beryllium, 3, Items.sand, 1));
+            //Th(NO3)4 -> ThO2 + 4NO2 + O2, then reduced: all the nitrate leaves as nitrogen dioxide for the Absorption Tower
+            recipe(3, 60f, with(thoriumNitrate, 1, Items.graphite, 1), with(Items.thorium, 4)).liquidsOut(nitrogenDioxide, 12f / 60f, oxygen, 3f / 60f)
+                .sides(1, 3).vented(nitrogenDioxide, oxygen).named(thoriumNitrate);
             craftEffect = Fx.smeltsmoke;
             drawer = new DrawMulti(new DrawDefault(), new DrawGlowRegion(){{ color = Color.valueOf("ff6a3d"); }},
                 new DrawArcSmelt(){{ x = -1f; particles = 14; particleRad = 3.5f; particleLen = 2f; alpha = 0.6f; }});

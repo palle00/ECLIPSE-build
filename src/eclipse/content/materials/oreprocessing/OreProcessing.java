@@ -1,6 +1,12 @@
 package eclipse.content.materials.oreprocessing;
 
 import arc.graphics.*;
+import eclipse.content.materials.acids.*;
+import eclipse.content.materials.beryllium.*;
+import eclipse.content.materials.copper.*;
+import eclipse.content.materials.lead.*;
+import eclipse.content.materials.nuclear.*;
+import eclipse.content.materials.titanium.*;
 import eclipse.defs.*;
 import mindustry.content.*;
 import mindustry.type.*;
@@ -39,5 +45,20 @@ public class OreProcessing extends MaterialFamily{
     public void menu(Menu m){
         m.after(Items.scrap, crushedOre);
         m.after(crushedOre, industrialSludge);
+        //the minerals metals are mined as, and what refining makes of them on the way
+        m.after(industrialSludge, Copper.chalcocite);
+        m.after(Copper.chalcocite, Lead.galena);
+        m.after(Lead.galena, Titanium.ilmenite);
+        m.after(Titanium.ilmenite, Nuclear.monazite);
+        m.after(Nuclear.monazite, Beryllium.beryl);
+        m.after(Beryllium.beryl, Lead.leadChloride);
+        m.after(Lead.leadChloride, Titanium.titaniumDioxide);
+        m.after(Titanium.titaniumDioxide, Nuclear.thoriumNitrate);
+        m.after(Nuclear.thoriumNitrate, Beryllium.berylliumHydroxide);
+        m.after(Acids.acidicWaste, Copper.copperSulfateSolution);
+        m.after(Copper.copperSulfateSolution, Lead.leadChlorideSolution);
+        m.after(Lead.leadChlorideSolution, Titanium.titanylSulfateSolution);
+        m.after(Titanium.titanylSulfateSolution, Nuclear.thoriumNitrateSolution);
+        m.after(Nuclear.thoriumNitrateSolution, Beryllium.berylliumSulfateSolution);
     }
 }

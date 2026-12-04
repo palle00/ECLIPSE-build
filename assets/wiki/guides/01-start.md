@@ -18,6 +18,8 @@ Vanilla materials never go out of use: copper, lead, graphite, silicon, titanium
 ## The first minutes
 Copper, lead and graphite.
 
+!tip Drills mine minerals, not metals|Copper ore gives chalcocite, lead ore galena, titanium ore ilmenite. Your core refines them into the metal for you, a few a second. When that is too slow, refine them yourself (see the Ores and Metals guide): it also gives more metal per ore.
+
 1. Build a [accent]Gear Press[] (copper into copper gears) and an [accent]Extruder[] (copper into wire). Gears and wire are in most early ECLIPSE costs.
 2. Put a [accent]Rivet[] or two at your entrances: a cheap 1x1 gatling that fires faster the longer it shoots.
 3. Drop a [accent]Flow Meter[] into any belt to see how many items per second pass. It costs almost nothing and never slows the belt.

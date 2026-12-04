@@ -23,6 +23,15 @@ import static eclipse.content.materials.polymers.Polymers.*;
 import static eclipse.content.materials.preciousmetals.PreciousMetals.*;
 import static eclipse.content.materials.titanium.Titanium.*;
 import static eclipse.content.materials.water.Water.*;
+import static eclipse.content.materials.acids.Acids.*;
+import static eclipse.content.materials.aluminium.Aluminium.*;
+import static eclipse.content.materials.chromium.Chromium.*;
+import static eclipse.content.materials.cobalt.Cobalt.*;
+import static eclipse.content.materials.copper.Copper.*;
+import static eclipse.content.materials.gold.Gold.*;
+import static eclipse.content.materials.lead.Lead.*;
+import static eclipse.content.materials.nickel.Nickel.*;
+import static eclipse.content.materials.tungsten.Tungsten.*;
 import static mindustry.type.ItemStack.*;
 
 public class PressureReactor extends Machine{
@@ -30,10 +39,12 @@ public class PressureReactor extends Machine{
 
     public PressureReactor(){
         name = "Pressure Reactor";
-        description = "Catalytic and high-pressure synthesis: ammonia and methanol (pressurized first), olefins (propylene left, wastewater right), nitrogen dioxide for nitric acid (platinum catalyst, gives off heat), acrylonitrile (molybdenum catalyst), polyethylene, PVC and synthetic rubber (polymer catalyst). Catalysts wear out slowly. Tier III power.";
+        description = "Catalytic and high-pressure synthesis: ammonia and methanol (pressurized first), olefins (propylene left, wastewater right), nitrogen dioxide for nitric acid (platinum catalyst, gives off heat), acrylonitrile (molybdenum catalyst), polyethylene, PVC and synthetic rubber (polymer catalyst). Catalysts wear out slowly. Tier III power; at tier IV, pressure leaching gets 3 metal per ore out of every metal mineral.";
         kind = Kind.chemical;
         wiki = """
             The big synthesis vessel. Tap it to pick: [accent]ammonia[] (Haber-Bosch: nitrogen + 3 hydrogen, needs 80% pressure; iron oxide in the reactor, the real catalyst, makes it 1.5x as fast; over ruthenium it runs at only 50% pressure), [accent]methanol[] (carbon dioxide + 3 hydrogen, 60% pressure), [accent]urea[] (2 ammonia + carbon dioxide, 70% pressure), [accent]olefins[] (methanol into propylene out of the left and wastewater out of the right), [accent]nitrogen dioxide[] (Ostwald: ammonia burnt with oxygen over platinum gauze, a little heat out of the front; one platinum lasts 60 crafts; rhodium in the reactor makes it 1.5x as fast. The Absorption Tower turns it into nitric acid), [accent]acrylonitrile[] (propylene, ammonia and oxygen over a molybdenum catalyst; 30 crafts each), [accent]hydrotreating[] (naphtha with hydrogen over molybdenum: the sulfur leaves as hydrogen sulfide out of the right, cleaner naphtha out of the left; palladium in the reactor makes it 1.5x as fast), [accent]reforming[] (naphtha over platinum into reformate, left, and hydrogen, right; plain naphtha's sulfur poisons the platinum, so hydrotreat it first), [accent]polyethylene[], [accent]PVC[] (from vinyl chloride) and [accent]synthetic rubber[] (over the polymer catalyst; 12 crafts each). Pressure builds up with power and leaks away while the reactor is idle. All tier III.
+
+            [accent]Advanced Refining[] (tier IV, 80% pressure): pressure leaching gets 3 metal per mined ore out of every metal mineral. Chalcocite and galena leave as solutions for the Electrolyzer (copper) and the Crystallizer (lead); pentlandite, chromite, cobaltite, wolframite and molybdenite give the metal straight away; bauxite gives alumina; the platinum ores and gold-bearing quartz give the acids the precious-metal chain refines. The most metal per ore there is, for the most power.
 
             !tip Spent catalysts|A worn-out catalyst stays in the reactor as a spent catalyst (up to its item capacity; more is thrown away). Take it out with an unloader and regenerate it in the Blast Furnace, or recycle it.
             """;
@@ -71,6 +82,31 @@ public class PressureReactor extends Machine{
             recipe(3, 60f, ItemStack.empty, with(polyethylene, 1)).liquidsIn(ethylene, 5f / 60f).catalyst(polymerCatalyst, 12, spentPolymerCatalyst);
             recipe(3, 60f, ItemStack.empty, with(pvc, 2)).liquidsIn(vinylChloride, 6f / 60f).catalyst(polymerCatalyst, 12, spentPolymerCatalyst);
             recipe(3, 60f, with(sulfur, 1), with(syntheticRubber, 2)).liquidsIn(ethylene, 3f / 60f, propylene, 3f / 60f).catalyst(polymerCatalyst, 12, spentPolymerCatalyst);
+            //advanced refining: pressure leaching gets 3 metal per ore out of every metal mineral
+            recipe(4, 90f, with(chalcocite, 4), with(sulfur, 6)).liquidsIn(sulfuricAcid, 36f / 90f, oxygen, 18f / 90f)
+                .liquidsOut(copperSulfateSolution, 36f / 90f).pressure(0.8f).named(chalcocite);
+            recipe(4, 45f, with(galena, 2), with(sulfur, 6)).liquidsIn(chlorine, 18f / 45f, brine, 18f / 45f, steam, 3f / 45f)
+                .liquidsOut(leadChlorideSolution, 18f / 45f).pressure(0.8f).named(galena);
+            recipe(4, 90f, with(pentlandite, 4), with(nickel, 12, cobalt, 2)).liquidsIn(sulfuricAcid, 12f / 90f, oxygen, 12f / 90f)
+                .liquidsOut(spentSulfuricAcid, 6f / 90f).pressure(0.8f).named(pentlandite);
+            recipe(4, 90f, with(chromite, 4), with(chromium, 12)).liquidsIn(sulfuricAcid, 12f / 90f, oxygen, 6f / 90f)
+                .liquidsOut(spentSulfuricAcid, 6f / 90f).pressure(0.8f).named(chromite);
+            recipe(4, 90f, with(cobaltite, 4), with(cobalt, 12, nickel, 2)).liquidsIn(sulfuricAcid, 12f / 90f, oxygen, 12f / 90f)
+                .liquidsOut(spentSulfuricAcid, 6f / 90f).pressure(0.8f).named(cobaltite);
+            recipe(4, 90f, with(wolframite, 4), with(Items.tungsten, 12, molybdenum, 1)).liquidsIn(sodiumHydroxide, 12f / 90f)
+                .liquidsOut(wastewater, 6f / 90f).pressure(0.8f).named(wolframite);
+            recipe(4, 90f, with(molybdenite, 4), with(molybdenum, 12)).liquidsIn(oxygen, 18f / 90f, Liquids.water, 6f / 90f)
+                .liquidsOut(sulfuricAcid, 6f / 90f).pressure(0.8f).named(molybdenite);
+            recipe(4, 90f, with(bauxite, 3), with(alumina, 6, redMud, 1)).liquidsIn(sodiumHydroxide, 12f / 90f, steam, 6f / 90f)
+                .pressure(0.8f).named(bauxite);
+            recipe(4, 120f, with(nativePlatinum, 5), ItemStack.empty).liquidsIn(aquaRegia, 15f / 120f)
+                .liquidsOut(chloroplatinicAcid, 24f / 120f, nitrogenDioxide, 6f / 120f).sides(1, 3).pressure(0.8f).named(nativePlatinum);
+            recipe(4, 120f, with(isoferroplatinum, 5), with(ferricChloride, 2)).liquidsIn(aquaRegia, 18f / 120f)
+                .liquidsOut(chloroplatinicAcid, 24f / 120f, nitrogenDioxide, 6f / 120f).sides(1, 3).pressure(0.8f).named(isoferroplatinum);
+            recipe(4, 120f, with(cooperite, 5), ItemStack.empty).liquidsIn(aquaRegia, 18f / 120f)
+                .liquidsOut(chloroplatinicAcid, 24f / 120f, nitrogenDioxide, 6f / 120f, sulfuricAcid, 3f / 120f).sides(1, 3, 0).pressure(0.8f).named(cooperite);
+            recipe(4, 120f, with(goldBearingQuartz, 2), ItemStack.empty).liquidsIn(aquaRegia, 6f / 120f)
+                .liquidsOut(chloroauricAcid, 9f / 120f, nitrogenDioxide, 3f / 120f).sides(1, 3).pressure(0.8f).named(goldBearingQuartz);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(),
                 new DrawBubbles(Color.white){{ amount = 5; radius = 0.8f; spread = 1.4f; timeScl = 30f; }}, new DrawDefault(),
                 new Animations.DrawMove("-needle"){{ pivotX = 8f; pivotY = 8f; swing = 40f; period = 120f; }});

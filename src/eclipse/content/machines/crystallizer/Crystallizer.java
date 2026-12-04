@@ -17,6 +17,9 @@ import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.nitrogenchemistry.NitrogenChemistry.*;
 import static eclipse.content.materials.platinum.Platinum.*;
 import static eclipse.content.materials.water.Water.*;
+import static eclipse.content.materials.beryllium.Beryllium.*;
+import static eclipse.content.materials.lead.Lead.*;
+import static eclipse.content.materials.titanium.Titanium.*;
 import static mindustry.type.ItemStack.*;
 
 public class Crystallizer extends Machine{
@@ -46,6 +49,10 @@ public class Crystallizer extends Machine{
             recipe(3, 60f, ItemStack.empty, with(ferricChloride, 2)).liquidsIn(spentPickleLiquor, 6f / 60f, chlorine, 3f / 60f, chilledWater, 3f / 60f);
             recipe(2, 60f, ItemStack.empty, with(fertilizer, 2)).liquidsIn(spentSulfuricAcid, 6f / 60f, ammonia, 12f / 60f, chilledWater, 3f / 60f);
             recipe(2, 30f, with(sodaAsh, 1), with(lithium, 1)).liquidsIn(brine, 6f / 30f, chilledWater, 3f / 30f);
+            //refining: lead chloride drops out of cooled brine; titanyl sulfate hydrolyses; ammonia precipitates beryllium hydroxide
+            recipe(3, 60f, ItemStack.empty, with(leadChloride, 8)).liquidsIn(leadChlorideSolution, 24f / 60f, chilledWater, 6f / 60f).liquidsOut(brine, 24f / 60f);
+            recipe(3, 60f, ItemStack.empty, with(titaniumDioxide, 5)).liquidsIn(titanylSulfateSolution, 15f / 60f, steam, 6f / 60f).liquidsOut(spentSulfuricAcid, 15f / 60f);
+            recipe(3, 60f, ItemStack.empty, with(berylliumHydroxide, 5, fertilizer, 5)).liquidsIn(berylliumSulfateSolution, 15f / 60f, ammonia, 30f / 60f);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(), new DrawDefault());
         }};
     }

@@ -1,15 +1,30 @@
 package eclipse.content.materials.copper;
 
 import arc.graphics.*;
+import eclipse.content.materials.*;
 import eclipse.defs.*;
 import mindustry.content.*;
 import mindustry.type.*;
 
 /** Copper parts: gears, wire, magnet wire, cable, plate and foil. */
 public class Copper extends MaterialFamily{
-    public static Item copperGear, copperWire, magnetWire, insulatedCable, copperPlate, copperFoil;
+    public static Item chalcocite, copperGear, copperWire, magnetWire, insulatedCable, copperPlate, copperFoil;
+    public static Liquid copperSulfateSolution;
 
     public Copper(){
+        text("chalcocite", "Chalcocite",
+            "Copper sulfide, what copper ore is mined as. Refined into copper: slowly in the core, faster and with more copper per ore in the refining line.", """
+            Copper sulfide (Cu2S): every drill on copper ore mines this, not copper. The core refines what it receives into copper, one for one but slowly; past the early game, refine it yourself for more copper per ore:
+            - [accent]Ore Crusher[]: 1 copper per ore, anywhere.
+            - [accent]Flotation Cell[] (tier I): 1.25 per ore, with water. The wastewater goes to the Wastewater Treatment Plant.
+            - [accent]Blast Furnace[] (tier II, heat 2): 1.5 per ore. It gives off sulfur dioxide: vent it, or turn it into sulfuric acid in the Absorption Tower.
+            - [accent]Acid Leaching Vat[] then [accent]Electrolyzer[] (tier III): 2 per ore. Sulfuric acid in, nearly all of it back; sulfur and anode slime (gold) on the side.
+            - [accent]Pressure Reactor[] then [accent]Electrolyzer[] (tier IV): 3 per ore.
+            """);
+        text("copper-sulfate-solution", "Copper Sulfate Solution",
+            "Blue copper sulfate leached out of chalcocite. Electrowon into copper.", """
+            Chalcocite dissolved in sulfuric acid with oxygen, in the Acid Leaching Vat (2 copper per ore) or under pressure in the Pressure Reactor (3 per ore). The Electrolyzer plates the copper out and gives most of the acid back; a little leaves as spent acid, to keep the impurities out.
+            """);
         text("copper-gear", "Copper Gear",
             "Pressed from copper. Moving parts for basic machinery, pumps, sorters and tier I modules.", """
             The first mechanical component, pressed from copper in the Gear Press. Cheap and needed everywhere early: basic machines, sorters, pumps and tier I modules.
@@ -38,6 +53,12 @@ public class Copper extends MaterialFamily{
 
     @Override
     public void create(){
+        chalcocite = new Item("chalcocite", Color.valueOf("4c5366")){{ hardness = Items.copper.hardness; cost = Items.copper.cost * 0.6f; }};
+        copperSulfateSolution = new CorrosiveLiquid("copper-sulfate-solution", Color.valueOf("2f7fd8")){{
+            effect = StatusEffects.corroded;
+            coolant = false;
+        }};
+
         copperGear = new Item("copper-gear", Color.valueOf("d99d73")){{ cost = 0.6f; }};
 
         copperWire = new Item("copper-wire", Color.valueOf("e8a070")){{ cost = 0.5f; }};
