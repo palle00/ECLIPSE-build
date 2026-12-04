@@ -387,7 +387,7 @@ public class WorldEngine extends PowerGenerator{
 
         @Override
         public byte version(){
-            return 2;
+            return 3;
         }
 
         @Override
@@ -411,6 +411,13 @@ public class WorldEngine extends PowerGenerator{
                 stored = read.f(); //saves from before the Confinement stage (inserted 5th): an engine past Control keeps its progress and skips it
             }else if(stage >= 4){
                 stage++;
+            }
+            //saves from before the Chemistry stage took PVC, gold and palladium: epoxy keeps its place, the acid moves to the
+            //end, and what went into the polyethylene and rubber no longer counts
+            if(revision < 3 && stage == 2){
+                float acid = delivered[3];
+                delivered[0] = delivered[2] = delivered[3] = 0f;
+                delivered[stages[2].items.length] = acid;
             }
         }
     }
