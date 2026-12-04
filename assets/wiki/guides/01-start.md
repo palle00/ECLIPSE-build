@@ -21,16 +21,17 @@ Minerals, copper, lead and graphite.
 
 Drills don't mine metal: copper ore gives [accent]chalcocite[], lead ore [accent]galena[] (titanium ore later gives ilmenite, thorium ore monazite). Your core only stores what it gets, so refine first.
 
-1. Your core starts with 100 copper. Build a few drills on copper and lead ore and belt them into a [accent]Stamp Mill[] (30 copper, no power, unlocked from the start), then on to the core. It pounds any mineral into its metal, one for one, 1.5 a second. Add a mill for every five or so drills.
-2. Feed copper into a [accent]Gear Press[] (copper gears) and an [accent]Extruder[] (wire). Gears and wire are in most early ECLIPSE costs.
-3. Put a [accent]Rivet[] or two at your entrances: a cheap 1x1 gatling that fires faster the longer it shoots.
-4. Drop a [accent]Flow Meter[] into any belt to see how many items per second pass. It costs almost nothing and never slows the belt.
+1. Place a [accent]Stamp Mill[] against your core. It is free, needs no power and is unlocked from the start. It takes the minerals your core holds and puts their metal back in: one copper per chalcocite, 1.5 a second. Mine by hand into the core until you have copper.
+2. Build drills on copper and lead ore and belt them into the core: the mill against it keeps refining. As you grow, add more mills (each 1.5 a second), or put mills between your drills and the core.
+3. Feed copper into a [accent]Gear Press[] (copper gears) and an [accent]Extruder[] (wire). Gears and wire are in most early ECLIPSE costs.
+4. Put a [accent]Rivet[] or two at your entrances: a cheap 1x1 gatling that fires faster the longer it shoots.
+5. Drop a [accent]Flow Meter[] into any belt to see how many items per second pass. It costs almost nothing and never slows the belt.
 
-!warn Minerals your core takes in stay minerals|Chalcocite belted straight into the core can't be built with. Send it through a Stamp Mill first. Units mining by hand bring in minerals too.
+!warn Minerals in the core stay minerals|Chalcocite in the core can't be built with until a Stamp Mill touching the core refines it. On Erekir the same goes for beryl from your first beryllium walls.
 
 !next Faster refining|With power, the Ore Crusher refines every mineral twice as fast as the mill. Later the Flotation Cell gets 1.25 metal per ore.
 
-!check eclipse-stamp-mill Build a Stamp Mill|Pounds the minerals from your drills into metal, with no power.
+!check eclipse-stamp-mill Place a Stamp Mill against your core|Free, no power: refines the minerals in your core into metal.
 !check eclipse-gear-press Build a Gear Press|Copper into copper gears, which most early ECLIPSE costs need.
 !check eclipse-extruder Build an Extruder|Copper into wire. Gears and wire unlock the early machines.
 !check eclipse-rivet Put a Rivet at an entrance|A 1x1 gatling that fires faster the longer it keeps shooting.

@@ -3,7 +3,7 @@ title: Ores and Metals
 icon: eclipse-superalloy
 related: eclipse-stamp-mill, eclipse-chalcocite, eclipse-flotation-cell, eclipse-acid-leaching-vat, eclipse-pressure-reactor, eclipse-ore-nickel, eclipse-ore-chromium, eclipse-ore-cobalt, eclipse-ore-tungsten, eclipse-ore-molybdenum, eclipse-ore-platinum, eclipse-ore-isoferroplatinum, eclipse-ore-cooperite, eclipse-ore-bauxite, eclipse-ore-crusher, eclipse-carbide-drill
 ---
-[accent]Every metal is mined as a mineral.[] No drill gives metal: every ore gives the real mineral it is made of, and you refine that into metal. Your core only stores minerals; it can't build with them.
+[accent]Every metal is mined as a mineral.[] No drill gives metal: every ore gives the real mineral it is made of, and you refine that into metal. Your core only stores minerals; it can't build with them until a Stamp Mill touching it refines them.
 
 - Copper ore: [accent]chalcocite[] into copper
 - Lead ore: [accent]galena[] into lead
@@ -21,7 +21,7 @@ Only sand, coal, scrap, graphite and aetherite are mined as they are: there is n
 
 [accent]Refining.[] The further you take a mineral, the more metal you get per ore. The routes replace each other; the numbers are metal per mined ore:
 
-- [accent]Stamp Mill[]: 1, any mineral, no power: the first machine of a game. (Gold-bearing quartz gives half; bauxite and the iron-rich platinum ores need chemistry.)
+- [accent]Stamp Mill[]: 1, any mineral, free and without power: the first machine of a game. Against the core, it refines the minerals in it. (Gold-bearing quartz gives half; bauxite and the iron-rich platinum ores need chemistry.)
 - [accent]Ore Crusher[]: 1, any mineral, twice as fast; tier I for chalcocite and galena, tier II for harder ores.
 - [accent]Basic Recovery[], Flotation Cell with water: 1.25, tier I. Treat the wastewater.
 - [accent]Smelting[]: 1.5, tier II. Chalcocite and galena in the Blast Furnace (they give off sulfur dioxide: vent it or make sulfuric acid of it); ilmenite, monazite and beryl in the Electric Furnace with graphite.

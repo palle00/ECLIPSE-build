@@ -90,10 +90,13 @@ Besides what every definition has (see [Adding content](adding-content.md)), a m
 | `rotorSpeed` | Only if the `-rotator` sprite should turn slower than the default (for example `0.6f`). |
 
 A universal machine with `powered = false` runs without power: its recipes are tier 0 (`recipe(0, ...)`) and it has no
-overclock. Only the Stamp Mill, the first machine of a game, does this.
+overclock. With `feedsFromCore = true` it takes its inputs out of a core it touches, and its products go back in. Only
+the Stamp Mill, the first machine of a game, does either: it is also free, so a game that starts with an empty core
+(Erekir's first sector) can refine what reaches the core.
 
-Recipes can also be made in a loop from a registry. The Stamp Mill and Ore Crusher get one recipe per declared mineral
-(`for(Item m : Minerals.crushable())`, see `setup/Minerals`), so a new ore needs no recipe written for it there.
+Recipes can also come from a registry: `generate = self -> {...}` runs when the block initializes, after every mod has
+loaded its content. The Stamp Mill and Ore Crusher make one recipe per declared mineral this way (see
+[Ores and minerals](ores-and-minerals.md)), so a new ore, from ECLIPSE or another mod, needs no recipe written there.
 
 ## Kinds of work
 

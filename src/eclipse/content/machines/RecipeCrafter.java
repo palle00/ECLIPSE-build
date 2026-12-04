@@ -22,6 +22,7 @@ import mindustry.ui.*;
 import mindustry.world.*;
 import mindustry.world.blocks.heat.*;
 import mindustry.world.blocks.production.*;
+import mindustry.world.blocks.storage.CoreBlock.*;
 import mindustry.world.consumers.*;
 import mindustry.world.meta.*;
 
@@ -106,6 +107,11 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
      * Mill and Ore Crusher: one per declared mineral, see {@link eclipse.setup.Minerals}). Null for most machines.
      */
     public @Nullable Cons<RecipeCrafter> generate;
+    /**
+     * Takes the items its recipes use out of a core it touches (and its products go back in), so a game that starts
+     * with an empty core can refine what its core unit mines by hand. Only the Stamp Mill does this.
+     */
+    public boolean feedsFromCore;
     /** False: a hand-sized machine that runs without power (its recipes are tier 0) and has no overclock. */
     public boolean powered = true;
     /** How fast the heat output follows the recipe, per tick, as a fraction of its full value. */
@@ -430,6 +436,22 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
             return recipe != null && recipe.pressure > 0f && pressure < recipe.pressure;
         }
 
+        /** One item at a time from a touching core of the same team: any input of its recipes it has room for (see feedsFromCore). */
+        void takeFromCore(){
+            for(Building b : proximity){
+                if(!(b instanceof CoreBuild core) || b.team != team) continue;
+                for(Recipe r : recipes){
+                    for(ItemStack s : r.inputs){
+                        if(core.items.has(s.item) && items.get(s.item) < s.amount * 2 && acceptItem(core, s.item)){
+                            core.items.remove(s.item, 1);
+                            handleItem(core, s.item);
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+
         boolean wanted(Item item){
             if(item == crucible) return true;
             return auto() ? usesItem(item) || catalyzes(item) : recipe != null && (recipe.uses(item) || recipe.catalyst == item || recipe.filter == item);
@@ -551,6 +573,7 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
 
         @Override
         public void updateTile(){
+            if(feedsFromCore) takeFromCore();
             if(usesHeat) heat = calculateHeat(sideHeat);
             boolean cryo = Augmentation.effects(this).cryoFree;
             if(cryo != cryoFree){

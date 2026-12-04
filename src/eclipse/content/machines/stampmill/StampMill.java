@@ -15,12 +15,12 @@ public class StampMill extends Machine{
 
     public StampMill(){
         name = "Stamp Mill";
-        description = "Pounds the minerals your drills mine into their metal, one for one (chalcocite into copper, galena into lead...). Needs no power. Built from copper alone: the first machine of every game.";
+        description = "Pounds minerals into their metal, one for one (chalcocite into copper, galena into lead...). Free, needs no power, and takes minerals straight out of a core it touches: the first machine of every game.";
         kind = Kind.grind;
         wiki = """
             Drills mine minerals, not metal: chalcocite from copper ore, galena from lead ore, and so on for every ore. The Stamp Mill pounds any of them into its metal, one metal per ore, with no power (gold-bearing quartz gives half; bauxite and the iron-rich platinum ores need chemistry). It takes whatever arrives, so one mill can serve several kinds of drills on the same belt.
 
-            Put it between your first drills and your core. It costs only copper, and every game starts with 100 copper in the core.
+            It costs nothing, so it can be built from an empty core. Place it against your core: it takes the minerals your core unit mines by hand out of the core, and its metal goes back in. Later, belt your drills through it on the way to the core.
 
             !next Faster, and more metal per ore|The Ore Crusher refines every mineral twice as fast on power; the Flotation Cell gets 1.25 metal per ore. The Ores and Metals guide has the whole ladder.
             """;
@@ -29,7 +29,9 @@ public class StampMill extends Machine{
     @Override
     public Block create(){
         return stampMill = new RecipeCrafter("stamp-mill"){{
-            requirements(Category.crafting, with(Items.copper, 30));
+            //free, so a game that starts with an empty core can still get its first metal
+            requirements(Category.crafting, ItemStack.empty);
+            feedsFromCore = true;
             size = 2;
             health = 160;
             powered = false;
