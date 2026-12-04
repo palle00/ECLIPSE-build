@@ -119,6 +119,11 @@ public class Recipe{
         return this;
     }
 
+    /** It takes a waste or a spent catalyst and isn't disposal: what it makes counts as recovered in the production panel. */
+    public boolean recovers(){
+        return !discharge && (Structs.contains(inputs, s -> Chemistry.waste(s.item)) || Structs.contains(liquidInputs, s -> Chemistry.waste(s.liquid)));
+    }
+
     /** Whether this output is vented when full instead of stopping the machine. */
     public boolean vents(Liquid liquid){
         return vented || Structs.contains(ventedLiquids, liquid);

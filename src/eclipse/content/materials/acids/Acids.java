@@ -119,6 +119,7 @@ public class Acids extends MaterialFamily{
         }};
 
         Chemistry.markToxic(chlorine, sulfurDioxide);
+        Chemistry.markWaste(spentSulfuricAcid, spentPickleLiquor, acidicWaste);
     }
 
     @Override

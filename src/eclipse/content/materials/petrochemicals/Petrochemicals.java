@@ -158,6 +158,7 @@ public class Petrochemicals extends MaterialFamily{
             temperature = 0.7f;
             coolant = false;
         }};
+        Chemistry.markWaste(flueGas);
 
         carbonDioxide = new Liquid("carbon-dioxide", Color.valueOf("c8ccd0")){{
             gas = true;

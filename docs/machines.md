@@ -251,6 +251,7 @@ The shared mechanics are in `Chemistry`, used by `ChemicalReactor` (fixed machin
 | Crucible | `crucible = iridium; crucibleHeat = 2f;` on a `RecipeCrafter`: while the item is in the machine its heated recipes need that much less heat; one wears out every `craftsPerCrucible` heated crafts. | |
 | Cryogen | `consume(new ConsumeCryogen(liquidNitrogen, amount))` on a fixed machine (and liquid nitrogen in any recipe): a coupled Superconducting Busbar removes the need. | Superconducting Busbar |
 | Leaks | `Chemistry.markToxic(gas)` marks a gas; when a machine vents it, coloured puffs rise and the status says "Venting …". The Leak sound setting adds a quiet hiss. | |
+| Recovery | `Chemistry.markWaste(...)` marks wastes and spent catalysts. A recipe that takes one (and isn't `.discharge()`) recovers: the production panel shows what it makes as Recovered. | Sulfuric Acid Plant (regeneration) |
 
 `ChemicalReactor` fields for a fixed machine: `catalyst`, `craftsPerCatalyst` (10), `catalystOptional` with
 `catalystBoost` (runs without the catalyst, faster with it), and `pressureRequired` (0 turns pressure off).

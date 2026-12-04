@@ -391,6 +391,11 @@ public class ProductionDialog extends BaseDialog{
                 Core.bundle.format("eclipse-production.total", amount(ProductionStats.used.total.get(c, 0f))));
             tile(tiles, Icon.chartBar, "eclipse-production.col.net", signed(n, rate(n)), netColor(n, Math.max(m, u)),
                 Core.bundle.format("eclipse-production.minute", rate(ProductionStats.averageNet(c))));
+            float rec = ProductionStats.recovered.rate.get(c, 0f);
+            if(rec > 0f){
+                tile(tiles, Icon.refresh, "eclipse-production.col.recovered", rate(rec), EclipseStyles.good,
+                    Core.bundle.format("eclipse-production.recovered-share", (int)Math.min(rec * 100f / Math.max(m, rec), 100f)));
+            }
             if(c instanceof Item i && core != null){
                 int have = core.items.get(i);
                 bar(tile(tiles, Icon.box, "eclipse-production.col.core", String.valueOf(have), Color.white,

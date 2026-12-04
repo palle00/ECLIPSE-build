@@ -1,6 +1,7 @@
 package eclipse.content.materials.catalysts;
 
 import arc.graphics.*;
+import eclipse.content.machines.*;
 import eclipse.content.materials.aluminium.*;
 import eclipse.content.materials.molybdenum.*;
 import eclipse.content.materials.platinum.*;
@@ -37,6 +38,7 @@ public class SpentCatalysts extends MaterialFamily{
         spentMolybdenumCatalyst = new Item("spent-molybdenum-catalyst", Color.valueOf("5c6474")){{ cost = 0.8f; }};
         spentPolymerCatalyst = new Item("spent-polymer-catalyst", Color.valueOf("7a5a92")){{ cost = 0.8f; }};
         spentAlumina = new Item("spent-alumina", Color.valueOf("b4ab92")){{ cost = 0.4f; }};
+        Chemistry.markWaste(spentPlatinum, spentMolybdenumCatalyst, spentPolymerCatalyst, spentAlumina);
     }
 
     @Override

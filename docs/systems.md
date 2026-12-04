@@ -88,7 +88,7 @@ chime (`assets/sounds/milestone.ogg`).
 | Class | Answers |
 |---|---|
 | `Rates` | Items and liquids per second one machine makes and uses. `Rates.of(building, in, out)` is a running building's actual rate (speed, overclock, power and modules included); `Rates.base(block, recipe, in, out)` is a block's base rate for a recipe, used while placing it. |
-| `ProductionStats` | The production panel's data. Twice a second, on every client, it samples the player's team in one pass over its buildings: per item and liquid, how much is made and used per second, a minute of history (120 samples) and totals since the world loaded; power made, used and stored, by block; and the stopped machines grouped by block and reason. |
+| `ProductionStats` | The production panel's data. Twice a second, on every client, it samples the player's team in one pass over its buildings: per item and liquid, how much is made and used per second, a minute of history (120 samples) and totals since the world loaded; power made, used and stored, by block; the part of what is made that recipes recover from wastes and spent catalysts; and the stopped machines grouped by block and reason. |
 | `RecipeTree` | The whole production chain of an item down to raw materials, for a target rate: `RecipeTree.plan(item, perSecond)`. Machines run at base speed. |
 | `MaterialUse` | Whether a block makes or uses one material, ammo included. |
 

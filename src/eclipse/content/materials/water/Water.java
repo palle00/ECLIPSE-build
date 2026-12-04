@@ -1,6 +1,7 @@
 package eclipse.content.materials.water;
 
 import arc.graphics.*;
+import eclipse.content.machines.*;
 import eclipse.content.materials.acids.*;
 import eclipse.content.materials.nuclear.*;
 import eclipse.content.materials.petrochemicals.*;
@@ -75,6 +76,7 @@ public class Water extends MaterialFamily{
             viscosity = 0.6f;
             coolant = false;
         }};
+        Chemistry.markWaste(wastewater);
     }
 
     @Override

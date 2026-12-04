@@ -11,6 +11,7 @@ import mindustry.entities.*;
 import mindustry.gen.*;
 import mindustry.graphics.*;
 import mindustry.type.*;
+import mindustry.ctype.*;
 import mindustry.ui.*;
 
 /**
@@ -40,6 +41,17 @@ public class Chemistry{
 
     public static boolean toxic(Liquid liquid){
         return toxicGases.contains(liquid);
+    }
+
+    /** Wastes and spent catalysts (their families add them): what a recipe takes them to make counts as recovered. */
+    public static final ObjectSet<UnlockableContent> wastes = new ObjectSet<>();
+
+    public static void markWaste(UnlockableContent... content){
+        wastes.addAll(content);
+    }
+
+    public static boolean waste(UnlockableContent c){
+        return wastes.contains(c);
     }
 
     /** A machine is venting a toxic gas this tick: puffs now and then, and a quiet hiss if the Leak sound setting is on. */

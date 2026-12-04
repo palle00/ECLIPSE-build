@@ -3,6 +3,7 @@ package eclipse.systems;
 import arc.*;
 import arc.struct.*;
 import arc.util.*;
+import eclipse.content.machines.RecipeCrafter.*;
 import java.util.*;
 import mindustry.ctype.*;
 import mindustry.game.*;
@@ -76,7 +77,8 @@ public class ProductionStats{
         }
     }
 
-    public static final Flow made = new Flow(), used = new Flow();
+    /** What machines make from wastes and spent catalysts (part of {@link #made}): see {@link eclipse.content.machines.Recipe#recovers()}. */
+    public static final Flow made = new Flow(), used = new Flow(), recovered = new Flow();
     static int head, filled;
 
     /** Power, per second: made, wanted, in batteries, battery capacity, and how much of the demand is met (0-1). */
@@ -113,6 +115,7 @@ public class ProductionStats{
     public static void clear(){
         made.clear();
         used.clear();
+        recovered.clear();
         head = filled = 0;
         Arrays.fill(histPowerMade, 0f);
         Arrays.fill(histPowerUsed, 0f);
@@ -129,6 +132,7 @@ public class ProductionStats{
     public static void sample(Team team){
         made.startSample();
         used.startSample();
+        recovered.startSample();
         crafters = running = 0;
         stalls.clear();
         powerByGenerator.clear();
@@ -151,8 +155,10 @@ public class ProductionStats{
     /** What a building makes and uses, added to the totals and to its block's share. */
     static void sampleMaterials(Building b){
         Rates.of(b, used.one, made.one);
+        if(b instanceof RecipeBuild r && r.recipe != null && r.recipe.recovers()) recovered.one.putAll(made.one);
         made.add(b.block);
         used.add(b.block);
+        recovered.add(b.block);
     }
 
     /** Crafters: counted, and a stopped one added to the group for its block and reason. */
@@ -220,6 +226,7 @@ public class ProductionStats{
     static void record(){
         made.record();
         used.record();
+        recovered.record();
         histPowerMade[head] = powerMade;
         histPowerUsed[head] = powerUsed;
         head = (head + 1) % historySize;
