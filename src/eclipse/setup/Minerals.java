@@ -10,68 +10,132 @@ import mindustry.world.blocks.environment.*;
 import static mindustry.Vars.*;
 
 /**
- * Every metal comes out of the ground as a mineral, never as the metal. Material families declare their minerals
- * ({@code mineral(chalcocite, Items.copper)} in {@link eclipse.defs.MaterialFamily}); after loading, every ore and ore
- * wall that drops a metal drops its mineral instead (vanilla's, other mods' and the planets' copies alike), and units
- * that mined the metal mine the mineral. Machines refine them: the Stamp Mill from the first minute, then refining lines
- * with more metal per ore. No recipe turns a metal back into its mineral, so refining can't loop.
+ * Every metal comes out of the ground as a mineral, never as the metal. This is the registry of minerals: which metal
+ * each refines into and what plain crushing gives. ECLIPSE's material families declare theirs through
+ * {@link eclipse.defs.MaterialFamily}; other mods call {@link #add} in their {@code loadContent}. See
+ * docs/ores-and-minerals.md.
  * <p>
- * Ores may also drop what holds no metal to refine ({@link #asIs}: sand, coal, scrap, graphite, aetherite). Anything
- * else an ore drops is a metal without a mineral: test.ps1 fails on it, and the game logs it.
+ * From the registry: the Stamp Mill and Ore Crusher make one recipe per crushable mineral; ores that drop a declared
+ * metal drop its mineral instead; units that mined the metal mine the mineral. No recipe turns a metal back into its
+ * mineral, so refining can't loop. Ores may also drop what holds no metal ({@link #minedAsIs}: sand, coal, scrap,
+ * graphite, aetherite); anything else an ore drops is a metal without a mineral, which test.ps1 fails on.
  */
 public class Minerals{
-    /** Every mineral and the metal it refines into. */
-    public static final ObjectMap<Item, Item> metalOf = new ObjectMap<>();
-    /** Every mineral, in the order declared. */
-    public static final Seq<Item> all = new Seq<>();
-    /** Metal two minerals give when simply crushed (Stamp Mill, Ore Crusher); 0: only chemistry refines it. */
-    public static final ObjectIntMap<Item> crude = new ObjectIntMap<>();
-    /** Each metal's first declared mineral: what its ores drop. */
-    public static final ObjectMap<Item, Item> mineralOf = new ObjectMap<>();
-    /** What ores may drop as it is: no metal in it to refine. */
-    public static final ObjectSet<Item> asIs = new ObjectSet<>();
+    /** Each mineral's metal, the minerals in the order declared, and what crushing two of each gives (0: chemistry only). */
+    private static final ObjectMap<Item, Item> metals = new ObjectMap<>();
+    private static final Seq<Item> declared = new Seq<>();
+    private static final ObjectIntMap<Item> yields = new ObjectIntMap<>();
+    /** Each metal's first declared mineral: what an ore dropping the bare metal drops instead. */
+    private static final ObjectMap<Item, Item> fallbacks = new ObjectMap<>();
+    private static final ObjectSet<Item> asIs = new ObjectSet<>();
 
-    /**
-     * Declares a mineral: ores of the metal drop it instead (a metal's first mineral is the one its ores drop), and the
-     * Stamp Mill and Ore Crusher refine two of it into {@code crudePerTwo} metal, with no recipe to write.
-     */
-    public static void add(Item mineral, Item metal, int crudePerTwo){
-        metalOf.put(mineral, metal);
-        all.add(mineral);
-        crude.put(mineral, crudePerTwo);
-        if(!mineralOf.containsKey(metal)) mineralOf.put(metal, mineral);
+    //---- declaring ----
+
+    /** Declares a mineral that crushing refines two into two (Stamp Mill, Ore Crusher). */
+    public static void add(Item mineral, Item metal){
+        add(mineral, metal, 2);
     }
 
-    /** The minerals plain crushing refines, in the order declared. */
-    public static Seq<Item> crushable(){
-        return all.select(m -> crude.get(m, 0) > 0);
+    /** Declares a mineral that crushing refines two into {@code metalPerTwo} (1 for a poor ore). */
+    public static void add(Item mineral, Item metal, int metalPerTwo){
+        if(metalPerTwo < 1) fail(mineral, "crushing must give at least 1 metal per two; use chemistryOnly for a mineral no crusher refines");
+        register(mineral, metal, metalPerTwo);
     }
 
-    /** Another crushable mineral gives the same metal: recipes for it must be named by the mineral, not the metal. */
-    public static boolean sharesMetal(Item mineral){
-        return crushable().contains(m -> m != mineral && metalOf.get(m) == metalOf.get(mineral));
+    /** Declares a mineral that only chemistry refines: no Stamp Mill or Ore Crusher recipe is made for it. */
+    public static void chemistryOnly(Item mineral, Item metal){
+        register(mineral, metal, 0);
     }
+
+    /** Declares something ores may drop as it is, because it holds no metal to refine. */
+    public static void minedAsIs(Item item){
+        if(metals.containsKey(item) || fallbacks.containsKey(item)) fail(item, "it is a declared mineral or metal");
+        asIs.add(item);
+    }
+
+    static void register(Item mineral, Item metal, int metalPerTwo){
+        String problem = problem(mineral, metal);
+        if(problem != null) fail(mineral, problem);
+        metals.put(mineral, metal);
+        declared.add(mineral);
+        yields.put(mineral, metalPerTwo);
+        if(!fallbacks.containsKey(metal)) fallbacks.put(metal, mineral);
+    }
+
+    /** Why declaring this pair would be a mistake, or null if it is fine. */
+    public static @Nullable String problem(Item mineral, Item metal){
+        if(mineral == null || metal == null) return "mineral and metal must both exist (declare them after creating the items)";
+        if(mineral == metal) return "a mineral can't refine into itself";
+        if(metals.containsKey(mineral)) return "declared twice";
+        if(fallbacks.containsKey(mineral)) return "it is already a declared metal";
+        if(metals.containsKey(metal)) return metal.name + " is a declared mineral, not a metal";
+        if(asIs.contains(mineral) || asIs.contains(metal)) return "it is marked minedAsIs";
+        return null;
+    }
+
+    static void fail(Item item, String why){
+        throw new IllegalArgumentException("[ECLIPSE] mineral " + (item == null ? "null" : item.name) + ": " + why);
+    }
+
+    //---- reading ----
 
     /** Whether the item is a declared mineral. */
-    public static boolean mineral(Item item){
-        return metalOf.containsKey(item);
+    public static boolean isMineral(Item item){
+        return metals.containsKey(item);
+    }
+
+    /** The metal a mineral refines into, or null if it isn't one. */
+    public static @Nullable Item metalOf(Item mineral){
+        return metals.get(mineral);
+    }
+
+    /** Metal two of the mineral give when crushed; 0 for chemistry-only minerals and for anything else. */
+    public static int basicYield(Item mineral){
+        return yields.get(mineral, 0);
+    }
+
+    /** A metal's first declared mineral: what an ore that drops the bare metal drops instead. Null if it has none. */
+    public static @Nullable Item fallbackMineral(Item metal){
+        return fallbacks.get(metal);
+    }
+
+    /** Every declared mineral, in the order declared (a copy). */
+    public static Seq<Item> minerals(){
+        return declared.copy();
+    }
+
+    /** The minerals crushing refines, in the order declared (a copy). */
+    public static Seq<Item> crushable(){
+        return declared.select(m -> yields.get(m, 0) > 0);
+    }
+
+    /** Another crushable mineral gives the same metal: a recipe for it must be named by the mineral, not the metal. */
+    public static boolean sharesMetal(Item mineral){
+        return declared.contains(m -> m != mineral && yields.get(m, 0) > 0 && metals.get(m) == metals.get(mineral));
+    }
+
+    /** Whether ores may drop the item as it is. */
+    public static boolean isMinedAsIs(Item item){
+        return asIs.contains(item);
     }
 
     /** Whether an ore may drop this item: a mineral, or something mined as it is. */
     public static boolean allowedDrop(Item item){
-        return mineral(item) || asIs.contains(item);
+        return isMineral(item) || isMinedAsIs(item);
     }
+
+    //---- applying ----
 
     /** After every block and unit exists: the planets copy vanilla ore drops while they are made. */
     public static void load(){
         asIs.addAll(Items.sand, Items.coal, Items.scrap, Items.graphite);
         for(Block b : content.blocks()){
             if(!(b instanceof Floor || b instanceof StaticWall) || b.itemDrop == null) continue;
-            if(mineralOf.containsKey(b.itemDrop)) b.itemDrop = mineralOf.get(b.itemDrop);
+            if(fallbacks.containsKey(b.itemDrop)) b.itemDrop = fallbacks.get(b.itemDrop);
             else if(!allowedDrop(b.itemDrop)) Log.warn("[ECLIPSE] @ drops @, a metal without a mineral: it is mined as the metal", b.name, b.itemDrop.name);
         }
         for(UnitType u : content.units()){
-            for(var e : mineralOf) if(u.mineItems.contains(e.key) && !u.mineItems.contains(e.value)) u.mineItems.add(e.value);
+            for(var e : fallbacks) if(u.mineItems.contains(e.key) && !u.mineItems.contains(e.value)) u.mineItems.add(e.value);
         }
     }
 }

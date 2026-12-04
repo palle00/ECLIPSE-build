@@ -26,23 +26,27 @@ public abstract class MaterialFamily extends ContentFamily{
     }
 
     /**
-     * Declares an ore mineral and the metal it refines into. Every ore must drop a mineral, never the metal: ores of the
-     * metal drop the mineral instead (see {@link Minerals}), and test.ps1 fails on an ore that drops a metal without one.
-     * The Stamp Mill and Ore Crusher get a recipe for it by themselves (two minerals into two metal); more advanced
-     * refining is written as recipes in the machines.
-     * Call in {@link #create()}, after making the items.
+     * Declares an ore mineral and the metal it refines into (see {@link Minerals} and docs/ores-and-minerals.md). Every
+     * ore must drop a mineral, never the metal; test.ps1 fails on an ore that drops a metal without one. The Stamp Mill
+     * and Ore Crusher get a recipe for it by themselves (two minerals into two metal); advanced refining is written as
+     * recipes in the machines. Call in {@link #create()}, after making the items.
      */
     protected void mineral(Item mineral, Item metal){
-        mineral(mineral, metal, 2);
+        Minerals.add(mineral, metal);
     }
 
-    /** As {@link #mineral(Item, Item)}, with what crushing two of it gives: 1 for a poor ore, 0 when only chemistry can refine it. */
-    protected void mineral(Item mineral, Item metal, int crudePerTwo){
-        Minerals.add(mineral, metal, crudePerTwo);
+    /** As {@link #mineral(Item, Item)}, for a poor ore: crushing two gives {@code metalPerTwo} (at least 1). */
+    protected void mineral(Item mineral, Item metal, int metalPerTwo){
+        Minerals.add(mineral, metal, metalPerTwo);
+    }
+
+    /** As {@link #mineral(Item, Item)}, for a mineral only chemistry refines: no Stamp Mill or Ore Crusher recipe. */
+    protected void chemistryOnly(Item mineral, Item metal){
+        Minerals.chemistryOnly(mineral, metal);
     }
 
     /** Something an ore drops as it is, because it holds no metal to refine (aetherite). Call in {@link #create()}. */
     protected void minedAsIs(Item item){
-        Minerals.asIs.add(item);
+        Minerals.minedAsIs(item);
     }
 }
