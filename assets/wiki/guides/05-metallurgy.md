@@ -7,15 +7,16 @@ ECLIPSE adds seven metal ores (bauxite for aluminium among them) plus aetherite.
 
 [accent]Mining.[] The veins hold real ore minerals (pentlandite for nickel, chromite, cobaltite, wolframite, molybdenite, native platinum, isoferroplatinum and cooperite for platinum, bauxite for aluminium). Process them: the Ore Crusher gives 1 metal per ore, the Flotation Cell 1.5 with byproducts, leaching in the Electrolyzer 2 with more byproducts. Each platinum ore takes one of those routes, and all three can be refined the long way: dissolved in aqua regia in the Platinum Refinery, precipitated with ammonium chloride in the Chemical Reactor and heated in the Blast Furnace, for 2.5 platinum per ore. New ore veins are added to newly generated sectors, and to premade custom-game maps when they load. Common ores (nickel, molybdenum, chromium) can appear near your core; rarer ones only further out: cobalt, then tungsten, then platinum, and aetherite farthest of all. Tungsten and aetherite need stronger drills.
 
-[accent]Every metal is mined as a mineral.[] Copper ore gives chalcocite, lead ore galena, titanium ore ilmenite, thorium ore monazite, beryllium beryl and tungsten wolframite. Your core refines what it receives into metal, one for one, but only a few a second (more for bigger cores). Refining lines are faster and give more metal per ore. The routes replace each other; the numbers are metal per mined ore:
+[accent]Every metal is mined as a mineral.[] Copper ore gives chalcocite, lead ore galena, titanium ore ilmenite, thorium ore monazite, beryllium beryl and tungsten wolframite. Your core only stores them: refine them into metal first. Refining lines give more metal per ore the further you take them. The routes replace each other; the numbers are metal per mined ore:
 
-- [accent]Ore Crusher[]: 1, anywhere, tier I.
+- [accent]Stamp Mill[]: 1, chalcocite and galena only, no power: the first machine of a game.
+- [accent]Ore Crusher[]: 1, every mineral, twice as fast, tier I.
 - [accent]Basic Recovery[], Flotation Cell with water: 1.25, tier I. Treat the wastewater.
 - [accent]Smelting[]: 1.5, tier II. Chalcocite and galena in the Blast Furnace (they give off sulfur dioxide: vent it or make sulfuric acid of it); ilmenite, monazite and beryl in the Electric Furnace with graphite.
 - [accent]Chemical Leaching[], Acid Leaching Vat then a refining step: 2 (2.5 for titanium and beryllium), tier III. Copper: sulfuric acid, Electrolyzer. Lead: chlorine in hot brine, Crystallizer, Electrolyzer. Titanium: sulfuric acid, Crystallizer, Blast Furnace, Vacuum Freezer. Thorium: nitric acid, Solvent Extraction Unit, Electric Furnace. Beryllium: sulfuric acid, Crystallizer with ammonia, Blast Furnace. The acids and chlorine mostly come back.
 - [accent]Advanced Refining[], Pressure Reactor: 3, tier IV. Copper and lead leach under pressure; nickel, chromium, cobalt, wolframite, molybdenite, bauxite and the platinum and gold ores go straight to 3 times what crushing gives.
 
-!tip The line pays when ore runs out|A new drill is still the cheapest metal. Refining is for when your ore patches are the limit, or the core can't keep up.
+!tip The line pays when ore runs out|A new drill is still the cheapest metal. Refining further is for when your ore patches are the limit.
 
 [accent]Processing.[] On maps without the ores, crush scrap in the [accent]Ore Crusher[] and wash it in the [accent]Ore Washer[] to separate nickel, chromium, cobalt, molybdenum, vanadium, tungsten, a little platinum and rarely aetherite. The [accent]Mineral Separator[] also leaches trace metals out of slag.
 

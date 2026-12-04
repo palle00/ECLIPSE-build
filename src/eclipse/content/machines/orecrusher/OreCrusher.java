@@ -31,25 +31,23 @@ public class OreCrusher extends Machine{
 
     public OreCrusher(){
         name = "Ore Crusher";
-        description = "Crushes mined minerals into their metal (1 per ore, the simplest route; chalcocite into copper for your first machines), and scrap into crushed ore and sand.";
+        description = "Crushes scrap into crushed ore and sand, and crushes and sorts ore minerals into their metal (1 metal per ore, the simplest route).";
         kind = Kind.grind;
         wiki = """
-            The first refinery of a new game: drills mine minerals (chalcocite from copper ore, galena from lead ore...), and the crusher turns them into metal on the belt, 1 per ore, for your first machines (tier I, built from copper and lead alone). The core does the same with what reaches it, only slowly.
-
-            Its other jobs. Scrap: crushed into crushed ore (for the Ore Washer) and sand, on any map (tier I). Ore minerals from the ECLIPSE veins: crushed and sorted into their metal, 1 metal per ore, with no byproducts (tier II). For more metal per ore, use the Flotation Cell (1.5) or leach in the Electrolyzer (2). Of the platinum ores it takes only native platinum, which is already metal; from gold-bearing quartz it frees only the coarse gold (1 gold per 2 ore). It also sorts red mud into iron oxide and sand (tier I).
+            Two jobs. Scrap: crushed into crushed ore (for the Ore Washer) and sand, on any map (tier I). Ore minerals from the ECLIPSE veins: crushed and sorted into their metal, 1 metal per ore, with no byproducts (tier II). For more metal per ore, use the Flotation Cell (1.5) or leach in the Electrolyzer (2). Of the platinum ores it takes only native platinum, which is already metal; from gold-bearing quartz it frees only the coarse gold (1 gold per 2 ore). It also sorts red mud into iron oxide and sand (tier I).
             """;
     }
 
     @Override
     public Block create(){
         return oreCrusher = new RecipeCrafter("ore-crusher"){{
-            requirements(Category.crafting, with(Items.copper, 50, Items.lead, 30)); //from the core alone: the first refinery of a new game
+            requirements(Category.crafting, with(Items.copper, 60, Items.lead, 40, Items.graphite, 30, copperGear, 15, titaniumGear, 10));
             size = 2;
             drawer = new DrawMulti(new DrawDefault(), Animations.spin("-roller", 5f, -3.25f, 0f), Animations.spin("-roller", -5f, 3.25f, 0f));
             health = 320;
             itemCapacity = 10;
             recipe(1, 60f, with(Items.scrap, 3), with(crushedOre, 2, Items.sand, 1)); //scrap for the ore washer, on any map
-            //the vanilla metals' minerals, one metal per ore (the core does the same, slowly)
+            //the vanilla metals' minerals, one metal per ore: twice as fast as the Stamp Mill, on power
             recipe(1, 40f, with(chalcocite, 2), with(Items.copper, 2));
             recipe(1, 40f, with(galena, 2), with(Items.lead, 2));
             recipe(1, 40f, with(ilmenite, 2), with(Items.titanium, 2));
@@ -69,7 +67,7 @@ public class OreCrusher extends Machine{
 
     @Override
     public UnlockableContent researchAfter(){
-        return Blocks.mechanicalDrill;
+        return Blocks.pulverizer;
     }
 
     @Override

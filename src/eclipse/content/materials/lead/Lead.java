@@ -13,9 +13,10 @@ public class Lead extends MaterialFamily{
 
     public Lead(){
         text("galena", "Galena",
-            "Lead sulfide, what lead ore is mined as. Refined into lead: slowly in the core, faster and with more lead per ore in the refining line.", """
-            Lead sulfide (PbS): every drill on lead ore mines this, not lead. The core refines what it receives into lead, one for one but slowly. Refine it yourself for more:
-            - [accent]Ore Crusher[]: 1 lead per ore, anywhere.
+            "Lead sulfide, what lead ore is mined as. Refined into lead: in the Stamp Mill from the first minute, then with more lead per ore in the refining line.", """
+            Lead sulfide (PbS): every drill on lead ore mines this, not lead. The [accent]Stamp Mill[] refines it one for one with no power, from the first minute. Refine it further for more:
+            - [accent]Stamp Mill[]: 1 lead per ore, no power.
+            - [accent]Ore Crusher[]: 1 per ore, twice as fast, on power.
             - [accent]Flotation Cell[] (tier I): 1.25 per ore, with water.
             - [accent]Blast Furnace[] (tier II, heat 2): 1.5 per ore, with sulfur dioxide to vent or capture.
             - [accent]Acid Leaching Vat[] (chlorine in hot brine), [accent]Crystallizer[], [accent]Electrolyzer[] (tier III): 2 per ore. The electrolysis gives back most of the chlorine, and sulfur comes out on the side.

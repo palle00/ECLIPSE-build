@@ -16,9 +16,9 @@ import static mindustry.Vars.*;
 
 /**
  * Every metal comes out of the ground as a mineral: ores and ore walls that drop copper, lead, titanium, thorium,
- * beryllium or tungsten drop its mineral instead, and units that mine the metal mine the mineral. Cores refine
- * minerals slowly ({@link eclipse.systems.CoreRefining}); refining lines give more metal per ore. A metal can never
- * become its mineral again, so refining can't loop.
+ * beryllium or tungsten drop its mineral instead, and units that mine the metal mine the mineral. Machines refine them:
+ * the Stamp Mill from the first minute, then refining lines with more metal per ore. A metal can never become its
+ * mineral again, so refining can't loop.
  */
 public class Minerals{
     /** A metal and the mineral its ores drop. */

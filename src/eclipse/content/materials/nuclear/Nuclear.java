@@ -15,8 +15,8 @@ public class Nuclear extends MaterialFamily{
 
     public Nuclear(){
         text("monazite", "Monazite",
-            "A rare-earth phosphate carrying thorium, what thorium ore is mined as. Refined into thorium: slowly in the core, faster and with more thorium per ore in the refining line.", """
-            A phosphate mineral carrying thorium: every drill on thorium ore mines this, not thorium. The core refines what it receives into thorium, one for one but slowly. Refine it yourself for more:
+            "A rare-earth phosphate carrying thorium, what thorium ore is mined as. Refined into thorium in the Ore Crusher, and with more thorium per ore in the refining line.", """
+            A phosphate mineral carrying thorium: every drill on thorium ore mines this, not thorium. Refine it for metal:
             - [accent]Ore Crusher[]: 1 thorium per ore, anywhere.
             - [accent]Flotation Cell[] (tier I): 1.25 per ore, with water.
             - [accent]Electric Furnace[] (tier II): 1.5 per ore, with graphite.

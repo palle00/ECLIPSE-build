@@ -54,7 +54,6 @@ public class EclipseMod extends Mod{
         MachineStatus.install();
         Milestones.init();
         ZeroDischarge.init();
-        CoreRefining.init();
         EclipseEvent.init();
         RobotAI.registerEvents();
         LatticeDrill.registerEvents();

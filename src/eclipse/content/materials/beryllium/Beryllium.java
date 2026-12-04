@@ -13,8 +13,8 @@ public class Beryllium extends MaterialFamily{
 
     public Beryllium(){
         text("beryl", "Beryl",
-            "Beryllium aluminium silicate, what beryllium ore is mined as. Refined into beryllium: slowly in the core, faster and with more beryllium per ore in the refining line.", """
-            Beryllium aluminium silicate: every drill on beryllium ore or walls mines this, not beryllium. The core refines what it receives into beryllium, one for one but slowly. Refine it yourself for more:
+            "Beryllium aluminium silicate, what beryllium ore is mined as. Refined into beryllium in the Ore Crusher, and with more beryllium per ore in the refining line.", """
+            Beryllium aluminium silicate: every drill on beryllium ore or walls mines this, not beryllium. Refine it for metal:
             - [accent]Ore Crusher[]: 1 beryllium per ore, anywhere.
             - [accent]Flotation Cell[] (tier I): 1.25 per ore, with water.
             - [accent]Electric Furnace[] (tier II): 1.5 per ore, with graphite; the silica leaves as sand.

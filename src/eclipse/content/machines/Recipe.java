@@ -55,7 +55,8 @@ public class Recipe{
     public @Nullable UnlockableContent name;
 
     public Recipe(int tier, float time, ItemStack[] inputs, ItemStack[] outputs){
-        if(tier < 1 || tier > RecipeCrafter.maxTier) throw new IllegalArgumentException("recipe tier must be 1-" + RecipeCrafter.maxTier + ", got " + tier);
+        //tier 0 is for machines that run without power (RecipeCrafter.powered)
+        if(tier < 0 || tier > RecipeCrafter.maxTier) throw new IllegalArgumentException("recipe tier must be 0-" + RecipeCrafter.maxTier + ", got " + tier);
         this.tier = tier;
         this.time = time;
         this.inputs = inputs;

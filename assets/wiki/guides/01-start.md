@@ -1,13 +1,13 @@
 ---
 title: Getting Started
 icon: play
-related: eclipse-ore-crusher, eclipse-chalcocite, eclipse-gear-press, eclipse-extruder, eclipse-rivet, eclipse-flow-meter, eclipse-metal-press, eclipse-component-depot, eclipse-water-treatment-plant, eclipse-flotation-cell, eclipse-augmentation-coupler
+related: eclipse-stamp-mill, eclipse-chalcocite, eclipse-ore-crusher, eclipse-gear-press, eclipse-extruder, eclipse-rivet, eclipse-flow-meter, eclipse-metal-press, eclipse-component-depot, eclipse-water-treatment-plant, eclipse-flotation-cell, eclipse-augmentation-coupler
 ---
 ECLIPSE turns Serpulo into a deeper industry: ore refining, machine parts, chemistry, new metals, upgrade modules, robots, new turrets and three enemy factions. It works in the campaign, free play and custom games. Research is part of the normal tech tree, and in the build menu every ECLIPSE block sits next to the vanilla blocks it builds on (the Rivet right after the Duo).
 
 [accent]How it fits together[]
 Every metal comes out of the ground as a mineral, and four branches feed each other on top of that:
-- [accent]Refining[] (minerals into metal): your core does it slowly; refining lines do it faster and get more metal per ore.
+- [accent]Refining[] (minerals into metal): a Stamp Mill from the first minute; refining lines get more metal per ore.
 - [accent]Mechanical parts[] (gears, rods, casings, bearings, frames, precision parts): what ECLIPSE buildings are made of.
 - [accent]Chemistry[] (water, brine and oil into gases, acids and plastics): inputs for the special processes.
 - [accent]Metallurgy[] (new ores into alloys): stronger materials for later machines.
@@ -19,16 +19,18 @@ Vanilla materials never go out of use: copper, lead, graphite, silicon, titanium
 ## The first minutes
 Minerals, copper, lead and graphite.
 
-Drills don't mine metal: copper ore gives [accent]chalcocite[], lead ore [accent]galena[] (titanium ore later gives ilmenite, thorium ore monazite). Belt them to your core as usual: the core refines them into copper and lead for you, 3 of each a second for a Core: Shard. That is enough to build with at first.
+Drills don't mine metal: copper ore gives [accent]chalcocite[], lead ore [accent]galena[] (titanium ore later gives ilmenite, thorium ore monazite). Your core only stores what it gets, so refine first.
 
-1. Machines need the metal itself on a belt. Put an [accent]Ore Crusher[] between your drills and your machines: 1 copper per chalcocite. It is built from copper and lead alone and runs on a little power (a combustion generator is plenty).
-2. Feed it into a [accent]Gear Press[] (copper into copper gears) and an [accent]Extruder[] (copper into wire). Gears and wire are in most early ECLIPSE costs.
+1. Your core starts with 100 copper. Build a few drills on copper and lead ore and belt them into a [accent]Stamp Mill[] (30 copper, no power, unlocked from the start), then on to the core. It pounds the minerals into copper and lead, one for one, 1.5 a second. Add a mill for every five or so drills.
+2. Feed copper into a [accent]Gear Press[] (copper gears) and an [accent]Extruder[] (wire). Gears and wire are in most early ECLIPSE costs.
 3. Put a [accent]Rivet[] or two at your entrances: a cheap 1x1 gatling that fires faster the longer it shoots.
 4. Drop a [accent]Flow Meter[] into any belt to see how many items per second pass. It costs almost nothing and never slows the belt.
 
-!warn A machine fed straight from a drill gets minerals|A Gear Press next to a copper drill gets chalcocite and refuses it. Crush the minerals first, or take metal out of the core with an unloader once you have one.
+!warn Minerals your core takes in stay minerals|Chalcocite belted straight into the core can't be built with. Send it through a Stamp Mill first. Units mining by hand bring in minerals too.
 
-!check eclipse-ore-crusher Build an Ore Crusher|Minerals from your drills into metal on the belt, for your first machines.
+!next Faster refining|With power, the Ore Crusher refines every mineral twice as fast as the mill. Later the Flotation Cell gets 1.25 metal per ore.
+
+!check eclipse-stamp-mill Build a Stamp Mill|Pounds chalcocite and galena from your drills into copper and lead, with no power.
 !check eclipse-gear-press Build a Gear Press|Copper into copper gears, which most early ECLIPSE costs need.
 !check eclipse-extruder Build an Extruder|Copper into wire. Gears and wire unlock the early machines.
 !check eclipse-rivet Put a Rivet at an entrance|A 1x1 gatling that fires faster the longer it keeps shooting.
@@ -39,7 +41,7 @@ Drills don't mine metal: copper ore gives [accent]chalcocite[], lead ore [accent
 2. Build a [accent]Component Depot[] next to your part lines. It keeps your core stocked with up to 200 of each part, from anywhere on the map, so you can build without belting parts to the core.
 3. Start chemistry: pump water into a [accent]Water Treatment Plant[] (purified water out of one side, brine out of the other). Purified water feeds the [accent]Electrolyzer[] (hydrogen and oxygen), and so does brine. Oil goes into the [accent]Distillation Column[].
 4. Defence: the [accent]Sickle[] throws a sawblade that cuts through ground units out and back.
-5. When the core can't refine fast enough, or your ore patches run low, get more metal per ore: a [accent]Flotation Cell[] washes minerals with water for 1.25 metal per ore (tier I). The Ores and Metals guide has the whole ladder, up to 3 per ore.
+5. When your ore patches run low, get more metal per ore: a [accent]Flotation Cell[] washes minerals with water for 1.25 metal per ore (tier I). The Ores and Metals guide has the whole ladder, up to 3 per ore.
 
 !next More metal from the same drills|Smelting gives 1.5 per ore, acid leaching 2, and pressure leaching in the Pressure Reactor 3. Each step costs more power and chemistry than the one before, so a new drill stays the cheapest metal while you have ore to spare.
 
@@ -50,6 +52,7 @@ Drills don't mine metal: copper ore gives [accent]chalcocite[], lead ore [accent
 !check eclipse-assembler Build an Assembler|Pressure casings, bearings, motors, pumps and pistons from the parts.
 !check eclipse-component-depot Build a Component Depot|Keeps your core stocked with parts, from anywhere on the map.
 !check eclipse-water-treatment-plant Build a Water Treatment Plant|Purified water out of one side, brine out of the other: the start of chemistry.
+!check eclipse-ore-crusher Build an Ore Crusher|Refines every mineral twice as fast as a Stamp Mill, on power.
 !check eclipse-flotation-cell Build a Flotation Cell|Washes minerals with water: 1.25 metal per ore instead of 1.
 
 ## Metals, heat and electronics

@@ -150,8 +150,7 @@ hooks into, it stays off and the log says why (see [Interface](ui.md#hooking-int
 | `Munitions` | ECLIPSE ammo for vanilla turrets (see [Turrets and combat](turrets-and-combat.md#ammunition-for-vanilla-turrets)). |
 | `Conveyors` | The vanilla junction, bridge and phase conveyor sped up to keep up with ECLIPSE belts. |
 | `EclipseItems` | Vanilla tungsten and carbide used on Serpulo and the ECLIPSE planets too. |
-| `Minerals` (setup) | Every ore and ore wall that drops copper, lead, titanium, thorium, beryllium or tungsten drops its mineral instead (chalcocite, galena, ilmenite, monazite, beryl, wolframite), on every planet, and units that mined the metal mine the mineral. No recipe turns a metal back into its mineral, so refining can't loop. |
-| `CoreRefining` | Cores refine the ore minerals they hold into metal at the Ore Crusher's ratio, up to a third of a mineral per second per core tile (a Core: Shard refines 3 of each a second). Runs on the server; the production panel counts it under the core. The chain calculator treats a metal whose mineral is mined on the map as raw. |
+| `Minerals` (setup) | Every ore and ore wall that drops copper, lead, titanium, thorium, beryllium or tungsten drops its mineral instead (chalcocite, galena, ilmenite, monazite, beryl, wolframite), on every planet, and units that mined the metal mine the mineral. Cores only store minerals: the Stamp Mill (no power, unlocked from the start) refines them from the first minute. No recipe turns a metal back into its mineral, so refining can't loop. |
 
 ## Colours
 

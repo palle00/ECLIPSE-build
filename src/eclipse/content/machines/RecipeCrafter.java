@@ -100,6 +100,8 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
     public int craftsPerCrucible = 100;
     /** Spent catalysts the recipes leave: kept in the machine for unloaders, never dumped with the products (set in init). */
     public final ObjectSet<Item> spentItems = new ObjectSet<>();
+    /** False: a hand-sized machine that runs without power (its recipes are tier 0) and has no overclock. */
+    public boolean powered = true;
     /** How fast the heat output follows the recipe, per tick, as a fraction of its full value. */
     public float heatOutWarmup = 0.02f;
     /**
@@ -245,6 +247,13 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         }
         outputItems = outs.toArray(ItemStack.class);
         craftTime = recipes.first().time;
+        if(powered && recipes.contains(r -> r.tier == 0)) throw new IllegalStateException(name + " has a tier 0 recipe: only machines with powered = false run without power");
+        if(!powered){
+            if(recipes.contains(r -> r.tier > 0)) throw new IllegalStateException(name + " runs without power: its recipes must be tier 0");
+            consumeBuilder.remove(c -> c instanceof ConsumePower);
+            consPower = null;
+            hasPower = false;
+        }
         usesHeat = recipes.contains(r -> r.heat > 0f);
         usesCatalyst = recipes.contains(r -> r.catalyst != null);
         usesPressure = recipes.contains(r -> r.pressure > 0f);
@@ -464,7 +473,7 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         public void select(@Nullable Recipe r, int lvl){
             fixed = r;
             movedTo = null;
-            level = Math.max(0, Math.min(lvl, overclockSpeed.length - 1));
+            level = powered ? Math.max(0, Math.min(lvl, overclockSpeed.length - 1)) : 0;
             activate(r);
         }
 
@@ -651,6 +660,7 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
                 if(autoSelect){
                     t.add("[lightgray]" + Core.bundle.get("eclipse-recipe.auto")).colspan(overclockSpeed.length + 1).left().wrap().width(240f).row();
                 }
+                if(!powered) return;
                 t.add(Core.bundle.get("eclipse-recipe.overclock")).padRight(6f);
                 for(int i = 0; i < overclockSpeed.length; i++){
                     int lvl = i;

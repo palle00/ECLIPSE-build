@@ -82,8 +82,7 @@ public class RecipeTree{
      */
     public static boolean raw(Item item){
         scan();
-        //a metal mined as its mineral counts as mined: the core refines it
-        if(!minable.isEmpty()) return minable.contains(item) || Minerals.refined(item) && minable.contains(Minerals.mineralOf.get(item)) || sourceOf(item) == null;
+        if(!minable.isEmpty()) return minable.contains(item) || sourceOf(item) == null;
         if(!EclipseMod.owns(item)) return true;
         for(Block b : content.blocks()) if(b instanceof OreBlock o && o.itemDrop == item) return true;
         return false;

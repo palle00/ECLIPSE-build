@@ -13,7 +13,6 @@ import mindustry.world.*;
 import mindustry.world.blocks.heat.*;
 import mindustry.world.blocks.power.*;
 import mindustry.world.blocks.production.*;
-import mindustry.world.blocks.storage.CoreBlock.*;
 
 import static mindustry.Vars.*;
 
@@ -156,13 +155,6 @@ public class ProductionStats{
     /** What a building makes and uses, added to the totals and to its block's share. */
     static void sampleMaterials(Building b){
         Rates.of(b, used.one, made.one);
-        //the core's own refining (see CoreRefining), counted on the team's first core
-        if(b instanceof CoreBuild && b == b.team.core()){
-            var m = CoreRefining.made.get(b.team.id);
-            var u = CoreRefining.used.get(b.team.id);
-            if(m != null) for(var e : m) made.one.increment(e.key, 0f, e.value);
-            if(u != null) for(var e : u) used.one.increment(e.key, 0f, e.value);
-        }
         if(b instanceof RecipeBuild r && r.recipe != null && r.recipe.recovers()) recovered.one.putAll(made.one);
         made.add(b.block);
         used.add(b.block);

@@ -14,8 +14,8 @@ public class Titanium extends MaterialFamily{
 
     public Titanium(){
         text("ilmenite", "Ilmenite",
-            "Iron-titanium oxide, what titanium ore is mined as. Refined into titanium: slowly in the core, faster and with more titanium per ore in the refining line.", """
-            Iron-titanium oxide (FeTiO3): every drill on titanium ore mines this, not titanium. The core refines what it receives into titanium, one for one but slowly. Refine it yourself for more:
+            "Iron-titanium oxide, what titanium ore is mined as. Refined into titanium in the Ore Crusher, and with more titanium per ore in the refining line.", """
+            Iron-titanium oxide (FeTiO3): every drill on titanium ore mines this, not titanium. Refine it for metal:
             - [accent]Ore Crusher[]: 1 titanium per ore, anywhere.
             - [accent]Flotation Cell[] (tier I): 1.25 per ore, with water.
             - [accent]Electric Furnace[] (tier II): 1.5 per ore, with graphite; the iron comes out as iron oxide.

@@ -13,9 +13,10 @@ public class Copper extends MaterialFamily{
 
     public Copper(){
         text("chalcocite", "Chalcocite",
-            "Copper sulfide, what copper ore is mined as. Refined into copper: slowly in the core, faster and with more copper per ore in the refining line.", """
-            Copper sulfide (Cu2S): every drill on copper ore mines this, not copper. The core refines what it receives into copper, one for one but slowly; past the early game, refine it yourself for more copper per ore:
-            - [accent]Ore Crusher[]: 1 copper per ore, anywhere.
+            "Copper sulfide, what copper ore is mined as. Refined into copper: in the Stamp Mill from the first minute, then with more copper per ore in the refining line.", """
+            Copper sulfide (Cu2S): every drill on copper ore mines this, not copper. The [accent]Stamp Mill[] refines it one for one with no power, from the first minute. Refine it further for more:
+            - [accent]Stamp Mill[]: 1 copper per ore, no power.
+            - [accent]Ore Crusher[]: 1 per ore, twice as fast, on power.
             - [accent]Flotation Cell[] (tier I): 1.25 per ore, with water. The wastewater goes to the Wastewater Treatment Plant.
             - [accent]Blast Furnace[] (tier II, heat 2): 1.5 per ore. It gives off sulfur dioxide: vent it, or turn it into sulfuric acid in the Absorption Tower.
             - [accent]Acid Leaching Vat[] then [accent]Electrolyzer[] (tier III): 2 per ore. Sulfuric acid in, nearly all of it back; sulfur and anode slime (gold) on the side.

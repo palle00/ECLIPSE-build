@@ -89,6 +89,9 @@ Besides what every definition has (see [Adding content](adding-content.md)), a m
 | `kind` | The kind of work: sets the working sound, light and effects. Required; loading stops without it. |
 | `rotorSpeed` | Only if the `-rotator` sprite should turn slower than the default (for example `0.6f`). |
 
+A universal machine with `powered = false` runs without power: its recipes are tier 0 (`recipe(0, ...)`) and it has no
+overclock. Only the Stamp Mill, the first machine of a game, does this.
+
 ## Kinds of work
 
 `Polish.load()` gives every ECLIPSE machine, by its `kind`:
