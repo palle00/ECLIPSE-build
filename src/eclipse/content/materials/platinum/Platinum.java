@@ -95,8 +95,9 @@ public class Platinum extends MaterialFamily{
         oreIsoferroplatinum = new OreBlock("ore-isoferroplatinum", isoferroplatinum);
         oreCooperite = new OreBlock("ore-cooperite", cooperite);
         mineral(nativePlatinum, platinum);
-        mineral(isoferroplatinum, platinum);
-        mineral(cooperite, platinum);
+        //iron alloy and sulfide: only aqua regia gets their platinum out
+        mineral(isoferroplatinum, platinum, 0);
+        mineral(cooperite, platinum, 0);
         vein(orePlatinum, 16f, 0.89f, 0.84f, 0.45f);
         vein(oreIsoferroplatinum, 16f, 0.89f, 0.84f, 0.45f);
         vein(oreCooperite, 18f, 0.88f, 0.84f, 0.40f);

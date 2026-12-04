@@ -21,8 +21,8 @@ Only sand, coal, scrap, graphite and aetherite are mined as they are: there is n
 
 [accent]Refining.[] The further you take a mineral, the more metal you get per ore. The routes replace each other; the numbers are metal per mined ore:
 
-- [accent]Stamp Mill[]: 1, chalcocite and galena only, no power: the first machine of a game.
-- [accent]Ore Crusher[]: 1, every mineral, twice as fast, tier I.
+- [accent]Stamp Mill[]: 1, any mineral, no power: the first machine of a game. (Gold-bearing quartz gives half; bauxite and the iron-rich platinum ores need chemistry.)
+- [accent]Ore Crusher[]: 1, any mineral, twice as fast; tier I for chalcocite and galena, tier II for harder ores.
 - [accent]Basic Recovery[], Flotation Cell with water: 1.25, tier I. Treat the wastewater.
 - [accent]Smelting[]: 1.5, tier II. Chalcocite and galena in the Blast Furnace (they give off sulfur dioxide: vent it or make sulfuric acid of it); ilmenite, monazite and beryl in the Electric Furnace with graphite.
 - [accent]Chemical Leaching[], Acid Leaching Vat then a refining step: 2 (2.5 for titanium and beryllium), tier III. Copper: sulfuric acid, Electrolyzer. Lead: chlorine in hot brine, Crystallizer, Electrolyzer. Titanium: sulfuric acid, Crystallizer, Blast Furnace, Vacuum Freezer. Thorium: nitric acid, Solvent Extraction Unit, Electric Furnace. Beryllium: sulfuric acid, Crystallizer with ammonia, Blast Furnace. The acids and chlorine mostly come back.

@@ -22,15 +22,34 @@ import static mindustry.Vars.*;
 public class Minerals{
     /** Every mineral and the metal it refines into. */
     public static final ObjectMap<Item, Item> metalOf = new ObjectMap<>();
+    /** Every mineral, in the order declared. */
+    public static final Seq<Item> all = new Seq<>();
+    /** Metal two minerals give when simply crushed (Stamp Mill, Ore Crusher); 0: only chemistry refines it. */
+    public static final ObjectIntMap<Item> crude = new ObjectIntMap<>();
     /** Each metal's first declared mineral: what its ores drop. */
     public static final ObjectMap<Item, Item> mineralOf = new ObjectMap<>();
     /** What ores may drop as it is: no metal in it to refine. */
     public static final ObjectSet<Item> asIs = new ObjectSet<>();
 
-    /** Declares a mineral: ores of the metal drop it instead. A metal's first mineral is the one its ores drop. */
-    public static void add(Item mineral, Item metal){
+    /**
+     * Declares a mineral: ores of the metal drop it instead (a metal's first mineral is the one its ores drop), and the
+     * Stamp Mill and Ore Crusher refine two of it into {@code crudePerTwo} metal, with no recipe to write.
+     */
+    public static void add(Item mineral, Item metal, int crudePerTwo){
         metalOf.put(mineral, metal);
+        all.add(mineral);
+        crude.put(mineral, crudePerTwo);
         if(!mineralOf.containsKey(metal)) mineralOf.put(metal, mineral);
+    }
+
+    /** The minerals plain crushing refines, in the order declared. */
+    public static Seq<Item> crushable(){
+        return all.select(m -> crude.get(m, 0) > 0);
+    }
+
+    /** Another crushable mineral gives the same metal: recipes for it must be named by the mineral, not the metal. */
+    public static boolean sharesMetal(Item mineral){
+        return crushable().contains(m -> m != mineral && metalOf.get(m) == metalOf.get(mineral));
     }
 
     /** Whether the item is a declared mineral. */

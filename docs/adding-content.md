@@ -156,9 +156,11 @@ For anything new:
 - [ ] `name` and `description` (or `text(...)` for each piece of a family), and a wiki page.
 - [ ] A place in the tech tree (`researchAfter()` or `research(r)`), unless it should be unlocked by producing it.
 - [ ] A place in the menus (`menuAfter()` or `menu(m)`).
-- [ ] An ore drops a raw mineral, never the metal: `mineral(zincblende, zinc)` in its family, and recipes that refine it
-  (at least the Ore Crusher's 1 per ore). `test.ps1` fails on an ore that drops anything else (`metals are mined as
-  minerals`), unless it holds no metal and is marked `minedAsIs(...)`.
+- [ ] An ore drops a raw mineral, never the metal: `mineral(zincblende, zinc)` in its family. That one line is enough
+  to refine it: the Stamp Mill and Ore Crusher make their recipes for every declared mineral (two minerals into two
+  metal; `mineral(m, metal, 1)` for a poor ore, `0` when only chemistry can refine it). Washing, smelting and leaching
+  are ordinary recipes you add to those machines. `test.ps1` fails on an ore that drops anything else (`metals are mined
+  as minerals`), unless it holds no metal and is marked `minedAsIs(...)`.
 - [ ] Its sprites, named after the content (see [Sprites and sounds](sprites-and-sounds.md)).
 - [ ] A `Machine` has a `kind`.
 - [ ] A building with a tap menu uses `BlockMenu` (see [Logistics](logistics.md#block-menus)).

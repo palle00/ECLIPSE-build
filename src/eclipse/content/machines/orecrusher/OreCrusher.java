@@ -2,6 +2,7 @@ package eclipse.content.machines.orecrusher;
 
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
+import eclipse.setup.*;
 import mindustry.content.*;
 import mindustry.ctype.*;
 import mindustry.type.*;
@@ -9,21 +10,11 @@ import mindustry.world.*;
 import mindustry.world.draw.*;
 
 import static eclipse.content.materials.EclipseItems.*;
-import static eclipse.content.materials.beryllium.Beryllium.*;
-import static eclipse.content.materials.lead.Lead.*;
-import static eclipse.content.materials.nuclear.Nuclear.*;
-import static eclipse.content.materials.chromium.Chromium.*;
 import static eclipse.content.materials.aluminium.Aluminium.*;
-import static eclipse.content.materials.cobalt.Cobalt.*;
-import static eclipse.content.materials.gold.Gold.*;
 import static eclipse.content.materials.ironoxide.IronOxide.*;
 import static eclipse.content.materials.copper.Copper.*;
-import static eclipse.content.materials.molybdenum.Molybdenum.*;
-import static eclipse.content.materials.nickel.Nickel.*;
 import static eclipse.content.materials.oreprocessing.OreProcessing.*;
-import static eclipse.content.materials.platinum.Platinum.*;
 import static eclipse.content.materials.titanium.Titanium.*;
-import static eclipse.content.materials.tungsten.Tungsten.*;
 import static mindustry.type.ItemStack.*;
 
 public class OreCrusher extends Machine{
@@ -47,19 +38,11 @@ public class OreCrusher extends Machine{
             health = 320;
             itemCapacity = 10;
             recipe(1, 60f, with(Items.scrap, 3), with(crushedOre, 2, Items.sand, 1)); //scrap for the ore washer, on any map
-            //the vanilla metals' minerals, one metal per ore: twice as fast as the Stamp Mill, on power
-            recipe(1, 40f, with(chalcocite, 2), with(Items.copper, 2));
-            recipe(1, 40f, with(galena, 2), with(Items.lead, 2));
-            recipe(1, 40f, with(ilmenite, 2), with(Items.titanium, 2));
-            recipe(1, 40f, with(monazite, 2), with(Items.thorium, 2));
-            recipe(1, 40f, with(beryl, 2), with(Items.beryllium, 2));
-            recipe(2, 40f, with(pentlandite, 2), with(nickel, 2));
-            recipe(2, 40f, with(chromite, 2), with(chromium, 2));
-            recipe(2, 40f, with(cobaltite, 2), with(cobalt, 2));
-            recipe(2, 40f, with(wolframite, 2), with(tungsten, 2));
-            recipe(2, 40f, with(molybdenite, 2), with(molybdenum, 2));
-            recipe(2, 40f, with(nativePlatinum, 2), with(platinum, 2));
-            recipe(2, 40f, with(goldBearingQuartz, 2), with(gold, 1));
+            //every declared mineral, crushed into its metal (see Minerals): twice as fast as the Stamp Mill, tier II for hard ores
+            for(Item m : Minerals.crushable()){
+                Recipe r = recipe(m.hardness <= 1 ? 1 : 2, 40f, with(m, 2), with(Minerals.metalOf.get(m), Minerals.crude.get(m)));
+                if(Minerals.sharesMetal(m)) r.named(m);
+            }
             recipe(1, 60f, with(redMud, 3), with(ironOxide, 1, Items.sand, 1));
             craftEffect = Fx.pulverize;
         }};

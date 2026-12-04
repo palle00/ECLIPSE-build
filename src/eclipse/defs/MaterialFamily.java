@@ -28,10 +28,17 @@ public abstract class MaterialFamily extends ContentFamily{
     /**
      * Declares an ore mineral and the metal it refines into. Every ore must drop a mineral, never the metal: ores of the
      * metal drop the mineral instead (see {@link Minerals}), and test.ps1 fails on an ore that drops a metal without one.
+     * The Stamp Mill and Ore Crusher get a recipe for it by themselves (two minerals into two metal); more advanced
+     * refining is written as recipes in the machines.
      * Call in {@link #create()}, after making the items.
      */
     protected void mineral(Item mineral, Item metal){
-        Minerals.add(mineral, metal);
+        mineral(mineral, metal, 2);
+    }
+
+    /** As {@link #mineral(Item, Item)}, with what crushing two of it gives: 1 for a poor ore, 0 when only chemistry can refine it. */
+    protected void mineral(Item mineral, Item metal, int crudePerTwo){
+        Minerals.add(mineral, metal, crudePerTwo);
     }
 
     /** Something an ore drops as it is, because it holds no metal to refine (aetherite). Call in {@link #create()}. */

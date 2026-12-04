@@ -92,6 +92,9 @@ Besides what every definition has (see [Adding content](adding-content.md)), a m
 A universal machine with `powered = false` runs without power: its recipes are tier 0 (`recipe(0, ...)`) and it has no
 overclock. Only the Stamp Mill, the first machine of a game, does this.
 
+Recipes can also be made in a loop from a registry. The Stamp Mill and Ore Crusher get one recipe per declared mineral
+(`for(Item m : Minerals.crushable())`, see `setup/Minerals`), so a new ore needs no recipe written for it there.
+
 ## Kinds of work
 
 `Polish.load()` gives every ECLIPSE machine, by its `kind`:

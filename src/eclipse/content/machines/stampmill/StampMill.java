@@ -2,13 +2,12 @@ package eclipse.content.machines.stampmill;
 
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
+import eclipse.setup.*;
 import mindustry.content.*;
 import mindustry.ctype.*;
 import mindustry.type.*;
 import mindustry.world.*;
 
-import static eclipse.content.materials.copper.Copper.*;
-import static eclipse.content.materials.lead.Lead.*;
 import static mindustry.type.ItemStack.*;
 
 public class StampMill extends Machine{
@@ -16,10 +15,10 @@ public class StampMill extends Machine{
 
     public StampMill(){
         name = "Stamp Mill";
-        description = "Pounds chalcocite and galena from your drills into copper and lead, one for one. Needs no power. Built from copper alone: the first machine of every game.";
+        description = "Pounds the minerals your drills mine into their metal, one for one (chalcocite into copper, galena into lead...). Needs no power. Built from copper alone: the first machine of every game.";
         kind = Kind.grind;
         wiki = """
-            Drills mine minerals, not metal: chalcocite from copper ore, galena from lead ore. The Stamp Mill pounds them into copper and lead, one metal per ore, with no power. It takes whatever arrives, so one mill can serve copper and lead drills on the same belt.
+            Drills mine minerals, not metal: chalcocite from copper ore, galena from lead ore, and so on for every ore. The Stamp Mill pounds any of them into its metal, one metal per ore, with no power (gold-bearing quartz gives half; bauxite and the iron-rich platinum ores need chemistry). It takes whatever arrives, so one mill can serve several kinds of drills on the same belt.
 
             Put it between your first drills and your core. It costs only copper, and every game starts with 100 copper in the core.
 
@@ -36,8 +35,11 @@ public class StampMill extends Machine{
             powered = false;
             autoSelect = true;
             alwaysUnlocked = true;
-            recipe(0, 40f, with(chalcocite, 1), with(Items.copper, 1));
-            recipe(0, 40f, with(galena, 1), with(Items.lead, 1));
+            //every declared mineral (see Minerals), so a new ore can be refined from the first minute
+            for(Item m : Minerals.crushable()){
+                Recipe r = recipe(0, 80f, with(m, 2), with(Minerals.metalOf.get(m), Minerals.crude.get(m)));
+                if(Minerals.sharesMetal(m)) r.named(m);
+            }
         }};
     }
 

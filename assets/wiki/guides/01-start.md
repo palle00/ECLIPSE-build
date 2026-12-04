@@ -21,7 +21,7 @@ Minerals, copper, lead and graphite.
 
 Drills don't mine metal: copper ore gives [accent]chalcocite[], lead ore [accent]galena[] (titanium ore later gives ilmenite, thorium ore monazite). Your core only stores what it gets, so refine first.
 
-1. Your core starts with 100 copper. Build a few drills on copper and lead ore and belt them into a [accent]Stamp Mill[] (30 copper, no power, unlocked from the start), then on to the core. It pounds the minerals into copper and lead, one for one, 1.5 a second. Add a mill for every five or so drills.
+1. Your core starts with 100 copper. Build a few drills on copper and lead ore and belt them into a [accent]Stamp Mill[] (30 copper, no power, unlocked from the start), then on to the core. It pounds any mineral into its metal, one for one, 1.5 a second. Add a mill for every five or so drills.
 2. Feed copper into a [accent]Gear Press[] (copper gears) and an [accent]Extruder[] (wire). Gears and wire are in most early ECLIPSE costs.
 3. Put a [accent]Rivet[] or two at your entrances: a cheap 1x1 gatling that fires faster the longer it shoots.
 4. Drop a [accent]Flow Meter[] into any belt to see how many items per second pass. It costs almost nothing and never slows the belt.
@@ -30,7 +30,7 @@ Drills don't mine metal: copper ore gives [accent]chalcocite[], lead ore [accent
 
 !next Faster refining|With power, the Ore Crusher refines every mineral twice as fast as the mill. Later the Flotation Cell gets 1.25 metal per ore.
 
-!check eclipse-stamp-mill Build a Stamp Mill|Pounds chalcocite and galena from your drills into copper and lead, with no power.
+!check eclipse-stamp-mill Build a Stamp Mill|Pounds the minerals from your drills into metal, with no power.
 !check eclipse-gear-press Build a Gear Press|Copper into copper gears, which most early ECLIPSE costs need.
 !check eclipse-extruder Build an Extruder|Copper into wire. Gears and wire unlock the early machines.
 !check eclipse-rivet Put a Rivet at an entrance|A 1x1 gatling that fires faster the longer it keeps shooting.
