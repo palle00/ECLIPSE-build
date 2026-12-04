@@ -68,6 +68,9 @@ Reads an ECLIPSE value from a block. A block that doesn't have the value gives `
 | `targetX`, `targetY` | Orbital Platform | Target tile, or -1 |
 | `waveGround`, `waveAir`, `waveBoss`, `waveTime` | Wave Scanner (powered) | The next wave's ground units, aircraft, bosses, and seconds until it comes |
 | `modules` | Augmentation couplers | Working modules |
+| `filter` | Machines with a filter recipe | Crafts left on the filter in it, 0 without one |
+| `spent` | Machines whose catalyst wears out to a spent one | Spent catalyst in it, waiting to be taken out |
+| `leaking` | Machines that vent a toxic gas | The gas it is venting now, or `null` |
 
 ### Status numbers
 

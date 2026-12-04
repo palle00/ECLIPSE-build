@@ -70,7 +70,13 @@ public class EclipseLogic{
         waveGround(b -> b instanceof WaveScanner), waveAir(b -> b instanceof WaveScanner), waveBoss(b -> b instanceof WaveScanner),
         waveTime(b -> b instanceof WaveScanner),
         /** Augmentation couplers: working modules. */
-        modules(b -> b instanceof AugmentationCoupler);
+        modules(b -> b instanceof AugmentationCoupler),
+        /** Crafts left on the filter in the machine (0 without one). */
+        filter(b -> b instanceof RecipeCrafter rc && rc.recipes.contains(r -> r.filter != null)),
+        /** Spent catalyst waiting in the machine to be taken out. */
+        spent(b -> b instanceof RecipeCrafter rc && rc.spentItems.size > 0),
+        /** The toxic gas the machine is venting right now, or null. */
+        leaking(b -> b instanceof RecipeCrafter rc && rc.recipes.contains(r -> Structs.contains(r.liquidOutputs, s -> r.vents(s.liquid) && Chemistry.toxic(s.liquid))));
 
         public static final Field[] all = values();
         public final Boolf<Block> answeredBy;
@@ -176,6 +182,8 @@ public class EclipseLogic{
         }else if(f == Field.recipe){
             RecipeBuild r = (RecipeBuild)b;
             out.setobj(r.recipe == null ? null : r.recipe.output());
+        }else if(f == Field.leaking){
+            out.setobj(((RecipeBuild)b).leaking);
         }else{
             double v = number(b, f);
             if(Double.isNaN(v)){
@@ -236,6 +244,16 @@ public class EclipseLogic{
             }
             case modules -> {
                 return ((CouplerBuild)b).workingModules().size;
+            }
+            case filter -> {
+                RecipeBuild r = (RecipeBuild)b;
+                return r.filtered() ? r.recipe.craftsPerFilter - r.filterUses : 0;
+            }
+            case spent -> {
+                RecipeBuild r = (RecipeBuild)b;
+                int n = 0;
+                for(Item item : ((RecipeCrafter)b.block).spentItems) n += r.items.get(item);
+                return n;
             }
         }
         return Double.NaN;
