@@ -43,7 +43,7 @@ public class OreCrusher extends Machine{
             generate = self -> {
                 for(Item m : Minerals.crushable()){
                     Recipe r = recipe(m.hardness <= 1 ? 1 : 2, 40f, with(m, 2), with(Minerals.metalOf(m), Minerals.basicYield(m)));
-                    if(Minerals.sharesMetal(m)) r.named(m);
+                    if(Minerals.namedByMineral(m)) r.named(m);
                 }
             };
             recipe(1, 60f, with(redMud, 3), with(ironOxide, 1, Items.sand, 1));

@@ -75,7 +75,7 @@ public class Minerals{
         if(metals.containsKey(mineral)) return "declared twice";
         if(fallbacks.containsKey(mineral)) return "it is already a declared metal";
         if(metals.containsKey(metal)) return metal.name + " is a declared mineral, not a metal";
-        if(asIs.contains(mineral) || asIs.contains(metal)) return "it is marked minedAsIs";
+        if(isMinedAsIs(mineral) || isMinedAsIs(metal)) return "it is marked minedAsIs";
         return null;
     }
 
@@ -124,14 +124,19 @@ public class Minerals{
         return declared.select(m -> yields.get(m, 0) > 0);
     }
 
-    /** Another crushable mineral gives the same metal: a recipe for it must be named by the mineral, not the metal. */
-    public static boolean sharesMetal(Item mineral){
-        return declared.contains(m -> m != mineral && yields.get(m, 0) > 0 && metals.get(m) == metals.get(mineral));
+    /**
+     * Whether a recipe made from this mineral is named by it, not by its metal: an earlier crushable mineral already
+     * gives the same metal. The first keeps the metal's name, so a mineral declared later never renames a recipe that
+     * saves, schematics and logic already pick by name.
+     */
+    public static boolean namedByMineral(Item mineral){
+        Item first = declared.find(m -> yields.get(m, 0) > 0 && metals.get(m) == metals.get(mineral));
+        return first != null && first != mineral;
     }
 
-    /** Whether ores may drop the item as it is. */
+    /** Whether ores may drop the item as it is (sand, coal, scrap and graphite always may). */
     public static boolean isMinedAsIs(Item item){
-        return asIs.contains(item);
+        return asIs.contains(item) || item == Items.sand || item == Items.coal || item == Items.scrap || item == Items.graphite;
     }
 
     /** Whether an ore may drop this item: a mineral, or something mined as it is. */
@@ -153,7 +158,6 @@ public class Minerals{
      */
     public static void finish(){
         if(finished) return;
-        asIs.addAll(Items.sand, Items.coal, Items.scrap, Items.graphite);
         for(Block b : content.blocks()){
             if(!(b instanceof Floor || b instanceof StaticWall) || b.itemDrop == null) continue;
             if(fallbacks.containsKey(b.itemDrop)) b.itemDrop = fallbacks.get(b.itemDrop);

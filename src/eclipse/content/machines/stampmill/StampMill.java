@@ -41,7 +41,7 @@ public class StampMill extends Machine{
             generate = self -> {
                 for(Item m : Minerals.crushable()){
                     Recipe r = recipe(0, 80f, with(m, 2), with(Minerals.metalOf(m), Minerals.basicYield(m)));
-                    if(Minerals.sharesMetal(m)) r.named(m);
+                    if(Minerals.namedByMineral(m)) r.named(m);
                 }
             };
         }};

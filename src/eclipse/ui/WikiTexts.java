@@ -78,7 +78,6 @@ public class WikiTexts{
         return guides().find(g -> g.id.equals(id));
     }
 
-    /** An entry's text, or null if it has none. */
     /**
      * The facts the mineral registry knows about an item, for the top of its page: for a mineral, the ores that drop it,
      * its metal and what crushing gives; for a metal, the minerals it is mined as. Null for anything else.
@@ -100,6 +99,7 @@ public class WikiTexts{
         return Core.bundle.format(crushable ? "eclipse-wiki.mineral.metal" : "eclipse-wiki.mineral.metal-chemistry", minerals.map(m -> m.localizedName).toString(", "), item.localizedName);
     }
 
+    /** An entry's text, or null if it has none. */
     public static @Nullable String text(UnlockableContent c){
         String translated = Languages.get("wiki." + Definitions.wikiOwner(c).name);
         return translated != null ? translated : Definitions.wiki(c);
