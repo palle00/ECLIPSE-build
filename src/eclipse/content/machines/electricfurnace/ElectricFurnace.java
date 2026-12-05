@@ -28,6 +28,9 @@ import static eclipse.content.materials.tungsten.Tungsten.*;
 import static eclipse.content.materials.beryllium.Beryllium.*;
 import static eclipse.content.materials.nitrogenchemistry.NitrogenChemistry.*;
 import static eclipse.content.materials.nuclear.Nuclear.*;
+import static eclipse.content.materials.chromium.Chromium.*;
+import static eclipse.content.materials.molybdenum.Molybdenum.*;
+import static eclipse.content.materials.water.Water.*;
 import static mindustry.type.ItemStack.*;
 
 public class ElectricFurnace extends Machine{
@@ -35,10 +38,10 @@ public class ElectricFurnace extends Machine{
 
     public ElectricFurnace(){
         name = "Electric Furnace";
-        description = "Melts and sinters with electricity alone: AlNiCo magnets (induction), hot tungsten carbide (sintered with a cobalt binder), silicon (sand reduced with graphite in the arc; the CO2 is vented or piped off), graphite from petroleum coke, aluminium remelted from scrap, titanium out of red mud, and hot surge superalloy (electric arc under argon).";
+        description = "Melts and sinters with electricity alone: AlNiCo magnets (induction), hot tungsten carbide (sintered with a cobalt binder), silicon (sand reduced with graphite in the arc; the CO2 is vented or piped off), graphite from petroleum coke, aluminium remelted from scrap, titanium out of red mud, hot surge superalloy (electric arc under argon), and ore refining: oxide minerals reduced with graphite (1.5 metal per ore), tungsten and molybdenum trioxide reduced with hydrogen.";
         kind = Kind.electric;
         wiki = """
-            The power-only furnace: the platinum metals' insoluble residue fused with sodium hydroxide into a residue solution (tier III), induction melting of aluminium, nickel and cobalt into AlNiCo magnets (tier III; with iron oxide reduced by graphite, real alnico's iron, 3 magnets instead of 2), sintering of tungsten and graphite in a cobalt binder into cemented tungsten carbide (tier III), silicon from sand and graphite in the arc, the real way (tier II; carbon dioxide out, vented when not piped), graphite from petroleum coke (tier III), secondary aluminium remelted from scrap (tier III; aluminium on any map), titanium smelted out of red mud (tier III), and the electric arc under argon that bonds surge alloy into superalloy (tier V, 7680 power/s). Carbide and surge superalloy come out hot: a Vacuum Freezer cools them. Built with heating coils.
+            The power-only furnace: the platinum metals' insoluble residue fused with sodium hydroxide into a residue solution (tier III), induction melting of aluminium, nickel and cobalt into AlNiCo magnets (tier III; with iron oxide reduced by graphite, real alnico's iron, 3 magnets instead of 2), sintering of tungsten and graphite in a cobalt binder into cemented tungsten carbide (tier III), silicon from sand and graphite in the arc, the real way (tier II; carbon dioxide out, vented when not piped), graphite from petroleum coke (tier III), secondary aluminium remelted from scrap (tier III; aluminium on any map), titanium smelted out of red mud (tier III), and the electric arc under argon that bonds surge alloy into superalloy (tier V, 7680 power/s). [accent]Ore refining[]: the oxide minerals (ilmenite, monazite, beryl, chromite, wolframite) reduced with graphite into their metal, 1.5 per ore (tier II); thorium nitrate calcined and reduced, and tungsten and molybdenum trioxide reduced with hydrogen (the water leaves as steam), the last steps of their leaching routes (tier III). Carbide and surge superalloy come out hot: a Vacuum Freezer cools them. Built with heating coils.
 
             !next What comes next|Its metals come out hot: cool them in a Vacuum Freezer before use.
             """;
@@ -65,6 +68,12 @@ public class ElectricFurnace extends Machine{
             recipe(2, 60f, with(ilmenite, 2, Items.graphite, 1), with(Items.titanium, 3, ironOxide, 1));
             recipe(2, 60f, with(monazite, 2, Items.graphite, 1), with(Items.thorium, 3));
             recipe(2, 60f, with(beryl, 2, Items.graphite, 1), with(Items.beryllium, 3, Items.sand, 1));
+            recipe(2, 60f, with(chromite, 2, Items.graphite, 1), with(chromium, 3, ironOxide, 1));
+            recipe(2, 60f, with(wolframite, 2, Items.graphite, 1), with(tungsten, 3, ironOxide, 1));
+            //WO3 / MoO3 + 3H2 -> metal + 3H2O
+            recipe(3, 60f, with(tungstenTrioxide, 2), with(tungsten, 2)).liquidsIn(Liquids.hydrogen, 18f / 60f).liquidsOut(steam, 18f / 60f).vented()
+                .named(tungstenTrioxide);
+            recipe(3, 60f, with(molybdenumTrioxide, 2), with(molybdenum, 2)).liquidsIn(Liquids.hydrogen, 18f / 60f).liquidsOut(steam, 18f / 60f).vented();
             //Th(NO3)4 -> ThO2 + 4NO2 + O2, then reduced: all the nitrate leaves as nitrogen dioxide for the Absorption Tower
             recipe(3, 60f, with(thoriumNitrate, 1, Items.graphite, 1), with(Items.thorium, 4)).liquidsOut(nitrogenDioxide, 12f / 60f, oxygen, 3f / 60f)
                 .sides(1, 3).vented(nitrogenDioxide, oxygen).named(thoriumNitrate).milestone("refinery");

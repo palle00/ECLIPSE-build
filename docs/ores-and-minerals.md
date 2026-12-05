@@ -143,15 +143,29 @@ a mineral never renames a recipe that saves, schematics and logic already pick.
 ## Refining further
 
 Everything beyond the basic 1:1 is ordinary recipes in the machines ([Machines › Recipes](machines.md#recipes)). The
-machines know nothing about metals or minerals. ECLIPSE's ladder, the numbers being metal per mined ore:
+machines know nothing about metals or minerals. Every metal climbs the same ladder, the numbers being metal per mined
+ore:
 
 | Route | Machine | Per ore | Tier |
 |---|---|:-:|:-:|
 | Basic | Stamp Mill, Ore Crusher (generated) | 1 | 0, I–II |
-| Basic Recovery | Flotation Cell, with water | 1.25 | I |
-| Smelting | Blast Furnace (sulfides) or Electric Furnace (oxides) | 1.5 | II |
-| Chemical Leaching | Acid Leaching Vat, then a refining step | 2 (2.5) | III |
-| Advanced Refining | Pressure Reactor | 3 | IV |
+| Basic Recovery | Flotation Cell: 4 minerals and water into 5 metal and wastewater | 1.25 | I |
+| Smelting | Blast Furnace (sulfides, heat 2, sulfur dioxide vented) or Electric Furnace (oxides, with graphite) | 1.5 | II |
+| Chemical Leaching | Acid Leaching Vat into a solution, then a refining step | 2 (2.5) | III |
+| Advanced Refining | Pressure Reactor into the same solution, half as much again, then the same refining step | 3 | IV |
+
+A metal may stop early (thorium tops out at 2, titanium and beryllium at 2.5), but never skips a rung's machine or
+changes its yield or tier. The refining step after a leach follows the metal's chemistry; copy the one that fits:
+
+| Solution | Refining step | Metals |
+|---|---|---|
+| A sulfate | Electrolyzer: the metal, most of the acid back, a little spent acid, oxygen | copper, nickel, cobalt, chromium |
+| A sodium salt (from sodium hydroxide) | Crystallizer with hydrochloric acid: an oxide and brine; Electric Furnace with hydrogen: the metal | tungsten, molybdenum |
+| A chloride in hot brine | Crystallizer: crystals; Electrolyzer: the metal and chlorine back | lead |
+| Others | Crystallizer or Solvent Extraction Unit into a solid, reduced in a furnace | titanium, beryllium, thorium |
+
+Precious metals and aluminium refine by their own chemistry from Chemical Leaching on: aqua regia in the Platinum
+Refinery, the Alumina Refinery.
 
 Rules for new refining recipes:
 
@@ -163,6 +177,8 @@ Rules for new refining recipes:
   gases are `vented(...)` so a leak shows.
 - **Name recipes by the mineral** (`.named(chalcocite)`) when the product is ambiguous in that machine.
 - **Mark the top route** of a metal with `.milestone("refinery")`.
+- **New solutions and crystals** go in the menu next to the other refining intermediates (`OreProcessing.menu`). One
+  whose only job is the next step goes in the `material uses` test's list of intermediates.
 - Add the route to the `refining routes` test in `ChemistryTests`, which multiplies the yield through the real recipes.
 
 ## The first minute

@@ -22,10 +22,10 @@ public class OreCrusher extends Machine{
 
     public OreCrusher(){
         name = "Ore Crusher";
-        description = "Crushes scrap into crushed ore and sand, and crushes and sorts ore minerals into their metal (1 metal per ore, the simplest route).";
+        description = "Crushes scrap into crushed ore and sand, and crushes and sorts ore minerals into their metal: the Stamp Mill's 1 metal per ore, twice as fast, on power.";
         kind = Kind.grind;
         wiki = """
-            Two jobs. Scrap: crushed into crushed ore (for the Ore Washer) and sand, on any map (tier I). Ore minerals from the ECLIPSE veins: crushed and sorted into their metal, 1 metal per ore, with no byproducts (tier II). For more metal per ore, use the Flotation Cell (1.5) or leach in the Electrolyzer (2). Of the platinum ores it takes only native platinum, which is already metal; from gold-bearing quartz it frees only the coarse gold (1 gold per 2 ore). It also sorts red mud into iron oxide and sand (tier I).
+            Two jobs. Scrap: crushed into crushed ore (for the Ore Washer) and sand, on any map (tier I). Ore minerals: crushed and sorted into their metal, 1 metal per ore like the Stamp Mill but twice as fast (tier I, tier II for the harder minerals). It takes every mineral crushing can refine, ECLIPSE's and other mods', so the recipe tab is the list; each mineral's page says what crushing gives it. For more metal per ore, go up the refining ladder in the Ores and Metals guide. It also sorts red mud into iron oxide and sand (tier I).
             """;
     }
 

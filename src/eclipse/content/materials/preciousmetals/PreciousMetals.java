@@ -18,8 +18,8 @@ public class PreciousMetals extends MaterialFamily{
 
     public PreciousMetals(){
         text("anode-slime", "Anode Slime",
-            "The sludge slow, pure nickel refining leaves under its anodes: gold, palladium and platinum.", """
-            Real platinum mostly comes out of nickel refining, and this is how: the Electrolyzer's slow, pure pentlandite recipe gives less nickel but leaves anode slime (a quarter gold, a quarter palladium and over one platinum's worth per unit). The Platinum Refinery dissolves it into a precious-metal solution. Only pentlandite gives slime.
+            "The sludge nickel and copper electrowinning leaves under its anodes: gold, palladium and platinum.", """
+            Real platinum mostly comes out of nickel refining, and this is how: electrowinning nickel or copper in the Electrolyzer leaves anode slime (a quarter gold, a quarter palladium and over one platinum's worth per unit). The Platinum Refinery dissolves it into a precious-metal solution.
             """);
         text("precious-metal-solution", "Precious-Metal Solution",
             "Gold, palladium and platinum dissolved together in aqua regia. Parted in the Solvent Extraction Unit. [scarlet]Corrodes ordinary liquid blocks; use polymer conduits and tanks.[]", """

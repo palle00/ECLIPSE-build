@@ -19,16 +19,16 @@ Only sand, coal, scrap, graphite and aetherite are mined as they are: there is n
 
 [accent]Where the ECLIPSE ores are.[] New ore veins are added to newly generated sectors, and to premade custom-game maps when they load. Common ores (nickel, molybdenum, chromium) can appear near your core; rarer ones only further out: cobalt, then tungsten, then platinum, and aetherite farthest of all. Tungsten and aetherite need stronger drills.
 
-[accent]Refining.[] The further you take a mineral, the more metal you get per ore. The routes replace each other; the numbers are metal per mined ore:
+[accent]Refining.[] The further you take a mineral, the more metal you get per ore. Every metal climbs the same ladder; the routes replace each other, and the numbers are metal per mined ore:
 
-- [accent]Stamp Mill[]: 1, any mineral, free and without power: the first machine of a game. Against the core, it refines the minerals in it. (Gold-bearing quartz gives half; bauxite and the iron-rich platinum ores need chemistry.)
-- [accent]Ore Crusher[]: 1, any mineral, twice as fast; tier I for chalcocite and galena, tier II for harder ores.
+- [accent]Stamp Mill[]: 1, any mineral, free and without power: the first machine of a game. Against the core, it refines the minerals in it. A few poor minerals give less and some only chemistry refines; each mineral's page says what crushing gives.
+- [accent]Ore Crusher[]: 1, any mineral, twice as fast; tier I for soft minerals, tier II for harder ones.
 - [accent]Basic Recovery[], Flotation Cell with water: 1.25, tier I. Treat the wastewater.
-- [accent]Smelting[]: 1.5, tier II. Chalcocite and galena in the Blast Furnace (they give off sulfur dioxide: vent it or make sulfuric acid of it); ilmenite, monazite and beryl in the Electric Furnace with graphite.
-- [accent]Chemical Leaching[], Acid Leaching Vat then a refining step: 2 (2.5 for titanium and beryllium), tier III. Copper: sulfuric acid, Electrolyzer. Lead: chlorine in hot brine, Crystallizer, Electrolyzer. Titanium: sulfuric acid, Crystallizer, Blast Furnace, Vacuum Freezer. Thorium: nitric acid, Solvent Extraction Unit, Electric Furnace. Beryllium: sulfuric acid, Crystallizer with ammonia, Blast Furnace. The acids and chlorine mostly come back.
-- [accent]Advanced Refining[], Pressure Reactor: 3, tier IV. Copper and lead leach under pressure; nickel, chromium, cobalt, wolframite, molybdenite, bauxite and the platinum and gold ores go straight to 3 times what crushing gives.
+- [accent]Smelting[]: 1.5, tier II. Sulfides in the Blast Furnace: chalcocite, galena, pentlandite, cobaltite and molybdenite (they give off sulfur dioxide: vent it or make sulfuric acid of it). Oxides in the Electric Furnace with graphite: ilmenite, monazite, beryl, chromite and wolframite.
+- [accent]Chemical Leaching[], Acid Leaching Vat then a refining step: 2 (2.5 for titanium and beryllium), tier III. Copper, nickel, cobalt and chromium: sulfuric acid, then the Electrolyzer. Lead: chlorine in hot brine, Crystallizer, Electrolyzer. Titanium: sulfuric acid, Crystallizer, Blast Furnace, Vacuum Freezer. Thorium: nitric acid, Solvent Extraction Unit, Electric Furnace. Beryllium: sulfuric acid, Crystallizer with ammonia, Blast Furnace. Tungsten and molybdenum: sodium hydroxide, Crystallizer with hydrochloric acid, Electric Furnace with hydrogen. The acids, chlorine and sodium mostly come back.
+- [accent]Advanced Refining[], Pressure Reactor: 3, tier IV. The same leaches under pressure, then the same refining steps. Bauxite, the platinum ores and gold-bearing quartz give the alumina and acids of their own chains.
 
-The ECLIPSE ores have their own middle steps: the Flotation Cell gives 1.5 per ore with byproducts, leaching in the Electrolyzer 2. The platinum ores can also go the long way: aqua regia in the Platinum Refinery, ammonium chloride in the Chemical Reactor and the Blast Furnace, for 2.5 per ore.
+The precious metals and aluminium refine by their own chemistry: aqua regia in the Platinum Refinery, ammonium chloride in the Chemical Reactor and the Blast Furnace give 2.5 platinum per ore; bauxite goes through the Alumina Refinery and the Electrolyzer.
 
 !tip The line pays when ore runs out|A new drill is still the cheapest metal. Refining further is for when your ore patches are the limit.
 

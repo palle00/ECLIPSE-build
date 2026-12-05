@@ -20,6 +20,8 @@ import static eclipse.content.materials.water.Water.*;
 import static eclipse.content.materials.beryllium.Beryllium.*;
 import static eclipse.content.materials.lead.Lead.*;
 import static eclipse.content.materials.titanium.Titanium.*;
+import static eclipse.content.materials.molybdenum.Molybdenum.*;
+import static eclipse.content.materials.tungsten.Tungsten.*;
 import static mindustry.type.ItemStack.*;
 
 public class Crystallizer extends Machine{
@@ -27,13 +29,14 @@ public class Crystallizer extends Machine{
 
     public Crystallizer(){
         name = "Crystallizer";
-        description = "Cools solutions with chilled water until crystals drop out: iron(III) chloride from spent pickle liquor, ammonium sulfate fertilizer from spent sulfuric acid, and lithium from brine.";
+        description = "Cools solutions with chilled water until crystals drop out: iron(III) chloride from spent pickle liquor, ammonium sulfate fertilizer from spent sulfuric acid, lithium from brine, and the crystals and oxides of ore refining.";
         kind = Kind.cryo;
         wiki = """
-            Turns liquids back into solids. Every recipe is cooled with chilled water from a Cooling Tower. Tap it to pick:
+            Turns liquids back into solids. Most recipes are cooled with chilled water from a Cooling Tower. Tap it to pick:
             - [accent]Iron(III) chloride[]: spent pickle liquor oxidized with chlorine and crystallized (tier III). For the Blast Furnace (back into hydrochloric acid) or for etching circuit boards.
             - [accent]Fertilizer[]: spent sulfuric acid neutralized with ammonia into ammonium sulfate (tier II). A good home for spent acid when you don't regenerate it.
             - [accent]Lithium[]: brine with soda ash, the Lithium Extractor's chemistry twice as fast (tier II).
+            - [accent]Ore refining[] (tier III): lead chloride out of cooled lead chloride solution (the brine goes back to the leach), titanium dioxide out of titanyl sulfate solution with steam, beryllium hydroxide out of beryllium sulfate solution with ammonia, and tungsten and molybdenum trioxide out of their sodium solutions with hydrochloric acid (the sodium leaves as brine, for the Electrolyzer).
 
             Only the named crystals come out: anything else dissolved in the solution stays in it.
             """;
@@ -53,6 +56,9 @@ public class Crystallizer extends Machine{
             recipe(3, 60f, ItemStack.empty, with(leadChloride, 8)).liquidsIn(leadChlorideSolution, 24f / 60f, chilledWater, 6f / 60f).liquidsOut(brine, 24f / 60f);
             recipe(3, 60f, ItemStack.empty, with(titaniumDioxide, 5)).liquidsIn(titanylSulfateSolution, 15f / 60f, steam, 6f / 60f).liquidsOut(spentSulfuricAcid, 15f / 60f);
             recipe(3, 60f, ItemStack.empty, with(berylliumHydroxide, 5, fertilizer, 5)).liquidsIn(berylliumSulfateSolution, 15f / 60f, ammonia, 30f / 60f);
+            //Na2WO4 / Na2MoO4 + 2HCl -> the oxide's acid + 2NaCl: the brine goes back to the Electrolyzer for sodium hydroxide and chlorine
+            recipe(3, 60f, ItemStack.empty, with(tungstenTrioxide, 8)).liquidsIn(sodiumTungstateSolution, 24f / 60f, hydrochloricAcid, 48f / 60f).liquidsOut(brine, 48f / 60f);
+            recipe(3, 60f, ItemStack.empty, with(molybdenumTrioxide, 8)).liquidsIn(sodiumMolybdateSolution, 24f / 60f, hydrochloricAcid, 48f / 60f).liquidsOut(brine, 48f / 60f);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(), new DrawDefault());
         }};
     }

@@ -73,8 +73,8 @@ Some other things you will run into:
 - Furnaces and reactors run on heat from heaters, geothermal taps or a fission reactor. Heat can be passed along with
   heat exchangers and kept in thermal storage.
 - The new ore veins are real minerals: pentlandite, chromite, cobaltite, wolframite, molybdenite, three platinum ores
-  (native platinum, isoferroplatinum, cooperite), gold-bearing quartz and bauxite. Crushing gives 1 metal per ore, flotation 1.5 plus
-  byproducts, and leaching 2. Platinum can also be refined through aqua regia for 2.5 per ore. Scrap can be washed for
+  (native platinum, isoferroplatinum, cooperite), gold-bearing quartz and bauxite. Crushing gives 1 metal per ore; flotation, smelting,
+  leaching and pressure leaching give 1.25, 1.5, 2 and 3. Platinum can also be refined through aqua regia for 2.5 per ore. Scrap can be washed for
   metals on any map.
 - Power goes from fuel cells, methane turbines and biofuel engines up through solar farms and combined-cycle turbines
   to fission, breeder and fusion reactors. At the very end is the World Engine, which is built in six stages.

@@ -3,10 +3,15 @@ package eclipse.content.materials.oreprocessing;
 import arc.graphics.*;
 import eclipse.content.materials.acids.*;
 import eclipse.content.materials.beryllium.*;
+import eclipse.content.materials.chromium.*;
+import eclipse.content.materials.cobalt.*;
 import eclipse.content.materials.copper.*;
 import eclipse.content.materials.lead.*;
+import eclipse.content.materials.molybdenum.*;
+import eclipse.content.materials.nickel.*;
 import eclipse.content.materials.nuclear.*;
 import eclipse.content.materials.titanium.*;
+import eclipse.content.materials.tungsten.*;
 import eclipse.defs.*;
 import mindustry.content.*;
 import mindustry.type.*;
@@ -55,10 +60,17 @@ public class OreProcessing extends MaterialFamily{
         m.after(Lead.leadChloride, Titanium.titaniumDioxide);
         m.after(Titanium.titaniumDioxide, Nuclear.thoriumNitrate);
         m.after(Nuclear.thoriumNitrate, Beryllium.berylliumHydroxide);
+        m.after(Beryllium.berylliumHydroxide, Tungsten.tungstenTrioxide);
+        m.after(Tungsten.tungstenTrioxide, Molybdenum.molybdenumTrioxide);
         m.after(Acids.acidicWaste, Copper.copperSulfateSolution);
         m.after(Copper.copperSulfateSolution, Lead.leadChlorideSolution);
         m.after(Lead.leadChlorideSolution, Titanium.titanylSulfateSolution);
         m.after(Titanium.titanylSulfateSolution, Nuclear.thoriumNitrateSolution);
         m.after(Nuclear.thoriumNitrateSolution, Beryllium.berylliumSulfateSolution);
+        m.after(Beryllium.berylliumSulfateSolution, Nickel.nickelSulfateSolution);
+        m.after(Nickel.nickelSulfateSolution, Cobalt.cobaltSulfateSolution);
+        m.after(Cobalt.cobaltSulfateSolution, Chromium.chromiumSulfateSolution);
+        m.after(Chromium.chromiumSulfateSolution, Tungsten.sodiumTungstateSolution);
+        m.after(Tungsten.sodiumTungstateSolution, Molybdenum.sodiumMolybdateSolution);
     }
 }

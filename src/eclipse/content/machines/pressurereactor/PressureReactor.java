@@ -44,7 +44,7 @@ public class PressureReactor extends Machine{
         wiki = """
             The big synthesis vessel. Tap it to pick: [accent]ammonia[] (Haber-Bosch: nitrogen + 3 hydrogen, needs 80% pressure; iron oxide in the reactor, the real catalyst, makes it 1.5x as fast; over ruthenium it runs at only 50% pressure), [accent]methanol[] (carbon dioxide + 3 hydrogen, 60% pressure), [accent]urea[] (2 ammonia + carbon dioxide, 70% pressure), [accent]olefins[] (methanol into propylene out of the left and wastewater out of the right), [accent]nitrogen dioxide[] (Ostwald: ammonia burnt with oxygen over platinum gauze, a little heat out of the front; one platinum lasts 60 crafts; rhodium in the reactor makes it 1.5x as fast. The Absorption Tower turns it into nitric acid), [accent]acrylonitrile[] (propylene, ammonia and oxygen over a molybdenum catalyst; 30 crafts each), [accent]hydrotreating[] (naphtha with hydrogen over molybdenum: the sulfur leaves as hydrogen sulfide out of the right, cleaner naphtha out of the left; palladium in the reactor makes it 1.5x as fast), [accent]reforming[] (naphtha over platinum into reformate, left, and hydrogen, right; plain naphtha's sulfur poisons the platinum, so hydrotreat it first), [accent]polyethylene[], [accent]PVC[] (from vinyl chloride) and [accent]synthetic rubber[] (over the polymer catalyst; 12 crafts each). Pressure builds up with power and leaks away while the reactor is idle. All tier III.
 
-            [accent]Advanced Refining[] (tier IV, 80% pressure): pressure leaching gets 3 metal per mined ore out of every metal mineral. Chalcocite and galena leave as solutions for the Electrolyzer (copper) and the Crystallizer (lead); pentlandite, chromite, cobaltite, wolframite and molybdenite give the metal straight away; bauxite gives alumina; the platinum ores and gold-bearing quartz give the acids the precious-metal chain refines. The most metal per ore there is, for the most power.
+            [accent]Advanced Refining[] (tier IV, 80% pressure): pressure leaching gets 3 metal per mined ore out of every metal mineral. The base-metal minerals leave as the same solutions the Acid Leaching Vat makes, half as much again, and go on to the same refining step (the Electrolyzer for copper, nickel, cobalt and chromium; the Crystallizer for lead, tungsten and molybdenum); bauxite gives alumina; the platinum ores and gold-bearing quartz give the acids the precious-metal chain refines. The most metal per ore there is, for the most power.
 
             !tip Spent catalysts|A worn-out catalyst stays in the reactor as a spent catalyst (up to its item capacity; more is thrown away). Take it out with an unloader and regenerate it in the Blast Furnace, or recycle it.
             """;
@@ -87,16 +87,17 @@ public class PressureReactor extends Machine{
                 .liquidsOut(copperSulfateSolution, 36f / 90f).pressure(0.8f).named(chalcocite).milestone("refinery");
             recipe(4, 45f, with(galena, 2), with(sulfur, 6)).liquidsIn(chlorine, 18f / 45f, brine, 18f / 45f, steam, 3f / 45f)
                 .liquidsOut(leadChlorideSolution, 18f / 45f).pressure(0.8f).named(galena).milestone("refinery");
-            recipe(4, 90f, with(pentlandite, 4), with(nickel, 12, cobalt, 2)).liquidsIn(sulfuricAcid, 12f / 90f, oxygen, 12f / 90f)
-                .liquidsOut(spentSulfuricAcid, 6f / 90f).pressure(0.8f).named(pentlandite).milestone("refinery");
-            recipe(4, 90f, with(chromite, 4), with(chromium, 12)).liquidsIn(sulfuricAcid, 12f / 90f, oxygen, 6f / 90f)
-                .liquidsOut(spentSulfuricAcid, 6f / 90f).pressure(0.8f).named(chromite).milestone("refinery");
-            recipe(4, 90f, with(cobaltite, 4), with(cobalt, 12, nickel, 2)).liquidsIn(sulfuricAcid, 12f / 90f, oxygen, 12f / 90f)
-                .liquidsOut(spentSulfuricAcid, 6f / 90f).pressure(0.8f).named(cobaltite).milestone("refinery");
-            recipe(4, 90f, with(wolframite, 4), with(Items.tungsten, 12, molybdenum, 1)).liquidsIn(sodiumHydroxide, 12f / 90f)
-                .liquidsOut(wastewater, 6f / 90f).pressure(0.8f).named(wolframite).milestone("refinery");
-            recipe(4, 90f, with(molybdenite, 4), with(molybdenum, 12)).liquidsIn(oxygen, 18f / 90f, Liquids.water, 6f / 90f)
-                .liquidsOut(sulfuricAcid, 6f / 90f).pressure(0.8f).named(molybdenite).milestone("refinery");
+            //the same leaches as the Acid Leaching Vat's, dissolving half as much again: the solutions go on to the same refining steps
+            recipe(4, 90f, with(pentlandite, 4), with(sulfur, 6)).liquidsIn(sulfuricAcid, 36f / 90f, oxygen, 18f / 90f)
+                .liquidsOut(nickelSulfateSolution, 36f / 90f).pressure(0.8f).named(pentlandite).milestone("refinery");
+            recipe(4, 90f, with(chromite, 4), with(ironOxide, 3)).liquidsIn(sulfuricAcid, 54f / 90f)
+                .liquidsOut(chromiumSulfateSolution, 36f / 90f).pressure(0.8f).named(chromite).milestone("refinery");
+            recipe(4, 90f, with(cobaltite, 4), with(sulfur, 6)).liquidsIn(sulfuricAcid, 36f / 90f, oxygen, 18f / 90f)
+                .liquidsOut(cobaltSulfateSolution, 36f / 90f).pressure(0.8f).named(cobaltite).milestone("refinery");
+            recipe(4, 90f, with(wolframite, 4), with(ironOxide, 3)).liquidsIn(sodiumHydroxide, 72f / 90f)
+                .liquidsOut(sodiumTungstateSolution, 36f / 90f).pressure(0.8f).named(wolframite).milestone("refinery");
+            recipe(4, 90f, with(molybdenite, 4), with(sulfur, 12)).liquidsIn(sodiumHydroxide, 72f / 90f, oxygen, 54f / 90f)
+                .liquidsOut(sodiumMolybdateSolution, 36f / 90f).pressure(0.8f).named(molybdenite).milestone("refinery");
             recipe(4, 90f, with(bauxite, 3), with(alumina, 6, redMud, 1)).liquidsIn(sodiumHydroxide, 12f / 90f, steam, 6f / 90f)
                 .pressure(0.8f).named(bauxite).milestone("refinery");
             recipe(4, 120f, with(nativePlatinum, 5), ItemStack.empty).liquidsIn(aquaRegia, 15f / 120f)

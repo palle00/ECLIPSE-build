@@ -37,10 +37,10 @@ public class Electrolyzer extends Machine{
 
     public Electrolyzer(){
         name = "Electrolyzer";
-        description = "Splits with electricity. Water into hydrogen (left) and oxygen (right); brine into chlorine (left), hydrogen (right) and sodium hydroxide (front); long water electrolysis into heavy water (front); heavy water into deuterium (left) and oxygen (right); brine into liquid sodium (left) and chlorine (right); alumina into hot aluminium; magnesium from brine; ore minerals leached in sulfuric acid and electrowon (2 metal per ore, with byproducts); scrap in sulfuric acid into copper and lead, leaving spent sulfuric acid. Rotate it to aim the gas outputs.";
+        description = "Splits with electricity. Water into hydrogen (left) and oxygen (right); brine into chlorine (left), hydrogen (right) and sodium hydroxide (front); long water electrolysis into heavy water (front); heavy water into deuterium (left) and oxygen (right); brine into liquid sodium (left) and chlorine (right); alumina into hot aluminium; magnesium from brine; copper, nickel, cobalt and chromium electrowon out of their sulfate solutions, and lead out of molten lead chloride (ore refining); isoferroplatinum leached in sulfuric acid; scrap in sulfuric acid into copper and lead, leaving spent sulfuric acid. Rotate it to aim the gas outputs.";
         kind = Kind.electric;
         wiki = """
-            Every electrolysis in one machine. Tap it to pick: [accent]water[] (purified water into hydrogen out of the left and oxygen out of the right, 2:1, tier II), [accent]chlor-alkali[] (brine into chlorine left, hydrogen right and sodium hydroxide out of the front, tier II), [accent]Hall-Heroult[] (alumina with petroleum coke anodes into hot aluminium, tier III) [accent]magnesium[] (from brine with hydrochloric acid, tier III), [accent]ore leaching[] (an ore mineral dissolved in sulfuric acid and electrowon: 2 metal per ore, plus byproducts such as cobalt and platinum from pentlandite (or, slower and with less nickel, anode slime with gold and palladium in it: [accent]pure refining[]); of the platinum ores it leaches isoferroplatinum; spent sulfuric acid out, for regeneration; tier III) or [accent]electrowinning[] (scrap dissolved in sulfuric acid plated out as copper and lead, tier II; the spent acid leaves as spent sulfuric acid). [accent]Heavy water[] (long electrolysis of purified water concentrates D2O: a trickle out of the front, hydrogen left, oxygen right, tier III), [accent]deuterium[] (heavy water into deuterium left and oxygen right, tier III) and [accent]sodium[] (brine into liquid sodium left and chlorine right, tier III) feed the fusion and breeder reactors. The output sides turn with the machine; arrows show them while you place it.
+            Every electrolysis in one machine. Tap it to pick: [accent]water[] (purified water into hydrogen out of the left and oxygen out of the right, 2:1, tier II), [accent]chlor-alkali[] (brine into chlorine left, hydrogen right and sodium hydroxide out of the front, tier II), [accent]Hall-Heroult[] (alumina with petroleum coke anodes into hot aluminium, tier III) [accent]magnesium[] (from brine with hydrochloric acid, tier III), [accent]ore refining[] (copper, nickel, cobalt and chromium plated out of the sulfate solutions the Acid Leaching Vat and the Pressure Reactor make, most of the acid back out of the left, a little spent acid out of the right and oxygen out of the front; nickel brings cobalt and anode slime with gold, palladium and platinum in it, cobalt brings nickel; lead out of molten lead chloride, the chlorine back to the leach; tier III), [accent]isoferroplatinum[] leached in sulfuric acid (2 platinum per ore, tier III) or [accent]electrowinning[] (scrap dissolved in sulfuric acid plated out as copper and lead, tier II; the spent acid leaves as spent sulfuric acid). [accent]Heavy water[] (long electrolysis of purified water concentrates D2O: a trickle out of the front, hydrogen left, oxygen right, tier III), [accent]deuterium[] (heavy water into deuterium left and oxygen right, tier III) and [accent]sodium[] (brine into liquid sodium left and chlorine right, tier III) feed the fusion and breeder reactors. The output sides turn with the machine; arrows show them while you place it.
 
             !warn Electrodes wear out|Chlor-alkali eats its titanium anode (one titanium plate per 40 crafts) and electrowinning its lead anode (one lead plate per 40 crafts). Feed plates in with the rest, or those recipes stop.
 
@@ -69,14 +69,18 @@ public class Electrolyzer extends Machine{
             recipe(3, 90f, ItemStack.empty, with(magnesium, 1)).liquidsIn(brine, 6f / 60f, hydrochloricAcid, 2f / 60f)
                 .liquidsOut(chlorine, 2f / 60f).vented();
             recipe(3, 60f, with(alumina, 2, petroleumCoke, 1), with(hotAluminium, 1)).liquidsOut(carbonDioxide, 1f / 60f).vented();
-            recipe(3, 180f, with(pentlandite, 4), with(nickel, 6, cobalt, 2, anodeSlime, 1)).liquidsIn(sulfuricAcid, 8f / 180f)
-                .liquidsOut(spentSulfuricAcid, 4f / 180f).named(anodeSlime);
-            recipe(3, 120f, with(pentlandite, 4), with(nickel, 8, cobalt, 2, platinum, 1)).liquidsIn(sulfuricAcid, 4f / 60f)
-                .liquidsOut(spentSulfuricAcid, 2f / 60f);
-            recipe(3, 120f, with(chromite, 4), with(chromium, 8)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 2f / 60f);
-            recipe(3, 120f, with(cobaltite, 4), with(cobalt, 8, nickel, 2)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 2f / 60f);
-            recipe(3, 120f, with(wolframite, 4), with(tungsten, 8, molybdenum, 2)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 2f / 60f);
-            recipe(3, 120f, with(molybdenite, 4), with(molybdenum, 8, sulfur, 2)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 2f / 60f);
+            //NiSO4 / CoSO4 + H2O -> metal + H2SO4 + 1/2 O2, as copper. Ores used to be leached here in one step (until 1.2);
+            //configurations naming those recipes find electrowinning, or are told the leach moved to the Acid Leaching Vat
+            Recipe nickelWinning = recipe(3, 90f, ItemStack.empty, with(nickel, 8, cobalt, 2, anodeSlime, 1)).liquidsIn(nickelSulfateSolution, 24f / 90f)
+                .liquidsOut(sulfuricAcid, 21f / 90f, spentSulfuricAcid, 3f / 90f, oxygen, 12f / 90f).sides(1, 3, 0);
+            alias(anodeSlime, nickelWinning);
+            recipe(3, 90f, ItemStack.empty, with(cobalt, 8, nickel, 2)).liquidsIn(cobaltSulfateSolution, 24f / 90f)
+                .liquidsOut(sulfuricAcid, 21f / 90f, spentSulfuricAcid, 3f / 90f, oxygen, 12f / 90f).sides(1, 3, 0);
+            //Cr2(SO4)3 + 3H2O -> 2Cr + 3H2SO4 + 1.5 O2
+            recipe(3, 90f, ItemStack.empty, with(chromium, 8)).liquidsIn(chromiumSulfateSolution, 24f / 90f)
+                .liquidsOut(sulfuricAcid, 33f / 90f, spentSulfuricAcid, 3f / 90f, oxygen, 18f / 90f).sides(1, 3, 0);
+            moved(tungsten, "eclipse-acid-leaching-vat");
+            moved(molybdenum, "eclipse-acid-leaching-vat");
             recipe(3, 120f, with(spentMolybdenumCatalyst, 4), with(molybdenum, 2)).liquidsIn(sulfuricAcid, 4f / 60f)
                 .liquidsOut(spentSulfuricAcid, 2f / 60f).named(spentMolybdenumCatalyst);
             recipe(3, 120f, with(isoferroplatinum, 4), with(platinum, 8)).liquidsIn(sulfuricAcid, 4f / 60f).liquidsOut(spentSulfuricAcid, 2f / 60f);

@@ -1,6 +1,7 @@
 package eclipse.content.materials.tungsten;
 
 import arc.graphics.*;
+import eclipse.content.materials.*;
 import eclipse.content.materials.cobalt.*;
 import eclipse.defs.*;
 import mindustry.content.*;
@@ -10,15 +11,32 @@ import mindustry.world.blocks.environment.*;
 
 import static eclipse.content.materials.tungsten.Tungsten.*;
 
-/** Tungsten: its ore (wolframite), plate, rod and hot carbide. The metal and carbide are vanilla's own. */
+/**
+ * Tungsten: its ore (wolframite), the sodium tungstate and tungsten trioxide its refining goes through, plate, rod and
+ * hot carbide. The metal and carbide are vanilla's own.
+ */
 public class Tungsten extends MaterialFamily{
-    public static Item wolframite, tungstenPlate, tungstenRod, hotTungstenCarbide;
+    public static Item wolframite, tungstenTrioxide, tungstenPlate, tungstenRod, hotTungstenCarbide;
+    public static Liquid sodiumTungstateSolution;
     public static Block oreTungsten;
 
     public Tungsten(){
         text("wolframite", "Wolframite",
-            "Iron-manganese tungstate, the main tungsten ore. Molybdenum is often found with it. Processed into tungsten.", """
-            Iron-manganese tungstate, the main tungsten ore. Molybdenum is often found with it. What the tungsten veins drop. Three ways to get tungsten out of it: crush and sort it in the Ore Crusher (1 tungsten per ore), float it in the Flotation Cell with water (1.5 per ore, with molybdenum), or leach it in sulfuric acid and electrowin it in the Electrolyzer (2 per ore, with molybdenum; acidic waste).
+            "Iron-manganese tungstate, what tungsten ore is mined as. Refined into tungsten.", """
+            Iron-manganese tungstate: every drill on tungsten ore mines this, not tungsten. Refine it for tungsten:
+            - [accent]Stamp Mill[] or [accent]Ore Crusher[]: 1 tungsten per ore.
+            - [accent]Flotation Cell[] (tier I): 1.25 per ore, with water. The wastewater goes to the Wastewater Treatment Plant.
+            - [accent]Electric Furnace[] (tier II): 1.5 per ore, reduced with graphite; the iron leaves as iron oxide.
+            - [accent]Acid Leaching Vat[] (sodium hydroxide), [accent]Crystallizer[] (hydrochloric acid) and [accent]Electric Furnace[] (hydrogen) (tier III): 2 per ore. The Crystallizer's brine goes back into the Electrolyzer for sodium hydroxide and chlorine.
+            - [accent]Pressure Reactor[] (tier IV), then the same steps: 3 per ore.
+            """);
+        text("sodium-tungstate-solution", "Sodium Tungstate Solution",
+            "Wolframite dissolved in sodium hydroxide. Hydrochloric acid precipitates the tungsten out of it.", """
+            Wolframite leached with sodium hydroxide, in the Acid Leaching Vat (2 tungsten per ore) or under pressure in the Pressure Reactor (3 per ore); the iron settles out as iron oxide. Hydrochloric acid in the Crystallizer precipitates tungsten trioxide out of it, and the sodium leaves as brine.
+            """);
+        text("tungsten-trioxide", "Tungsten Trioxide",
+            "Yellow tungsten oxide powder. Reduced to tungsten with hydrogen.", """
+            Precipitated out of sodium tungstate solution with hydrochloric acid in the Crystallizer. The Electric Furnace reduces it with hydrogen, the way tungsten powder is really made; the water leaves as steam.
             """);
         text("tungsten-plate", "Tungsten Plate",
             "Rolled tungsten sheet. Dense armour and radiation shielding.", """
@@ -37,7 +55,7 @@ public class Tungsten extends MaterialFamily{
             A hard ore far from the starting core. It needs a laser drill or better.
             """);
         wiki(Items.tungsten, """
-            An extremely hard metal, never mined as it is: its ore gives wolframite, which the Ore Crusher (1 per ore), the Flotation Cell (1.5), leaching in the Electrolyzer (2) or pressure leaching in the Pressure Reactor (3) refines into tungsten. The ore lies far from the core and needs a laser drill or better. It can also be washed out of crushed scrap or leached from slag.
+            An extremely hard metal, never mined as it is: its ore gives wolframite, refined into tungsten from 1 per ore (Stamp Mill, Ore Crusher) up to 3 per ore (pressure leaching); see wolframite and the Ores and Metals guide. The ore lies far from the core and needs a laser drill or better. It can also be washed out of crushed scrap or leached from slag.
 
             Sintered with graphite it becomes tungsten carbide, which makes the fastest drill, armor-piercing ammunition and late machinery.
             """);
@@ -64,6 +82,11 @@ public class Tungsten extends MaterialFamily{
         oreTungsten = new OreBlock("ore-tungsten", wolframite);
         mineral(wolframite, Items.tungsten);
         vein(oreTungsten, 20f, 0.87f, 0.82f, 0.35f);
+        sodiumTungstateSolution = new CorrosiveLiquid("sodium-tungstate-solution", Color.valueOf("d6d9b4")){{
+            effect = StatusEffects.corroded;
+            coolant = false;
+        }};
+        tungstenTrioxide = new Item("tungsten-trioxide", Color.valueOf("d8c440")){{ cost = 1.2f; }};
     }
 
     @Override

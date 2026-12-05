@@ -30,7 +30,7 @@ public class Platinum extends MaterialFamily{
             """);
         text("cooperite", "Cooperite",
             "Platinum sulfide (PtS), found with nickel deposits. Processed into platinum.", """
-            Platinum sulfide, what the cooperite veins drop. Float it in the Flotation Cell with water (1.5 platinum per ore, with nickel), or dissolve it in aqua regia in the Platinum Refinery (2.5 per ore through the full chain); the sulfur leaves as sulfuric acid.
+            Platinum sulfide, what the cooperite veins drop. Float it in the Flotation Cell with water (1.25 platinum per ore, tier I), or dissolve it in aqua regia in the Platinum Refinery (2.5 per ore through the full chain); the sulfur leaves as sulfuric acid.
             """);
         text("chloroplatinic-acid", "Chloroplatinic Acid",
             "Platinum dissolved in aqua regia. Precipitated with ammonium chloride. [scarlet]Corrodes ordinary liquid blocks; use polymer conduits and tanks.[]", """
