@@ -17,4 +17,6 @@ The chemical industry starts with water. The [accent]Water Treatment Plant[] mak
 
 [accent]Fluorine:[] fluorite (from its own veins, or from slag in the Mineral Separator) roasted with sulfuric acid in the Electric Furnace gives [accent]hydrogen fluoride[] and gypsum. The Electrolyzer splits hydrogen fluoride into fluorine; the Pressure Reactor fluorinates ethylene with it into [accent]PTFE[], giving half the hydrogen fluoride back. PTFE builds the PTFE Conduit, the toughest chemical pipe, and pressure casings. [accent]Cryolite[] (Chemical Reactor) makes the Electrolyzer's aluminium 1.5x as fast. Gypsum becomes fertilizer in the Chemical Reactor.
 
+[accent]Phosphorus:[] phosphate rock leached with sulfuric acid in the Acid Leaching Vat gives [accent]phosphoric acid[], gypsum and a little hydrogen fluoride; on any map the Chemical Reactor leaches phosphoric acid out of biomass ash. Phosphate rock with phosphoric acid is the richest fertilizer, and the Electric Furnace reduces phosphoric acid with coke into [accent]red phosphorus[]: incendiary Rivet rounds and pyratite.
+
 [accent]When a machine stops:[] select it. Its status bar says why, for example which output has nowhere to go, which input is missing, or that it needs heat or a catalyst. While placing a machine, coloured arrows show which liquid leaves which side.

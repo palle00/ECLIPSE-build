@@ -10,6 +10,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.phosphorus.Phosphorus.*;
 import static eclipse.content.materials.fluorine.Fluorine.*;
 import static eclipse.content.materials.rareearths.RareEarths.*;
 import static eclipse.content.materials.EclipseItems.*;
@@ -48,6 +49,8 @@ public class ElectricFurnace extends Machine{
             !next What comes next|Its metals come out hot: cool them in a Vacuum Freezer before use.
 
             [accent]Hydrogen fluoride[] (tier II): fluorite roasted with sulfuric acid gives hydrogen fluoride and gypsum.
+
+            [accent]Red phosphorus[] (tier III): phosphoric acid reduced with petroleum coke; flue gas is vented.
             """;
     }
 
@@ -60,6 +63,8 @@ public class ElectricFurnace extends Machine{
             health = 700;
             itemCapacity = 20;
             recipe(3, 60f, with(aluminium, 1, nickel, 1, cobalt, 1), with(alnicoMagnet, 2));
+            //H3PO4 reduced by carbon: P + CO + water, both leaving as flue gas
+            recipe(3, 60f, with(petroleumCoke, 2), with(phosphorus, 2)).liquidsIn(phosphoricAcid, 6f / 60f).liquidsOut(flueGas, 6f / 60f).vented();
             //CaF2 + H2SO4 -> CaSO4 + 2HF, roasted
             recipe(2, 60f, with(fluorite, 1), with(gypsum, 1)).liquidsIn(sulfuricAcid, 3f / 60f).liquidsOut(hydrogenFluoride, 6f / 60f);
             recipe(3, 90f, with(insolubleResidue, 2), ItemStack.empty).liquidsIn(sodiumHydroxide, 4f / 90f).liquidsOut(residueSolution, 6f / 90f);

@@ -10,6 +10,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.phosphorus.Phosphorus.*;
 import static eclipse.content.materials.fluorine.Fluorine.*;
 import static eclipse.content.materials.acids.Acids.*;
 import static eclipse.content.materials.airgases.AirGases.*;
@@ -47,6 +48,8 @@ public class ChemicalReactorDefinition extends Machine{
             !warn Acids need the right pipes|Ordinary conduits corrode. Use polymer or plated conduits for acids and chlorine, and give every waste product somewhere to go.
 
             [accent]Cryolite[] (alumina, hydrogen fluoride and sodium hydroxide; wastewater out) and [accent]fertilizer from gypsum[] (with ammonia and carbon dioxide) (tier III).
+
+            [accent]Phosphorus chemistry[] (tier III): triple superphosphate (phosphate rock and phosphoric acid: 4 fertilizer), phosphoric acid from biomass ash with sulfuric acid (on any map), and pyratite from red phosphorus and coal.
             """;
     }
 
@@ -64,6 +67,11 @@ public class ChemicalReactorDefinition extends Machine{
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(hydrochloricAcid, 6f / 60f, nitricAcid, 2f / 60f).liquidsOut(aquaRegia, 8f / 60f);
             recipe(3, 60f, ItemStack.empty, with(ammoniumNitrate, 1)).liquidsIn(ammonia, 3f / 60f, nitricAcid, 3f / 60f);
             recipe(3, 60f, ItemStack.empty, with(fertilizer, 2)).liquidsIn(ammonia, 3f / 60f, sulfuricAcid, 3f / 60f);
+            //triple superphosphate: Ca3(PO4)2 + 4H3PO4 -> 3Ca(H2PO4)2
+            recipe(3, 60f, with(phosphateRock, 1), with(fertilizer, 4)).liquidsIn(phosphoricAcid, 6f / 60f).named(phosphateRock);
+            //the phosphate in biomass ash, leached: phosphorus on any map
+            recipe(3, 90f, with(biomass, 3), ItemStack.empty).liquidsIn(sulfuricAcid, 3f / 90f).liquidsOut(phosphoricAcid, 3f / 90f).named(biomass);
+            recipe(3, 60f, with(phosphorus, 1, Items.coal, 1), with(Items.pyratite, 3)).named(phosphorus);
             //Merseburg: CaSO4 + 2NH3 + CO2 + H2O -> (NH4)2SO4 + CaCO3
             recipe(3, 60f, with(gypsum, 1), with(fertilizer, 2)).liquidsIn(ammonia, 6f / 60f, carbonDioxide, 3f / 60f).named(gypsum);
             //Al(OH)3 + 6HF + 3NaOH -> Na3AlF6 + 6H2O

@@ -11,6 +11,8 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.fluorine.Fluorine.*;
+import static eclipse.content.materials.phosphorus.Phosphorus.*;
 import static eclipse.content.materials.rareearths.RareEarths.*;
 import static eclipse.content.materials.acids.Acids.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
@@ -51,6 +53,8 @@ public class AcidLeachingVat extends Machine{
             - [accent]Molybdenite[]: sodium hydroxide and oxygen into sodium molybdate solution, for the Crystallizer. Sulfur on the side.
 
             [accent]Scrap[] (tier II) is its oldest job: dissolved in hydrochloric acid, it gives titanium, copper and lead. Scrap is mostly iron: it leaves dissolved, as spent pickle liquor, and must be removed. Spray-roast it in the Blast Furnace and most of the hydrochloric acid comes back, with iron oxide. A good use for scrap walls and sand-mining waste.
+
+            [accent]Phosphate rock[] (tier III): sulfuric acid into phosphoric acid (left) and gypsum; the fluoride leaves as hydrogen fluoride out of the right, vented if nothing takes it.
             """;
     }
 
@@ -75,6 +79,9 @@ public class AcidLeachingVat extends Machine{
                 .liquidsOut(titanylSulfateSolution, 15f / 90f).named(ilmenite);
             recipe(3, 90f, with(monazite, 4), ItemStack.empty).liquidsIn(nitricAcid, 24f / 90f)
                 .liquidsOut(thoriumNitrateSolution, 6f / 90f, rareEarthSolution, 12f / 90f).sides(-1, 3).vented(rareEarthSolution).named(monazite);
+            //apatite + sulfuric acid -> phosphoric acid + gypsum; its fluoride leaves as hydrogen fluoride
+            recipe(3, 90f, with(phosphateRock, 2), with(gypsum, 3)).liquidsIn(sulfuricAcid, 15f / 90f)
+                .liquidsOut(phosphoricAcid, 9f / 90f, hydrogenFluoride, 3f / 90f).sides(1, 3).vented(hydrogenFluoride).named(phosphateRock);
             recipe(3, 90f, with(beryl, 4), with(Items.sand, 2)).liquidsIn(sulfuricAcid, 15f / 90f)
                 .liquidsOut(berylliumSulfateSolution, 15f / 90f).named(beryl);
             //NiS / CoS + H2SO4 + 1/2 O2 -> sulfate + S + H2O, as chalcocite
