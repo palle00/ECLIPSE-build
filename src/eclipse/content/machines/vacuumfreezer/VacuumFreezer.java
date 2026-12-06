@@ -30,7 +30,7 @@ public class VacuumFreezer extends Machine{
 
     public VacuumFreezer(){
         name = "Vacuum Freezer";
-        description = "Cools hot metal and glass from the ECLIPSE furnaces with cryofluid so it can be used. With nothing selected it cools whatever arrives. Titanium, silicon and glass need tier II power, superalloy, tungsten carbide and aluminium tier III, surge superalloy tier V.";
+        description = "Cools hot metal and glass from the ECLIPSE furnaces with cryofluid so it can be used. With nothing selected it cools whatever arrives. Titanium, silicon and glass need tier II power, superalloy, tungsten carbide and aluminium tier III, surge superalloy tier V. Also dinitrogen tetroxide and oxyliquit (tier III).";
         kind = Kind.cryo;
         wiki = """
             Midgame and later metals leave their furnace hot and can't be used until they are cooled. The vacuum freezer quenches them in a vacuum chamber with cryofluid, which it uses up. With nothing selected it cools whatever hot material arrives, so one freezer can take a mixed belt; select one to cool only that. Titanium, silicon, metaglass and reinforced glass need tier II power (120/s); superalloy, tungsten carbide and aluminium tier III (480/s); surge superalloy tier V. Vanilla machines' titanium, silicon and metaglass are never hot.
