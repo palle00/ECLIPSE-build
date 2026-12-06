@@ -15,4 +15,6 @@ The chemical industry starts with water. The [accent]Water Treatment Plant[] mak
 
 [accent]Real chemistry:[] ECLIPSE follows the real processes (Haber-Bosch, Ostwald, chlor-alkali, Bayer, Hall-Heroult, Kroll, Dow, PUREX), with real ratios and byproducts. Every byproduct has somewhere to go.
 
+[accent]Fluorine:[] fluorite (from its own veins, or from slag in the Mineral Separator) roasted with sulfuric acid in the Electric Furnace gives [accent]hydrogen fluoride[] and gypsum. The Electrolyzer splits hydrogen fluoride into fluorine; the Pressure Reactor fluorinates ethylene with it into [accent]PTFE[], giving half the hydrogen fluoride back. PTFE builds the PTFE Conduit, the toughest chemical pipe, and pressure casings. [accent]Cryolite[] (Chemical Reactor) makes the Electrolyzer's aluminium 1.5x as fast. Gypsum becomes fertilizer in the Chemical Reactor.
+
 [accent]When a machine stops:[] select it. Its status bar says why, for example which output has nowhere to go, which input is missing, or that it needs heat or a catalyst. While placing a machine, coloured arrows show which liquid leaves which side.

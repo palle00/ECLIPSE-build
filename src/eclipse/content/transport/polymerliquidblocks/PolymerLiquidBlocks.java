@@ -8,12 +8,13 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.blocks.liquid.*;
 
+import static eclipse.content.materials.fluorine.Fluorine.*;
 import static eclipse.content.materials.polymers.Polymers.*;
 import static mindustry.type.ItemStack.*;
 
 /** Polymer liquid blocks: conduit, router, bridge and tank that acids cannot corrode. */
 public class PolymerLiquidBlocks extends ContentFamily{
-    public static Block polymerConduit, pvcConduit, polymerLiquidRouter, polymerBridgeConduit, polymerLiquidTank;
+    public static Block polymerConduit, pvcConduit, ptfeConduit, polymerLiquidRouter, polymerBridgeConduit, polymerLiquidTank;
 
     public PolymerLiquidBlocks(){
         text("polymer-conduit", "Polymer Conduit",
@@ -23,6 +24,10 @@ public class PolymerLiquidBlocks extends ContentFamily{
         text("pvc-conduit", "PVC Conduit",
             "A cheap PVC pipe. Corrosion-proof, but holds half as much as a polymer conduit.", """
             The cheap way to move acids: PVC and lead, no metaglass. It holds half as much as a Polymer Conduit, so use it for the smaller flows of waste, sodium hydroxide and gases.
+            """);
+        text("ptfe-conduit", "PTFE Conduit",
+            "A PTFE-lined conduit. Corrosion-proof, holds half again as much as a polymer conduit and takes far more damage.", """
+            The best chemical pipe: PTFE inside a metaglass jacket. Corrosion-proof like the other polymer pipes, it holds half again as much as a Polymer Conduit and is much harder to break, for the busiest acid and gas lines.
             """);
         text("polymer-liquid-router", "Polymer Liquid Router",
             "A corrosion-resistant liquid router.", """
@@ -51,6 +56,13 @@ public class PolymerLiquidBlocks extends ContentFamily{
             requirements(Category.liquid, with(pvc, 1, Items.lead, 1));
             health = 70;
             liquidCapacity = 8f;
+            liquidPressure = 1.025f;
+        }};
+
+        ptfeConduit = new Conduit("ptfe-conduit"){{
+            requirements(Category.liquid, with(ptfe, 1, Items.metaglass, 1));
+            health = 220;
+            liquidCapacity = 24f;
             liquidPressure = 1.025f;
         }};
 
@@ -85,6 +97,7 @@ public class PolymerLiquidBlocks extends ContentFamily{
     public void research(Research r){
         r.after(SteamCracker.steamCracker, polymerConduit);
         r.after(polymerConduit, pvcConduit);
+        r.after(polymerConduit, ptfeConduit);
         r.after(polymerConduit, polymerLiquidRouter);
         r.after(polymerConduit, polymerBridgeConduit);
         r.after(polymerConduit, polymerLiquidTank);
@@ -92,7 +105,7 @@ public class PolymerLiquidBlocks extends ContentFamily{
 
     @Override
     public void menu(Menu m){
-        m.after(Conduits.surgeConduit, polymerConduit, pvcConduit);
+        m.after(Conduits.surgeConduit, polymerConduit, pvcConduit, ptfeConduit);
         m.after(Blocks.liquidRouter, polymerLiquidRouter);
         m.after(Blocks.bridgeConduit, polymerBridgeConduit);
         m.after(Blocks.liquidTank, polymerLiquidTank);

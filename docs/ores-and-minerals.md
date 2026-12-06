@@ -33,7 +33,7 @@ flowchart LR
 2. **Every mineral is declared**, with the metal it refines into. That one declaration gives it its basic refining.
 3. **No recipe makes a mineral.** Only ores give them, so refining can never turn metal back into ore and loop.
 4. **Ores may drop something mined as it is** only if it holds no metal to refine: sand, coal, scrap, graphite,
-   aetherite.
+   aetherite, fluorite.
 
 | Metal | Mineral | Basic refining (2 minerals into) |
 |---|---|---|

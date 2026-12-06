@@ -9,6 +9,7 @@ import mindustry.world.*;
 import mindustry.world.blocks.production.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.fluorine.Fluorine.*;
 import static eclipse.content.materials.acids.Acids.*;
 import static eclipse.content.materials.chromium.Chromium.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
@@ -21,10 +22,12 @@ public class MineralSeparator extends Machine{
 
     public MineralSeparator(){
         name = "Mineral Separator";
-        description = "Leaches molten slag with sulfuric acid and separates the vanadium and chromium it carries, as real steel slag does. Works on any map with slag.";
+        description = "Leaches molten slag with sulfuric acid and separates the vanadium, chromium and fluorite it carries, as real steel slag does. Works on any map with slag.";
         kind = Kind.chemical;
         wiki = """
             Leaches molten slag with sulfuric acid and separates the vanadium and chromium steel slag really carries. Feed it slag from a vanilla melter or separator. Nickel, cobalt, molybdenum and tungsten come from ores, or from crushed and washed scrap.
+
+            It also recovers [accent]fluorite[], the flux steel slag carries: fluorine chemistry on maps without fluorite veins.
             """;
     }
 
@@ -37,7 +40,7 @@ public class MineralSeparator extends Machine{
             craftTime = 40f;
             itemCapacity = 20;
             liquidCapacity = 30f;
-            results = with(vanadium, 3, chromium, 2);
+            results = with(vanadium, 3, chromium, 2, fluorite, 1);
             consumeLiquids(LiquidStack.with(Liquids.slag, 4f / 60f, sulfuricAcid, 2f / 60f));
             consumePower(1.1f);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(Liquids.slag, 3f), new DrawDefault(), new DrawRegion("-rotator", 4f, true));

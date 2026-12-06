@@ -15,7 +15,7 @@ related: eclipse-stamp-mill, eclipse-chalcocite, eclipse-flotation-cell, eclipse
 - Platinum ores: [accent]native platinum[], [accent]isoferroplatinum[], [accent]cooperite[]
 - Gold ore: [accent]gold-bearing quartz[]; bauxite ore: [accent]bauxite[] into alumina, then aluminium
 
-Only sand, coal, scrap, graphite and aetherite are mined as they are: there is no metal in them to refine.
+Only sand, coal, scrap, graphite, aetherite and fluorite are mined as they are: there is no metal in them to refine.
 
 [accent]Where the ECLIPSE ores are.[] New ore veins are added to newly generated sectors, and to premade custom-game maps when they load. Common ores (nickel, molybdenum, chromium) can appear near your core; rarer ones only further out: cobalt, then tungsten, then platinum, and aetherite farthest of all. Tungsten and aetherite need stronger drills.
 

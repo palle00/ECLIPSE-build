@@ -11,6 +11,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.fluorine.Fluorine.*;
 import static eclipse.content.materials.rareearths.RareEarths.*;
 import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.acids.Acids.*;
@@ -46,6 +47,8 @@ public class Electrolyzer extends Machine{
             !warn Electrodes wear out|Chlor-alkali eats its titanium anode (one titanium plate per 40 crafts) and electrowinning its lead anode (one lead plate per 40 crafts). Feed plates in with the rest, or those recipes stop.
 
             !warn Each liquid leaves from its own side|Recipes with several liquid outputs send each out of a fixed side, relative to the way the machine faces. Coloured arrows show them while you place it, and the Build examples tab shows every recipe with its pipes on the right sides.
+
+            [accent]Fluorine[] (tier III): hydrogen fluoride split into fluorine (left) and hydrogen (right). [accent]Cryolite[] in the Electrolyzer makes its aluminium 1.5x as fast, one every 20 crafts.
             """;
     }
 
@@ -69,7 +72,9 @@ public class Electrolyzer extends Machine{
                 .liquidsOut(liquidSodium, 2f / 60f, chlorine, 3f / 60f).sides(1, 3);
             recipe(3, 90f, ItemStack.empty, with(magnesium, 1)).liquidsIn(brine, 6f / 60f, hydrochloricAcid, 2f / 60f)
                 .liquidsOut(chlorine, 2f / 60f).vented();
-            recipe(3, 60f, with(alumina, 2, petroleumCoke, 1), with(hotAluminium, 1)).liquidsOut(carbonDioxide, 1f / 60f).vented();
+            recipe(3, 60f, with(alumina, 2, petroleumCoke, 1), with(hotAluminium, 1)).liquidsOut(carbonDioxide, 1f / 60f).vented().filter(cryolite, 20, 1.5f);
+            //2HF -> F2 + H2
+            recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(hydrogenFluoride, 6f / 60f).liquidsOut(fluorine, 3f / 60f, Liquids.hydrogen, 3f / 60f).sides(1, 3);
             //molten-salt electrolysis on a carbon anode, as aluminium
             recipe(3, 90f, with(neodymiumOxide, 2, petroleumCoke, 1), with(neodymium, 2)).liquidsOut(carbonDioxide, 3f / 90f).vented();
             //NiSO4 / CoSO4 + H2O -> metal + H2SO4 + 1/2 O2, as copper. Ores used to be leached here in one step (until 1.2);

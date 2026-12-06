@@ -11,6 +11,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.fluorine.Fluorine.*;
 import static eclipse.content.materials.catalysts.SpentCatalysts.*;
 import static eclipse.content.materials.ironoxide.IronOxide.*;
 import static eclipse.content.materials.airgases.AirGases.*;
@@ -47,6 +48,8 @@ public class PressureReactor extends Machine{
             [accent]Advanced Refining[] (tier IV, 80% pressure): pressure leaching gets 3 metal per mined ore out of every metal mineral. The base-metal minerals leave as the same solutions the Acid Leaching Vat makes, half as much again, and go on to the same refining step (the Electrolyzer for copper, nickel, cobalt and chromium; the Crystallizer for lead, tungsten and molybdenum); bauxite gives alumina; the platinum ores and gold-bearing quartz give the acids the precious-metal chain refines. The most metal per ore there is, for the most power.
 
             !tip Spent catalysts|A worn-out catalyst stays in the reactor as a spent catalyst (up to its item capacity; more is thrown away). Take it out with an unloader and regenerate it in the Blast Furnace, or recycle it.
+
+            [accent]PTFE[] (tier III, 60% pressure): ethylene fluorinated with fluorine; the hydrogen leaves as hydrogen fluoride, for the Electrolyzer to split again.
             """;
     }
 
@@ -81,6 +84,8 @@ public class PressureReactor extends Machine{
                 .liquidsOut(reformate, 4f / 60f, Liquids.hydrogen, 6f / 60f).sides(1, 3).catalyst(platinum, 30, spentPlatinum).poisoned(naphtha).named(naphtha);
             recipe(3, 60f, ItemStack.empty, with(polyethylene, 1)).liquidsIn(ethylene, 5f / 60f).catalyst(polymerCatalyst, 12, spentPolymerCatalyst);
             recipe(3, 60f, ItemStack.empty, with(pvc, 2)).liquidsIn(vinylChloride, 6f / 60f).catalyst(polymerCatalyst, 12, spentPolymerCatalyst);
+            //C2H4 + 4F2 -> C2F4 + 4HF, polymerized in the same vessel; the hydrogen fluoride goes back to the Electrolyzer
+            recipe(3, 60f, ItemStack.empty, with(ptfe, 1)).liquidsIn(ethylene, 3f / 60f, fluorine, 12f / 60f).liquidsOut(hydrogenFluoride, 12f / 60f).pressure(0.6f);
             recipe(3, 60f, with(sulfur, 1), with(syntheticRubber, 2)).liquidsIn(ethylene, 3f / 60f, propylene, 3f / 60f).catalyst(polymerCatalyst, 12, spentPolymerCatalyst);
             //advanced refining: pressure leaching gets 3 metal per ore out of every metal mineral
             recipe(4, 90f, with(chalcocite, 4), with(sulfur, 6)).liquidsIn(sulfuricAcid, 36f / 90f, oxygen, 18f / 90f)

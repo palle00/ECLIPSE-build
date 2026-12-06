@@ -10,6 +10,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.fluorine.Fluorine.*;
 import static eclipse.content.materials.rareearths.RareEarths.*;
 import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.airgases.AirGases.*;
@@ -45,6 +46,8 @@ public class ElectricFurnace extends Machine{
             The power-only furnace: the platinum metals' insoluble residue fused with sodium hydroxide into a residue solution (tier III), induction melting of aluminium, nickel and cobalt into AlNiCo magnets (tier III; with iron oxide reduced by graphite, real alnico's iron, 3 magnets instead of 2), sintering of tungsten and graphite in a cobalt binder into cemented tungsten carbide (tier III), silicon from sand and graphite in the arc, the real way (tier II; carbon dioxide out, vented when not piped), graphite from petroleum coke (tier III), secondary aluminium remelted from scrap (tier III; aluminium on any map), titanium smelted out of red mud (tier III), and the electric arc under argon that bonds surge alloy into superalloy (tier V, 7680 power/s). [accent]Ore refining[]: the oxide minerals (ilmenite, monazite, beryl, chromite, wolframite) reduced with graphite into their metal, 1.5 per ore (tier II); thorium nitrate calcined and reduced, and tungsten and molybdenum trioxide reduced with hydrogen (the water leaves as steam), the last steps of their leaching routes (tier III). Carbide and surge superalloy come out hot: a Vacuum Freezer cools them. Built with heating coils.
 
             !next What comes next|Its metals come out hot: cool them in a Vacuum Freezer before use.
+
+            [accent]Hydrogen fluoride[] (tier II): fluorite roasted with sulfuric acid gives hydrogen fluoride and gypsum.
             """;
     }
 
@@ -57,6 +60,8 @@ public class ElectricFurnace extends Machine{
             health = 700;
             itemCapacity = 20;
             recipe(3, 60f, with(aluminium, 1, nickel, 1, cobalt, 1), with(alnicoMagnet, 2));
+            //CaF2 + H2SO4 -> CaSO4 + 2HF, roasted
+            recipe(2, 60f, with(fluorite, 1), with(gypsum, 1)).liquidsIn(sulfuricAcid, 3f / 60f).liquidsOut(hydrogenFluoride, 6f / 60f);
             recipe(3, 90f, with(insolubleResidue, 2), ItemStack.empty).liquidsIn(sodiumHydroxide, 4f / 90f).liquidsOut(residueSolution, 6f / 90f);
             recipe(3, 60f, with(aluminium, 1, nickel, 1, cobalt, 1, ironOxide, 1, Items.graphite, 1), with(alnicoMagnet, 3)).named(ironOxide);
             //Nd2Fe14B, mostly iron: the oxide is reduced by the coke in the melt
