@@ -130,9 +130,9 @@ public class MenuBackdrop extends Element{
         if(!introStarted){
             introStarted = true;
             if(EclipseSettings.menuBackdrop.on() && EclipseSettings.menuIntro.on() && state.isMenu()){
-                //after the ECLIPSE loading screen the moon is already almost over the sun: go on from there
+                //after the ECLIPSE loading screen the ring has formed: go on from there
                 fromLoading = EclipseLoading.drawn;
-                intro = fromLoading ? 60f : 0f;
+                intro = fromLoading ? 78f : 0f;
             }
         }
         if(intro >= 0f){
