@@ -10,6 +10,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.propellants.Propellants.*;
 import static eclipse.content.materials.silicones.Silicones.*;
 import static eclipse.content.materials.phosphorus.Phosphorus.*;
 import static eclipse.content.materials.fluorine.Fluorine.*;
@@ -53,6 +54,8 @@ public class ChemicalReactorDefinition extends Machine{
             [accent]Phosphorus chemistry[] (tier III): triple superphosphate (phosphate rock and phosphoric acid: 4 fertilizer), phosphoric acid from biomass ash with sulfuric acid (on any map), and pyratite from red phosphorus and coal.
 
             [accent]Methyl chloride[] (methanol and hydrochloric acid; water out of the right) and [accent]silicone oil[] from silicone (tier III; the oil tier II).
+
+            [accent]Sodium hypochlorite[] (chlorine in sodium hydroxide) and [accent]hydrazine[] (sodium hypochlorite and ammonia), both with brine out of the right (tier III).
             """;
     }
 
@@ -75,6 +78,10 @@ public class ChemicalReactorDefinition extends Machine{
             //the phosphate in biomass ash, leached: phosphorus on any map
             recipe(3, 90f, with(biomass, 3), ItemStack.empty).liquidsIn(sulfuricAcid, 3f / 90f).liquidsOut(phosphoricAcid, 3f / 90f).named(biomass);
             recipe(3, 60f, with(phosphorus, 1, Items.coal, 1), with(Items.pyratite, 3)).named(phosphorus);
+            //Cl2 + 2NaOH -> NaOCl + NaCl + H2O
+            recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(chlorine, 3f / 60f, sodiumHydroxide, 6f / 60f).liquidsOut(sodiumHypochlorite, 3f / 60f, brine, 3f / 60f).sides(1, 3);
+            //Olin Raschig: NaOCl + 2NH3 -> N2H4 + NaCl + H2O
+            recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(sodiumHypochlorite, 3f / 60f, ammonia, 6f / 60f).liquidsOut(hydrazine, 3f / 60f, brine, 3f / 60f).sides(1, 3);
             //CH3OH + HCl -> CH3Cl + H2O
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(methanol, 3f / 60f, hydrochloricAcid, 3f / 60f).liquidsOut(methylChloride, 3f / 60f, Liquids.water, 3f / 60f).sides(1, 3);
             recipe(2, 60f, with(silicone, 1), ItemStack.empty).liquidsOut(siliconeOil, 6f / 60f);

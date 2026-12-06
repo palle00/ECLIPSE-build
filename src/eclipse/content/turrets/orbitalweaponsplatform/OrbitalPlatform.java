@@ -5,6 +5,7 @@ import arc.graphics.*;
 import arc.graphics.g2d.*;
 import arc.math.*;
 import arc.math.geom.*;
+import arc.struct.*;
 import arc.util.*;
 import arc.util.io.*;
 import eclipse.setup.*;
@@ -12,6 +13,7 @@ import mindustry.entities.*;
 import mindustry.gen.*;
 import mindustry.graphics.*;
 import mindustry.logic.*;
+import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.meta.*;
 
@@ -22,12 +24,25 @@ import static mindustry.Vars.*;
  * It charges for a long time on power, then spends its strike charge (items) and calls down one strike:
  * a visible warning at the target, and after a few seconds heavy damage to enemy units and buildings in a large radius.
  * Bounded on purpose: one strike per charge, long charge time, items per strike, fixed range.
+ * Propellant piped in speeds the charge up: the fastest set it holds is burned while it charges; without any it charges
+ * at {@link #noPropellantSpeed}.
  */
 public class OrbitalPlatform extends Block{
     public float range = 150f * tilesize, chargeTime = 60f * 120f, strikeDelay = 180f, strikeRadius = 10f * tilesize, strikeDamage = 3000f;
     public Color color = EclipsePal.heatGlow;
     static final Color chargeGlow = Color.valueOf("8ae4ff");
     public TextureRegion dishRegion, glowRegion;
+    /** Liquids burned together while charging and the charge speed they give, fastest first. */
+    public Seq<Propellant> propellants = new Seq<>();
+    public float noPropellantSpeed = 0.5f;
+
+    /** Liquids per tick at full charge speed, and the speed. */
+    public record Propellant(float speed, LiquidStack[] liquids){}
+
+    /** Whether some propellant burns this liquid. */
+    public boolean burns(Liquid liquid){
+        return propellants.contains(p -> Structs.contains(p.liquids, s -> s.liquid == liquid));
+    }
 
     public static final Effect warning = new Effect(40f, 2000f, e -> {
         Draw.color(Color.scarlet, e.fout());
@@ -53,6 +68,8 @@ public class OrbitalPlatform extends Block{
         hasPower = true;
         hasItems = true;
         itemCapacity = 100;
+        hasLiquids = true;
+        liquidCapacity = 60f;
         group = BlockGroup.turrets;
         config(Integer.class, (OrbitalBuild b, Integer v) -> b.target = v);
         //copies (schematics, copy/paste) carry the target relative to the platform
@@ -91,6 +108,19 @@ public class OrbitalPlatform extends Block{
         public int target = -1;
         public float charge, aim = 90f, strikeTimer = -1f, strikeX, strikeY;
 
+        /** The fastest propellant there is enough of for this tick, or null. */
+        public @Nullable Propellant propellant(){
+            for(Propellant p : propellants){
+                if(!Structs.contains(p.liquids, s -> liquids.get(s.liquid) < Math.max(s.amount * delta(), 0.001f))) return p;
+            }
+            return null;
+        }
+
+        @Override
+        public boolean acceptLiquid(Building source, Liquid liquid){
+            return burns(liquid) && liquids.get(liquid) < liquidCapacity;
+        }
+
         public boolean validTarget(){
             if(target < 0) return false;
             Tile t = world.tile(target);
@@ -124,7 +154,9 @@ public class OrbitalPlatform extends Block{
                 return;
             }
             if(!validTarget() || efficiency <= 0f) return;
-            charge += delta() * efficiency;
+            Propellant p = propellant();
+            charge += delta() * efficiency * (p == null ? noPropellantSpeed : p.speed);
+            if(p != null) for(LiquidStack s : p.liquids) liquids.remove(s.liquid, s.amount * delta() * efficiency);
             if(charge >= chargeTime){
                 charge = 0f;
                 consume();

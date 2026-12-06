@@ -10,6 +10,10 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.petrochemicals.Petrochemicals.*;
+import static eclipse.content.materials.airgases.AirGases.*;
+import static eclipse.content.materials.nitrogenchemistry.NitrogenChemistry.*;
+import static eclipse.content.materials.propellants.Propellants.*;
 import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.aluminium.Aluminium.*;
 import static eclipse.content.materials.electronics.Electronics.*;
@@ -32,6 +36,8 @@ public class VacuumFreezer extends Machine{
             Midgame and later metals leave their furnace hot and can't be used until they are cooled. The vacuum freezer quenches them in a vacuum chamber with cryofluid, which it uses up. With nothing selected it cools whatever hot material arrives, so one freezer can take a mixed belt; select one to cool only that. Titanium, silicon, metaglass and reinforced glass need tier II power (120/s); superalloy, tungsten carbide and aluminium tier III (480/s); surge superalloy tier V. Vanilla machines' titanium, silicon and metaglass are never hot.
 
             !tip One freezer, many furnaces|It cools 2 hot superalloy per second, as much as three Blast Furnaces make. With nothing selected it takes a mixed belt of hot metals.
+
+            [accent]Dinitrogen tetroxide[] (nitrogen dioxide cooled with cryofluid) and [accent]oxyliquit[] (petroleum coke soaked in oxygen condensed with liquid nitrogen) (tier III).
             """;
     }
 
@@ -51,6 +57,9 @@ public class VacuumFreezer extends Machine{
             recipe(5, 60f, with(hotSurgeSuperalloy, 1), with(surgeSuperalloy, 1)).liquidsIn(Liquids.cryofluid, 6f / 60f);
             //tier II: the ECLIPSE routes to vanilla materials
             recipe(2, 30f, with(hotTitanium, 2), with(Items.titanium, 2)).liquidsIn(Liquids.cryofluid, 1f / 60f);
+            //2NO2 -> N2O4 when cooled
+            recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(nitrogenDioxide, 6f / 60f, Liquids.cryofluid, 1f / 60f).liquidsOut(dinitrogenTetroxide, 3f / 60f);
+            recipe(3, 60f, with(petroleumCoke, 2), with(oxyliquit, 2)).liquidsIn(oxygen, 6f / 60f, liquidNitrogen, 2f / 60f);
             recipe(2, 30f, with(hotSilicon, 4), with(Items.silicon, 4)).liquidsIn(Liquids.cryofluid, 1f / 60f);
             recipe(2, 30f, with(hotMetaglass, 3), with(Items.metaglass, 3)).liquidsIn(Liquids.cryofluid, 1f / 60f);
             recipe(2, 30f, with(hotReinforcedGlass, 1), with(reinforcedGlass, 1)).liquidsIn(Liquids.cryofluid, 1f / 60f);

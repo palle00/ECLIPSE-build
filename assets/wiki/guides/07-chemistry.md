@@ -21,4 +21,6 @@ The chemical industry starts with water. The [accent]Water Treatment Plant[] mak
 
 [accent]Silicones:[] methyl chloride (Chemical Reactor, from methanol and hydrochloric acid) and silicon make [accent]silicone[] in the Pressure Reactor, giving the hydrochloric acid back. Silicone builds the [accent]Self-Sealing Conduit[] (never spills at an open end, heals itself) and thins into [accent]silicone oil[], a coolant better than water that needs no cryofluid mixer, and a lubricant for sealed bearings.
 
+[accent]Propellants:[] hydrogen peroxide (Pressure Reactor, over palladium), and hydrazine (Chemical Reactor, from ammonia and sodium hypochlorite) with dinitrogen tetroxide (nitrogen dioxide cooled in the Vacuum Freezer) speed up the Orbital Weapons Platform. The Vacuum Freezer also makes [accent]oxyliquit[], coke soaked in oxygen, for Bombard and Ripple shells.
+
 [accent]When a machine stops:[] select it. Its status bar says why, for example which output has nowhere to go, which input is missing, or that it needs heat or a catalyst. While placing a machine, coloured arrows show which liquid leaves which side.

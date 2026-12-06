@@ -12,6 +12,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.propellants.Propellants.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.nitrogenchemistry.NitrogenChemistry.*;
 import static eclipse.content.materials.superalloy.Superalloy.*;
@@ -28,6 +29,8 @@ public class BombardDefinition extends BlockDefinition{
         wiki = """
             Long-range siege artillery. It outranges Ripple and even Foreshadow, so it can shell enemy bases and spawn points from deep inside your own defences, and its shells do extra damage to buildings. The price is a 15-block blind spot: anything that gets close is safe from it, so always cover it with shorter-range turrets and walls.
             Shells take about three seconds to land and the landing spot is marked, so fast units can get out of the way. Use it on slow, heavy columns and on buildings, and pair it with Etching (Acid Mortar, sulfur shells) for armoured targets.
+
+            [accent]Oxyliquit[] shells: between ammonium nitrate and blast compound.
             """;
     }
 
@@ -57,6 +60,7 @@ public class BombardDefinition extends BlockDefinition{
             ammo(
                 Items.graphite, siegeShell(450f, 48f, Color.valueOf("bfbfd6"), Color.valueOf("7d7d93")),
                 ammoniumNitrate, siegeShell(670f, 60f, Color.valueOf("f2efe4"), Color.valueOf("b9b49c")),
+                oxyliquit, siegeShell(860f, 72f, Color.valueOf("c8e0ff"), Color.valueOf("4a5a78")),
                 Items.blastCompound, blasted(siegeShell(1050f, 76f, Color.valueOf("ff795e"), Color.valueOf("c4533d")))
             );
             ammoUseEffect = Fx.casing3;

@@ -27,6 +27,6 @@ related: eclipse-acid-mortar, eclipse-heat-lance, eclipse-minelayer, eclipse-jam
 
 [accent]Units:[] two new lines built in the vanilla factories and reconstructors: tanks (Reaper, Bulwark, Rampart, Annihilator, Colossus) and strike aircraft (Wraith, Interceptor, Valkyrie, Tempest, Leviathan). The Electronic Warfare Drone slows enemy turrets.
 
-[accent]Endgame:[] the [accent]Titan Manufacturing Complex[] builds one Dreadnought per team, and the [accent]Orbital Weapons Platform[] calls down a strike anywhere within 150 blocks.
+[accent]Endgame:[] the [accent]Titan Manufacturing Complex[] builds one Dreadnought per team, and the [accent]Orbital Weapons Platform[] calls down a strike anywhere within 150 blocks. Pipe propellant into it to charge faster: reformate and oxygen (two minutes), hydrogen peroxide, or hydrazine with dinitrogen tetroxide (80 seconds); without any it charges at half speed.
 
 [accent]Turret statistics:[] select any turret, vanilla or ECLIPSE, to see its DPS (last 5 seconds), enemies killed and damage done since the map was loaded.

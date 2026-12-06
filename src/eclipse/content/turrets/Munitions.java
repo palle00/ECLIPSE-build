@@ -10,6 +10,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.blocks.defense.turrets.*;
 
+import static eclipse.content.materials.propellants.Propellants.*;
 import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.lead.Lead.*;
 import static eclipse.content.materials.ironoxide.IronOxide.*;
@@ -116,6 +117,19 @@ public class Munitions{
             width = 12f;
             height = 14f;
             lifetime = 80f;
+        }});
+
+        //oxyliquit: a wide blast, no status
+        ((ItemTurret)Blocks.ripple).ammoTypes.put(oxyliquit, new ArtilleryBulletType(3f, 30){{
+            splashDamage = 58f;
+            splashDamageRadius = 34f;
+            ammoMultiplier = 3f;
+            width = 12f;
+            height = 14f;
+            lifetime = 80f;
+            frontColor = Color.valueOf("c8e0ff");
+            backColor = Color.valueOf("4a5a78");
+            hitEffect = Fx.blastExplosion;
         }});
 
         emp((ItemTurret)Blocks.hail, new ArtilleryBulletType(3f, 10){{
