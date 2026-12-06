@@ -11,6 +11,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.syngas.Syngas.*;
 import static eclipse.content.materials.propellants.Propellants.*;
 import static eclipse.content.materials.silicones.Silicones.*;
 import static eclipse.content.materials.fluorine.Fluorine.*;
@@ -90,6 +91,8 @@ public class PressureReactor extends Machine{
                 .liquidsOut(reformate, 4f / 60f, Liquids.hydrogen, 6f / 60f).sides(1, 3).catalyst(platinum, 30, spentPlatinum).poisoned(naphtha).named(naphtha);
             recipe(3, 60f, ItemStack.empty, with(polyethylene, 1)).liquidsIn(ethylene, 5f / 60f).catalyst(polymerCatalyst, 12, spentPolymerCatalyst);
             recipe(3, 60f, ItemStack.empty, with(pvc, 2)).liquidsIn(vinylChloride, 6f / 60f).catalyst(polymerCatalyst, 12, spentPolymerCatalyst);
+            //CO + 2H2 -> CH3OH, from the Plasma Torch's syngas
+            recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(syngas, 9f / 60f).liquidsOut(methanol, 3f / 60f).pressure(0.6f).named(syngas);
             //H2 + O2 -> H2O2 over palladium (the anthraquinone process, in one step)
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(Liquids.hydrogen, 3f / 60f, oxygen, 3f / 60f).liquidsOut(hydrogenPeroxide, 3f / 60f).catalyst(palladium, 60);
             //the direct process: Si + 2CH3Cl -> (CH3)2SiCl2 over copper, hydrolysed into silicone and hydrochloric acid in the same vessel

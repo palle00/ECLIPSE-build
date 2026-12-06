@@ -23,4 +23,6 @@ The chemical industry starts with water. The [accent]Water Treatment Plant[] mak
 
 [accent]Propellants:[] hydrogen peroxide (Pressure Reactor, over palladium), and hydrazine (Chemical Reactor, from ammonia and sodium hypochlorite) with dinitrogen tetroxide (nitrogen dioxide cooled in the Vacuum Freezer) speed up the Orbital Weapons Platform. The Vacuum Freezer also makes [accent]oxyliquit[], coke soaked in oxygen, for Bombard and Ripple shells.
 
+[accent]Plasma Torch:[] the last resort for waste. It breaks any waste or spent catalyst down into slag (for the Mineral Separator) and syngas (methanol in the Pressure Reactor), at tier IV power. It never resets the zero-discharge milestone.
+
 [accent]When a machine stops:[] select it. Its status bar says why, for example which output has nowhere to go, which input is missing, or that it needs heat or a catalyst. While placing a machine, coloured arrows show which liquid leaves which side.

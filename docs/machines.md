@@ -96,7 +96,8 @@ the Stamp Mill, the first machine of a game, does either: it is also free, so a 
 
 Recipes can also come from a registry: `generate = self -> {...}` runs when the block initializes, after every mod has
 loaded its content. The Stamp Mill and Ore Crusher make one recipe per declared mineral this way (see
-[Ores and minerals](ores-and-minerals.md)), so a new ore, from ECLIPSE or another mod, needs no recipe written there.
+[Ores and minerals](ores-and-minerals.md)), so a new ore, from ECLIPSE or another mod, needs no recipe written there. The Plasma Torch makes one per
+waste and spent catalyst marked with `Chemistry.markWaste`, the same way.
 
 ## Kinds of work
 
