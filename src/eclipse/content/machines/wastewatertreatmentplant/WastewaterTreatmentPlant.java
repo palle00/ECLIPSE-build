@@ -10,6 +10,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.biochemistry.Biochemistry.*;
 import static eclipse.content.materials.copper.Copper.*;
 import static eclipse.content.materials.oreprocessing.OreProcessing.*;
 import static eclipse.content.materials.water.Water.*;
@@ -27,6 +28,8 @@ public class WastewaterTreatmentPlant extends Machine{
             Settles wastewater into purified water and industrial sludge. Put one after scrubbers and the methanol route.
 
             !tip Activated carbon|With activated carbon in it the plant runs 1.5x as fast, using one every 20 crafts.
+
+            With [accent]chitosan[] in it, it treats twice the wastewater per batch, one chitosan each.
             """;
     }
 
@@ -42,6 +45,8 @@ public class WastewaterTreatmentPlant extends Machine{
             autoSelect = true;
             recipe(1, 120f, ItemStack.empty, with(industrialSludge, 1)).liquidsIn(wastewater, 8f / 60f).liquidsOut(purifiedWater, 6f / 60f)
                 .filter(activatedCarbon, 20, 1.5f);
+            //chitosan clumps the dirt: twice the water per batch
+            recipe(1, 120f, with(chitosan, 1), with(industrialSludge, 2)).liquidsIn(wastewater, 16f / 60f).liquidsOut(purifiedWater, 12f / 60f).named(chitosan);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(wastewater, 3f), new DrawDefault());
         }};
     }

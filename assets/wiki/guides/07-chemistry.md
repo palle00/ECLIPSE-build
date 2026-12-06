@@ -25,4 +25,6 @@ The chemical industry starts with water. The [accent]Water Treatment Plant[] mak
 
 [accent]Plasma Torch:[] the last resort for waste. It breaks any waste or spent catalyst down into slag (for the Mineral Separator) and syngas (methanol in the Pressure Reactor), at tier IV power. It never resets the zero-discharge milestone.
 
+[accent]Biochemistry:[] the Biochemical Fermenter's enzyme wears out into spent enzyme (fertilizer in the Chemical Reactor). Swarm units killed within 60 blocks of your core leave [accent]chitin[] in it: fertilizer, or chitosan, which lets the Wastewater Treatment Plant treat twice as much per batch.
+
 [accent]When a machine stops:[] select it. Its status bar says why, for example which output has nowhere to go, which input is missing, or that it needs heat or a catalyst. While placing a machine, coloured arrows show which liquid leaves which side.

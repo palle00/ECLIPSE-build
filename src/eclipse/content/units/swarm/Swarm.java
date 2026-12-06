@@ -1,5 +1,6 @@
 package eclipse.content.units.swarm;
 
+import arc.*;
 import arc.func.*;
 import arc.graphics.*;
 import arc.graphics.g2d.*;
@@ -10,10 +11,13 @@ import eclipse.defs.*;
 import mindustry.content.*;
 import mindustry.entities.abilities.*;
 import mindustry.entities.bullet.*;
+import mindustry.game.EventType.*;
 import mindustry.gen.*;
 import mindustry.graphics.*;
 import mindustry.type.*;
 
+import static eclipse.content.materials.biochemistry.Biochemistry.*;
+import static mindustry.Vars.*;
 import static eclipse.content.units.UnitParts.*;
 
 /**
@@ -64,8 +68,26 @@ public class Swarm extends UnitLine{
         text("incubating", "Incubating", "A freshly laid egg: it cannot move or attack and takes double damage until it hatches.", "");
     }
 
+    /** Every Swarm unit. */
+    public static UnitType[] all(){
+        return new UnitType[]{mite, wasp, spitter, brood, behemoth, scrabba};
+    }
+
+    /** Chitin a dead Swarm unit leaves: about one per 8 units of size. */
+    static int chitinOf(Unit unit){
+        return Math.max(1, Mathf.round(unit.hitSize / 8f));
+    }
+
     @Override
     public void create(){
+        //a Swarm unit killed near a core: its shell plates are gathered into the closest enemy core within 60 blocks
+        Events.on(UnitDestroyEvent.class, e -> {
+            if(net.client() || !Structs.contains(all(), e.unit.type)) return;
+            Building core = state.teams.closestEnemyCore(e.unit.x, e.unit.y, e.unit.team);
+            if(core == null || !core.within(e.unit, 60f * tilesize)) return;
+            int add = Math.min(chitinOf(e.unit), core.getMaximumAccepted(chitin) - core.items.get(chitin));
+            if(add > 0) core.items.add(chitin, add);
+        });
         exoskeleton = new StatusEffect("exoskeleton"){{
             color = Color.valueOf("d8c48a");
             healthMultiplier = 1.25f; //damage taken / 1.25: 20% less

@@ -10,6 +10,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.biochemistry.Biochemistry.*;
 import static eclipse.content.materials.biology.Biology.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.petrochemicals.Petrochemicals.*;
@@ -26,6 +27,8 @@ public class BiochemicalFermenter extends Machine{
         kind = Kind.bio;
         wiki = """
             Ferments biomass into biofuel (left) and carbon dioxide (right). Twice as fast with enzyme extract.
+
+            A worn-out enzyme stays in the fermenter as [accent]spent enzyme[], for an unloader or a Catalyst Bank: fertilizer in the Chemical Reactor.
             """;
     }
 
@@ -41,6 +44,7 @@ public class BiochemicalFermenter extends Machine{
             itemCapacity = 10;
             craftTime = 90f;
             catalyst = enzymeExtract;
+            spentCatalyst = spentEnzyme;
             catalystOptional = true;
             catalystBoost = 2f;
             craftsPerCatalyst = 20;
