@@ -51,6 +51,8 @@ public class LatticeDrill extends Block{
     public float basePower = 3f, powerPerTile = 0.05f;
     /** Coolant used while boosting (per tick), and how much boost one point of the coolant's heat capacity gives. */
     public float boostUse = 0.2f, boostPerHeatCapacity = 1.5f;
+    /** Drilling fluids: liquids that aren't coolants but boost it by a set amount. */
+    public ObjectFloatMap<Liquid> fluids = new ObjectFloatMap<>();
     public int tilesPerHead = 70, maxHeads = 3;
     public TextureRegion nodeRegion, headRegion, coreRegion;
 
@@ -70,7 +72,7 @@ public class LatticeDrill extends Block{
         ambientSound = Sounds.loopDrill;
         ambientSoundVolume = 0.08f;
         consumePowerDynamic((LatticeBuild b) -> basePower + b.covered.size * powerPerTile);
-        consume(new ConsumeLiquidFilter(LatticeDrill::coolant, boostUse)).boost();
+        consume(new ConsumeLiquidFilter(this::takes, boostUse)).boost();
     }
 
     /** Claims belong to the world they were made in. Call from the mod constructor. */
@@ -83,8 +85,14 @@ public class LatticeDrill extends Block{
         return l.coolant && !l.gas && !(l instanceof CorrosiveLiquid) && l.temperature <= 0.5f;
     }
 
+    /** A coolant or one of its drilling fluids. */
+    public boolean takes(Liquid l){
+        return coolant(l) || fluids.containsKey(l);
+    }
+
     /** Speed multiplier when fully boosted with this liquid. */
     public float boostFor(@Nullable Liquid l){
+        if(l != null && fluids.containsKey(l)) return fluids.get(l, 1f);
         return l == null || !coolant(l) ? 1f : 1f + l.heatCapacity * boostPerHeatCapacity;
     }
 
@@ -104,7 +112,7 @@ public class LatticeDrill extends Block{
         stats.add(latticeStat, Core.bundle.format("stat.eclipse-lattice-value", maxTiles, Strings.autoFixed(growPerSecond, 1), Strings.autoFixed(powerPerTile * 60f, 1)));
         StringBuilder boosts = new StringBuilder();
         for(Liquid l : content.liquids()){
-            if(!coolant(l) || l.isHidden()) continue;
+            if(!takes(l) || l.isHidden()) continue;
             if(boosts.length() > 0) boosts.append(", ");
             boosts.append(l.localizedName).append(" ").append(Strings.autoFixed(boostFor(l), 2)).append("x");
         }

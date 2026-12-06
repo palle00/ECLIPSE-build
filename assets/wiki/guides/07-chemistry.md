@@ -27,4 +27,6 @@ The chemical industry starts with water. The [accent]Water Treatment Plant[] mak
 
 [accent]Biochemistry:[] the Biochemical Fermenter's enzyme wears out into spent enzyme (fertilizer in the Chemical Reactor). Swarm units killed within 60 blocks of your core leave [accent]chitin[] in it: fertilizer, or chitosan, which lets the Wastewater Treatment Plant treat twice as much per batch.
 
+[accent]Bromine:[] chlorine bubbled through brine in the Chemical Reactor gives bromine; with more brine it becomes [accent]drilling fluid[], the Lattice Drill's strongest boost (3x).
+
 [accent]When a machine stops:[] select it. Its status bar says why, for example which output has nowhere to go, which input is missing, or that it needs heat or a catalyst. While placing a machine, coloured arrows show which liquid leaves which side.

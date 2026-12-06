@@ -10,6 +10,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.bromine.Bromine.*;
 import static eclipse.content.materials.biochemistry.Biochemistry.*;
 import static eclipse.content.materials.propellants.Propellants.*;
 import static eclipse.content.materials.silicones.Silicones.*;
@@ -59,6 +60,8 @@ public class ChemicalReactorDefinition extends Machine{
             [accent]Sodium hypochlorite[] (chlorine in sodium hydroxide) and [accent]hydrazine[] (sodium hypochlorite and ammonia), both with brine out of the right (tier III).
 
             [accent]Biochemistry[] (tier II): fertilizer from spent enzyme, or from chitin with sulfuric acid, and chitosan from chitin with sodium hydroxide.
+
+            [accent]Bromine[] (chlorine through brine) and [accent]drilling fluid[] (bromine in brine) (tier II).
             """;
     }
 
@@ -93,6 +96,9 @@ public class ChemicalReactorDefinition extends Machine{
             recipe(2, 60f, with(chitin, 2), with(fertilizer, 2)).liquidsIn(sulfuricAcid, 2f / 60f).named(chitin);
             //deacetylation in hot sodium hydroxide
             recipe(2, 60f, with(chitin, 2), with(chitosan, 1)).liquidsIn(sodiumHydroxide, 3f / 60f);
+            //Cl2 + 2Br- -> Br2 + 2Cl-: the bromide is a trace in brine, so it takes a lot of brine
+            recipe(2, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(brine, 6f / 60f, chlorine, 1f / 60f).liquidsOut(bromine, 1f / 60f);
+            recipe(2, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(bromine, 2f / 60f, brine, 4f / 60f).liquidsOut(drillingFluid, 6f / 60f);
             //Merseburg: CaSO4 + 2NH3 + CO2 + H2O -> (NH4)2SO4 + CaCO3
             recipe(3, 60f, with(gypsum, 1), with(fertilizer, 2)).liquidsIn(ammonia, 6f / 60f, carbonDioxide, 3f / 60f).named(gypsum);
             //Al(OH)3 + 6HF + 3NaOH -> Na3AlF6 + 6H2O
