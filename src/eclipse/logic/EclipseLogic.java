@@ -6,6 +6,8 @@ import arc.struct.*;
 import arc.util.*;
 import eclipse.content.augments.*;
 import eclipse.content.augments.AugmentationCoupler.*;
+import eclipse.content.logistics.liquidanalyzer.*;
+import eclipse.content.logistics.liquidanalyzer.LiquidAnalyzer.*;
 import eclipse.content.machines.*;
 import eclipse.content.machines.RecipeCrafter.*;
 import eclipse.content.machines.combinedcycleturbine.*;
@@ -76,7 +78,9 @@ public class EclipseLogic{
         /** Spent catalyst waiting in the machine to be taken out. */
         spent(b -> b instanceof RecipeCrafter rc && rc.spentItems.size > 0),
         /** The toxic gas the machine is venting right now, or null. */
-        leaking(b -> b instanceof RecipeCrafter rc && rc.recipes.contains(r -> Structs.contains(r.liquidOutputs, s -> r.vents(s.liquid) && Chemistry.toxic(s.liquid))));
+        leaking(b -> b instanceof RecipeCrafter rc && rc.recipes.contains(r -> Structs.contains(r.liquidOutputs, s -> r.vents(s.liquid) && Chemistry.toxic(s.liquid)))),
+        /** Liquid Analyzer: the liquid that passed last, or null. */
+        liquid(b -> b instanceof LiquidAnalyzer);
 
         public static final Field[] all = values();
         public final Boolf<Block> answeredBy;
@@ -184,6 +188,8 @@ public class EclipseLogic{
             out.setobj(r.recipe == null ? null : r.recipe.output());
         }else if(f == Field.leaking){
             out.setobj(((RecipeBuild)b).leaking);
+        }else if(f == Field.liquid){
+            out.setobj(((AnalyzerBuild)b).last);
         }else{
             double v = number(b, f);
             if(Double.isNaN(v)){

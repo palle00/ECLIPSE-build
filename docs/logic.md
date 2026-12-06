@@ -71,6 +71,7 @@ Reads an ECLIPSE value from a block. A block that doesn't have the value gives `
 | `filter` | Machines with a filter recipe | Crafts left on the filter in it, 0 without one |
 | `spent` | Machines whose catalyst wears out to a spent one | Spent catalyst in it, waiting to be taken out |
 | `leaking` | Machines that vent a toxic gas | The gas it is venting now, or `null` |
+| `liquid` | Liquid Analyzer | The liquid that passed last, or `null` |
 
 ### Status numbers
 

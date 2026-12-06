@@ -177,6 +177,9 @@ Polymer and metal conduits resist corrosion; ordinary ones don't (see [Game syst
 The Flow Meter counts items per second passing through it, per material, with a `RollingSum`: a sum over a rolling
 window kept in half-second slots, cleared lazily so nothing runs every tick. Logic processors can read it.
 
+The Liquid Analyzer (`logistics/liquidanalyzer/`) does the same for a pipe: liquid from its back goes straight out of
+its front, counted per liquid. `sensor @<liquid>` and `@totalLiquids` read units per second; `esensor liquid` the liquid.
+
 ---
 
 <sub>[← Upgrade modules](upgrade-modules.md) &nbsp;·&nbsp; [All pages](README.md) &nbsp;·&nbsp; [Game systems →](systems.md)</sub>

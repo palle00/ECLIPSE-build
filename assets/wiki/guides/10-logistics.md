@@ -16,4 +16,5 @@ ECLIPSE routers never lose or duplicate items: if an item's destination is full,
 Faster belts and conduits (aluminium up to surge) carry far more than vanilla ones.
 
 [accent]Flow Meter:[] a cheap block you put into a belt; it shows how many items per second pass.
+[accent]Liquid Analyzer:[] the same for pipes; it shows which liquid passes and how much per second.
 [accent]Upgrade Section[] (desktop): select a better belt, conduit or wall, hold Alt (rebindable in Controls) over an existing line and click: the whole connected line or wall gets replacement plans, built normally.

@@ -18,6 +18,7 @@ Small helpers ECLIPSE adds to the game. Keys can be rebound in [accent]Settings 
 - [accent]Ratio hint[]: while placing a machine next to one that feeds it (or that it feeds), how many suppliers keep one consumer running.
 - [accent]Turret statistics[]: every turret, vanilla too, shows its damage per second, kills and total damage in its info panel.
 - [accent]Flow Meter[]: put it into any belt to see items per second, per material. Logic processors can read it.
+- [accent]Liquid Analyzer[]: the same for a pipe, liquid per second and which liquid. Logic processors can read it.
 - [accent]Wave Intelligence Scanner[]: shows exactly what the next wave holds, and can print it on a logic display.
 - [accent]Live map[]: open the map (M) and zoom in. Past a point the map picture fades into the live game, tinted like an old monitor, so you can watch any part of your base without going there. Zoom back out for the map.
 - [accent]Milestones[]: a short message the first time you make a key material, once per save.

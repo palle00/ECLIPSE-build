@@ -10,6 +10,7 @@ Processors can read and drive most ECLIPSE machines.
 - [accent]control config machine @eclipse-titanium-gear[]: picks a recipe (keeps the overclock).
 - [accent]control shoot platform x y 1[]: aims the Orbital Weapons Platform, like a turret.
 - [accent]sensor r meter @copper[]: items per second through a Flow Meter.
+- [accent]sensor r analyzer @water[]: liquid per second through a Liquid Analyzer; [accent]esensor r analyzer liquid[] the liquid.
 
 [accent]ECLIPSE instructions[] (in the editor's Block and Operation lists)
 - [accent]esensor result block field[]: status, stalled, missing, recipe, overclock, heat, pressure, catalyst, charge, stored, stage, targetX/Y, waveGround/Air/Boss/Time, modules, filter, spent, leaking. Every block page lists what it answers.
