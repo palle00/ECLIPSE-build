@@ -8,6 +8,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.blocks.power.*;
 
+import static eclipse.content.materials.rareearths.RareEarths.*;
 import static eclipse.content.materials.aetherite.Aetherite.*;
 import static eclipse.content.materials.gold.Gold.*;
 import static mindustry.type.ItemStack.*;
@@ -28,7 +29,7 @@ public class SuperconductingNode extends BlockDefinition{
     @Override
     public Block create(){
         return superconductingNode = new PowerNode("superconducting-node"){{
-            requirements(Category.power, with(Items.titanium, 40, Items.silicon, 30, Items.surgeAlloy, 10, gold, 30, superconductor, 15));
+            requirements(Category.power, with(Items.titanium, 40, Items.silicon, 30, Items.surgeAlloy, 10, gold, 30, superconductor, 15, neodymiumMagnet, 10));
             size = 2;
             health = 400;
             maxNodes = 3;

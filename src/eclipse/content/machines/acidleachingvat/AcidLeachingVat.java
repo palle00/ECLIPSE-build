@@ -11,6 +11,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.rareearths.RareEarths.*;
 import static eclipse.content.materials.acids.Acids.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.titanium.Titanium.*;
@@ -42,7 +43,7 @@ public class AcidLeachingVat extends Machine{
             - [accent]Chalcocite[]: sulfuric acid and oxygen into copper sulfate solution, for the Electrolyzer. Sulfur on the side.
             - [accent]Galena[]: chlorine in hot brine (steam) into lead chloride solution, for the Crystallizer. Sulfur on the side.
             - [accent]Ilmenite[]: sulfuric acid into titanyl sulfate solution, for the Crystallizer. The iron settles out as iron oxide.
-            - [accent]Monazite[]: nitric acid into thorium nitrate solution, for the Solvent Extraction Unit.
+            - [accent]Monazite[]: nitric acid into thorium nitrate solution, for the Solvent Extraction Unit, and rare-earth solution out of the right side (vented if nothing takes it), for neodymium.
             - [accent]Beryl[]: sulfuric acid into beryllium sulfate solution, for the Crystallizer. The silica stays behind as sand.
             - [accent]Pentlandite[] and [accent]cobaltite[]: sulfuric acid and oxygen into nickel and cobalt sulfate solution, for the Electrolyzer. Sulfur on the side.
             - [accent]Chromite[]: sulfuric acid into chromium sulfate solution, for the Electrolyzer. The iron settles out as iron oxide.
@@ -73,7 +74,7 @@ public class AcidLeachingVat extends Machine{
             recipe(3, 90f, with(ilmenite, 4), with(ironOxide, 2)).liquidsIn(sulfuricAcid, 15f / 90f)
                 .liquidsOut(titanylSulfateSolution, 15f / 90f).named(ilmenite);
             recipe(3, 90f, with(monazite, 4), ItemStack.empty).liquidsIn(nitricAcid, 24f / 90f)
-                .liquidsOut(thoriumNitrateSolution, 6f / 90f).named(monazite);
+                .liquidsOut(thoriumNitrateSolution, 6f / 90f, rareEarthSolution, 12f / 90f).sides(-1, 3).vented(rareEarthSolution).named(monazite);
             recipe(3, 90f, with(beryl, 4), with(Items.sand, 2)).liquidsIn(sulfuricAcid, 15f / 90f)
                 .liquidsOut(berylliumSulfateSolution, 15f / 90f).named(beryl);
             //NiS / CoS + H2SO4 + 1/2 O2 -> sulfate + S + H2O, as chalcocite

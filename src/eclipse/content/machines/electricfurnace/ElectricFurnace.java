@@ -10,6 +10,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.rareearths.RareEarths.*;
 import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.airgases.AirGases.*;
 import static eclipse.content.materials.aluminium.Aluminium.*;
@@ -58,6 +59,8 @@ public class ElectricFurnace extends Machine{
             recipe(3, 60f, with(aluminium, 1, nickel, 1, cobalt, 1), with(alnicoMagnet, 2));
             recipe(3, 90f, with(insolubleResidue, 2), ItemStack.empty).liquidsIn(sodiumHydroxide, 4f / 90f).liquidsOut(residueSolution, 6f / 90f);
             recipe(3, 60f, with(aluminium, 1, nickel, 1, cobalt, 1, ironOxide, 1, Items.graphite, 1), with(alnicoMagnet, 3)).named(ironOxide);
+            //Nd2Fe14B, mostly iron: the oxide is reduced by the coke in the melt
+            recipe(3, 60f, with(neodymium, 1, ironOxide, 2, petroleumCoke, 1), with(neodymiumMagnet, 2)).liquidsOut(carbonDioxide, 3f / 60f).vented();
             recipe(3, 120f, with(tungsten, 2, Items.graphite, 2, cobalt, 1), with(hotTungstenCarbide, 2));
             recipe(2, 60f, with(Items.sand, 2, Items.graphite, 1), with(hotSilicon, 2)).liquidsOut(carbonDioxide, 1f / 60f).vented();
             recipe(5, 120f, with(Items.surgeAlloy, 1, superalloy, 2), with(hotSurgeSuperalloy, 1)).liquidsIn(argon, 1f / 60f);

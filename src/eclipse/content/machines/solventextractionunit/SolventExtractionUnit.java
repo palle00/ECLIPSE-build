@@ -9,6 +9,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.rareearths.RareEarths.*;
 import static eclipse.content.materials.electronics.Electronics.*;
 import static eclipse.content.materials.gold.Gold.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
@@ -33,6 +34,7 @@ public class SolventExtractionUnit extends Machine{
             - [accent]Palladium[]: from the PGM solution; chloroplatinic acid leaves out of the left, for the platinum chain (tier IV).
             - [accent]Rhodium[]: from the residue solution (the Electric Furnace's, from insoluble residue); the iridium-ruthenium solution leaves out of the left (tier IV).
             - [accent]Iridium and ruthenium[]: both from the iridium-ruthenium solution, the end of the cascade (tier IV).
+            - [accent]Neodymium oxide[]: from the rare-earth solution of the monazite leach; the other rare earths leave as acidic waste (tier III).
 
             The solvent is diesel. It slowly breaks down under the acid: each craft uses a little (a twentieth of the solvent in the unit). For the gold step reformate works too, and breaks down half as fast.
 
@@ -56,6 +58,8 @@ public class SolventExtractionUnit extends Machine{
             recipe(4, 120f, ItemStack.empty, with(rhodium, 1)).liquidsIn(residueSolution, 6f / 120f, diesel, 0.3f / 120f)
                 .liquidsOut(iridiumRutheniumSolution, 4f / 120f).sides(1);
             recipe(4, 120f, ItemStack.empty, with(iridium, 1, ruthenium, 1)).liquidsIn(iridiumRutheniumSolution, 4f / 120f, diesel, 0.3f / 120f);
+            //neodymium out of monazite's rare earths; lanthanum, cerium and the rest stay in the raffinate
+            recipe(3, 120f, ItemStack.empty, with(neodymiumOxide, 2)).liquidsIn(rareEarthSolution, 12f / 120f, diesel, 0.3f / 120f).liquidsOut(acidicWaste, 6f / 120f);
             recipe(3, 120f, ItemStack.empty, with(thoriumNitrate, 2)).liquidsIn(thoriumNitrateSolution, 6f / 120f, diesel, 0.3f / 120f).liquidsOut(acidicWaste, 3f / 120f);
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(), new DrawDefault(), Animations.spin("-mixer", 4f, -5f, 0f));
         }};

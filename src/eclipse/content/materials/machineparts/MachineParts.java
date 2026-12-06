@@ -24,7 +24,7 @@ public class MachineParts extends MaterialFamily{
             """);
         text("permanent-magnet-motor", "Permanent-Magnet Motor",
             "A compact, strong motor with an AlNiCo magnet rotor.", """
-            Magnet wire round an AlNiCo magnet rotor, built in the Assembler (tier III). Smaller and stronger than a wound motor: steam turbines and the Carbide Drill use it.
+            Magnet wire round an AlNiCo magnet rotor, built in the Assembler (tier III). Smaller and stronger than a wound motor: steam turbines and the Carbide Drill use it. With a neodymium magnet instead, one magnet makes two motors.
             """);
         text("pump-unit", "Pump Unit",
             "An electric motor driving a rotor in a sealed casing.", """

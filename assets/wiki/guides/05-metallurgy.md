@@ -31,6 +31,8 @@ Only sand, coal, scrap, graphite and aetherite are mined as they are: there is n
 
 The precious metals and aluminium refine by their own chemistry: aqua regia in the Platinum Refinery, ammonium chloride in the Chemical Reactor and the Blast Furnace give 2.5 platinum per ore; bauxite goes through the Alumina Refinery and the Electrolyzer.
 
+[accent]Rare earths.[] Leaching monazite also gives a rare-earth solution out of the vat's right side. The Solvent Extraction Unit pulls neodymium oxide out of it, the Electrolyzer makes neodymium, and the Electric Furnace casts it with iron oxide and coke into neodymium magnets: one makes two permanent-magnet motors in the Assembler. The Ore Washer also finds a little neodymium oxide in crushed scrap.
+
 !tip The line pays when ore runs out|A new drill is still the cheapest metal. Refining further is for when your ore patches are the limit.
 
 [accent]Processing.[] On maps without the ores, crush scrap in the [accent]Ore Crusher[] and wash it in the [accent]Ore Washer[] to separate nickel, chromium, cobalt, molybdenum, vanadium, tungsten, a little platinum and rarely aetherite. The [accent]Mineral Separator[] also leaches trace metals out of slag.

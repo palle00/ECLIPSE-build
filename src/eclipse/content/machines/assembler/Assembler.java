@@ -11,6 +11,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.rareearths.RareEarths.*;
 import static eclipse.content.materials.acids.Acids.*;
 import static eclipse.content.materials.aetherite.Aetherite.*;
 import static eclipse.content.materials.airgases.AirGases.*;
@@ -56,6 +57,7 @@ public class Assembler extends Machine{
             liquidCapacity = 20f;
             recipe(2, 60f, with(copperWire, 4, titaniumRod, 1, titaniumPlate, 1, titaniumBolt, 2), with(electricMotor, 1));
             recipe(3, 90f, with(magnetWire, 2, alnicoMagnet, 1, titaniumRod, 1, titaniumBolt, 2), with(permanentMagnetMotor, 1));
+            recipe(3, 150f, with(magnetWire, 4, neodymiumMagnet, 1, titaniumRod, 2, titaniumBolt, 4), with(permanentMagnetMotor, 2)).named(neodymiumMagnet);
             recipe(5, 120f, with(superconductor, 2, superalloyPlate, 2, titaniumRod, 1), with(superconductingMotor, 1))
                 .liquidsIn(liquidNitrogen, 2f / 60f);
             recipe(2, 40f, with(titaniumPlate, 2, titaniumRing, 1, titaniumScrew, 2), with(rotor, 1));

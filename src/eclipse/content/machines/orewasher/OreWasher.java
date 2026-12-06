@@ -12,6 +12,7 @@ import mindustry.world.*;
 import mindustry.world.blocks.production.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.rareearths.RareEarths.*;
 import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.aetherite.Aetherite.*;
 import static eclipse.content.materials.chromium.Chromium.*;
@@ -47,7 +48,7 @@ public class OreWasher extends Machine{
             craftTime = 30f;
             itemCapacity = 20;
             liquidCapacity = 30f;
-            results = with(nickel, 8, chromium, 6, cobalt, 6, molybdenum, 4, vanadium, 4, heavyConcentrate, 4, tungsten, 4, platinum, 2, aetherite, 1);
+            results = with(nickel, 8, chromium, 6, cobalt, 6, molybdenum, 4, vanadium, 4, heavyConcentrate, 4, tungsten, 4, platinum, 2, neodymiumOxide, 2, aetherite, 1);
             consumeItem(crushedOre, 1);
             consumeLiquid(Liquids.water, 6f / 60f);
             consumePower(0.6f);

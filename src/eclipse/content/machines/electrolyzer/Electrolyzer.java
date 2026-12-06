@@ -11,6 +11,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.rareearths.RareEarths.*;
 import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.acids.Acids.*;
 import static eclipse.content.materials.airgases.AirGases.*;
@@ -69,6 +70,8 @@ public class Electrolyzer extends Machine{
             recipe(3, 90f, ItemStack.empty, with(magnesium, 1)).liquidsIn(brine, 6f / 60f, hydrochloricAcid, 2f / 60f)
                 .liquidsOut(chlorine, 2f / 60f).vented();
             recipe(3, 60f, with(alumina, 2, petroleumCoke, 1), with(hotAluminium, 1)).liquidsOut(carbonDioxide, 1f / 60f).vented();
+            //molten-salt electrolysis on a carbon anode, as aluminium
+            recipe(3, 90f, with(neodymiumOxide, 2, petroleumCoke, 1), with(neodymium, 2)).liquidsOut(carbonDioxide, 3f / 90f).vented();
             //NiSO4 / CoSO4 + H2O -> metal + H2SO4 + 1/2 O2, as copper. Ores used to be leached here in one step (until 1.2);
             //configurations naming those recipes find electrowinning, or are told the leach moved to the Acid Leaching Vat
             Recipe nickelWinning = recipe(3, 90f, ItemStack.empty, with(nickel, 8, cobalt, 2, anodeSlime, 1)).liquidsIn(nickelSulfateSolution, 24f / 90f)

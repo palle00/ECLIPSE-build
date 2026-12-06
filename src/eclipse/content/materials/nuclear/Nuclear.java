@@ -21,6 +21,8 @@ public class Nuclear extends MaterialFamily{
             - [accent]Flotation Cell[] (tier I): 1.25 per ore, with water.
             - [accent]Electric Furnace[] (tier II): 1.5 per ore, with graphite.
             - [accent]Acid Leaching Vat[] (nitric acid), [accent]Solvent Extraction Unit[] and [accent]Electric Furnace[]: 2 per ore. The calcining gives off nitrogen dioxide, which the Absorption Tower turns back into the nitric acid the leach needs.
+
+            Most of monazite is rare earths, not thorium: the same leach gives rare-earth solution, which the Solvent Extraction Unit separates into neodymium for neodymium magnets.
             """);
         text("thorium-nitrate-solution", "Thorium Nitrate Solution",
             "Monazite dissolved in nitric acid. Purified by solvent extraction.", """
