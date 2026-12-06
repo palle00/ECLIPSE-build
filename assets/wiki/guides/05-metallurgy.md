@@ -1,7 +1,7 @@
 ---
 title: Ores and Metals
 icon: eclipse-superalloy
-related: eclipse-stamp-mill, eclipse-chalcocite, eclipse-flotation-cell, eclipse-acid-leaching-vat, eclipse-pressure-reactor, eclipse-ore-nickel, eclipse-ore-chromium, eclipse-ore-cobalt, eclipse-ore-tungsten, eclipse-ore-molybdenum, eclipse-ore-platinum, eclipse-ore-isoferroplatinum, eclipse-ore-cooperite, eclipse-ore-bauxite, eclipse-ore-crusher, eclipse-carbide-drill
+related: eclipse-stamp-mill, eclipse-chalcocite, eclipse-flotation-cell, eclipse-acid-leaching-vat, eclipse-pressure-reactor, eclipse-ore-processing-complex, eclipse-ore-nickel, eclipse-ore-chromium, eclipse-ore-cobalt, eclipse-ore-tungsten, eclipse-ore-molybdenum, eclipse-ore-platinum, eclipse-ore-isoferroplatinum, eclipse-ore-cooperite, eclipse-ore-bauxite, eclipse-ore-crusher, eclipse-carbide-drill
 ---
 [accent]Every metal is mined as a mineral.[] No drill gives metal: every ore gives the real mineral it is made of, and you refine that into metal. Your core only stores minerals; it can't build with them until a Stamp Mill touching it refines them.
 
@@ -27,6 +27,7 @@ Only sand, coal, scrap, graphite and aetherite are mined as they are: there is n
 - [accent]Smelting[]: 1.5, tier II. Sulfides in the Blast Furnace: chalcocite, galena, pentlandite, cobaltite and molybdenite (they give off sulfur dioxide: vent it or make sulfuric acid of it). Oxides in the Electric Furnace with graphite: ilmenite, monazite, beryl, chromite and wolframite.
 - [accent]Chemical Leaching[], Acid Leaching Vat then a refining step: 2 (2.5 for titanium and beryllium), tier III. Copper, nickel, cobalt and chromium: sulfuric acid, then the Electrolyzer. Lead: chlorine in hot brine, Crystallizer, Electrolyzer. Titanium: sulfuric acid, Crystallizer, Blast Furnace, Vacuum Freezer. Thorium: nitric acid, Solvent Extraction Unit, Electric Furnace. Beryllium: sulfuric acid, Crystallizer with ammonia, Blast Furnace. Tungsten and molybdenum: sodium hydroxide, Crystallizer with hydrochloric acid, Electric Furnace with hydrogen. The acids, chlorine and sodium mostly come back.
 - [accent]Advanced Refining[], Pressure Reactor: 3, tier IV. The same leaches under pressure, then the same refining steps. Bauxite, the platinum ores and gold-bearing quartz give the alumina and acids of their own chains.
+- [accent]Ore Processing Complex[]: the same 3, tier IV, in one 4x4 building instead of the Pressure Reactor and the steps after it. Half as fast and more power per metal, but no solution pipes and no acid loop to balance. It refines a mineral only after your team has refined it in the Pressure Reactor once. Copper, lead, nickel, cobalt, chromium, tungsten, molybdenum, the platinum ores and gold-bearing quartz.
 
 The precious metals and aluminium refine by their own chemistry: aqua regia in the Platinum Refinery, ammonium chloride in the Chemical Reactor and the Blast Furnace give 2.5 platinum per ore; bauxite goes through the Alumina Refinery and the Electrolyzer.
 

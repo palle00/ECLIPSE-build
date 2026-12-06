@@ -84,6 +84,7 @@ Reads an ECLIPSE value from a block. A block that doesn't have the value gives `
 | 5 | No catalyst | 12 | Heat short |
 | 6 | No heat | 13 | Venting a toxic gas (working) |
 | | | 14 | Recipe moved to another machine |
+| | | 15 | Not learned (Ore Processing Complex) |
 
 > [!IMPORTANT]
 > The numbers are the order of `MachineStatus.Kind`, and players' programs compare against them. Only ever add new

@@ -32,7 +32,9 @@ public class MachineStatus{
         /** Working, but a toxic byproduct is vented because nothing takes it. */
         venting,
         /** No recipe: the saved one moved to another machine ({@link Status#block}). */
-        moved}
+        moved,
+        /** The recipe waits until the team has made it by its separate line ({@link Status#content}: what names it). */
+        unlearned}
 
     public static class Status{
         public Kind kind = Kind.working;
@@ -91,6 +93,7 @@ public class MachineStatus{
                 case underpowered -> Core.bundle.format("eclipse-status.underpowered", Strings.autoFixed(need, 1), (int)(value * 100));
                 case venting -> Core.bundle.format("eclipse-status.venting", name);
                 case moved -> Core.bundle.format("eclipse-status.moved", block == null ? "" : block.localizedName);
+                case unlearned -> Core.bundle.format("eclipse-status.unlearned", name);
             };
         }
 
@@ -133,6 +136,7 @@ public class MachineStatus{
                 return s.set(Kind.moved, null, 0f);
             }
             if(r.recipe == null) return s.set(r.auto() ? Kind.autoWaiting : Kind.noRecipe, null, 0f);
+            if(r.unlearned()) return s.set(Kind.unlearned, r.recipe.output(), 0f);
             for(ItemStack out : r.recipe.outputs) if(b.items.get(out.item) + out.amount > b.block.itemCapacity) return s.set(Kind.outputFull, out.item, 0f);
             for(LiquidStack out : r.recipe.liquidOutputs){
                 if(!r.recipe.vents(out.liquid) && b.liquids.get(out.liquid) >= b.block.liquidCapacity - 0.001f) return s.set(Kind.outputFull, out.liquid, 0f);

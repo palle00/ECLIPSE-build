@@ -167,6 +167,13 @@ changes its yield or tier. The refining step after a leach follows the metal's c
 Precious metals and aluminium refine by their own chemistry from Chemical Leaching on: aqua regia in the Platinum
 Refinery, the Alumina Refinery.
 
+The **Ore Processing Complex** does a mineral's whole Advanced Refining line in one recipe: the Pressure Reactor
+leach and the steps after it, at half the speed, with only the reagents the line really uses up (what the refining
+returns stays inside). Each recipe is `.named(mineral).learned()`: it runs only once the team has crafted the Pressure
+Reactor recipe of the same name, whose `.milestone(...)` leaves a per-team record (`Recipe.route()`). A new Advanced
+Refining recipe can get a complex recipe the same way; the "ore processing complex" test checks the name, the yield
+and the speed.
+
 Rules for new refining recipes:
 
 - **Routes replace each other.** Each is a full chain from the mineral; never let one route's output feed a better one

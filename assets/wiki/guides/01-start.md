@@ -75,7 +75,7 @@ Drills don't mine metal: copper ore gives [accent]chalcocite[], lead ore [accent
 ## Late game
 - Power: a [accent]Fission Reactor[] heating [accent]Industrial Boilers[] for [accent]Steam Turbines[], or methane turbines and fuel cells; later the Breeder and Fusion reactors.
 - [accent]Robots[]: build drones in the Air Factory and give them jobs at a [accent]Robot Dispatch Hub[].
-- [accent]Advanced Refining[]: pressure leaching in the Pressure Reactor gets 3 metal per ore out of copper, lead and every ECLIPSE ore. Your first one is the Full refinery milestone.
+- [accent]Advanced Refining[]: pressure leaching in the Pressure Reactor gets 3 metal per ore out of copper, lead and every ECLIPSE ore. Your first one is the Full refinery milestone. Once your team has refined a mineral that way, the [accent]Ore Processing Complex[] can do the whole line for it in one building.
 - [accent]Experimental cores[] and [accent]surge superalloy[] open the endgame: the [accent]Lattice Drill[] (mines a whole ore patch), the [accent]Apiary[] and [accent]Event Horizon[] turrets, the Orbital Weapons Platform and the World Engine.
 
 [accent]The enemy[]

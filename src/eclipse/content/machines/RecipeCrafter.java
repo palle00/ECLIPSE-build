@@ -511,6 +511,11 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
             return autoSelect && fixed == null;
         }
 
+        /** A {@link Recipe#learned()} recipe the team hasn't made by its separate line yet (sandbox and the editor never wait). */
+        public boolean unlearned(){
+            return recipe != null && recipe.learned && !state.rules.infiniteResources && !state.rules.editor && !Milestones.has(team, recipe.route());
+        }
+
         void activate(@Nullable Recipe r){
             if(r != recipe) progress = 0f;
             recipe = r;
@@ -565,7 +570,7 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
 
         @Override
         public boolean shouldConsume(){
-            if(recipe == null || !enabled || catalystMissing()) return false;
+            if(recipe == null || !enabled || catalystMissing() || unlearned()) return false;
             for(ItemStack out : recipe.outputs) if(items.get(out.item) + out.amount > itemCapacity) return false;
             for(LiquidStack out : recipe.liquidOutputs) if(!recipe.vents(out.liquid) && liquids.get(out.liquid) >= liquidCapacity - 0.001f) return false;
             return true;
@@ -645,8 +650,10 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine{
         public void craft(){
             if(recipe == null) return;
             consume();
-            if(recipe.milestone != null && !state.rules.infiniteResources && !state.rules.editor && Milestones.reach(team, recipe.milestone)
-                && player != null && player.team() == team) Milestones.announce(recipe.milestone);
+            if(recipe.milestone != null && !state.rules.infiniteResources && !state.rules.editor){
+                if(Milestones.reach(team, recipe.milestone) && player != null && player.team() == team) Milestones.announce(recipe.milestone);
+                Milestones.reach(team, recipe.route());
+            }
             if(recipe.discharge) ZeroDischarge.discharge(team);
             else if(recipe.usesAcid()) ZeroDischarge.acidCraft(team);
             if(recipe.catalyst != null && items.has(recipe.catalyst)) catalystUses = Chemistry.useCatalyst(this, recipe.catalyst, recipe.spentCatalyst, catalystUses, recipe.craftsPerCatalyst);

@@ -49,6 +49,8 @@ public class Recipe{
     public boolean vented, discharge;
     /** A milestone the team reaches with its first craft of this recipe (see {@link eclipse.systems.Milestones}), or null. */
     public @Nullable String milestone;
+    /** Runs only once the team has crafted a milestone recipe of the same name elsewhere (see {@link #learned()}). */
+    public boolean learned;
     /** Single liquid outputs vented that way (see {@link #vented(Liquid...)}); the others still stop the machine when full. */
     public Liquid[] ventedLiquids = {};
     /** Names the recipe instead of its first output (see {@link #named}). */
@@ -108,6 +110,20 @@ public class Recipe{
     public Recipe milestone(String id){
         milestone = id;
         return this;
+    }
+
+    /**
+     * Runs only after the team has crafted a milestone recipe named the same (by {@link #named}) in another machine: the
+     * Ore Processing Complex refines a mineral once the team has refined it by its top route.
+     */
+    public Recipe learned(){
+        learned = true;
+        return this;
+    }
+
+    /** The per-team record a milestone recipe leaves, which {@link #learned()} recipes of the same name wait for. */
+    public String route(){
+        return "route-" + output().name;
     }
 
     /** Every craft throws something away (flared gas, neutralized waste): it counts as discharge for the zero-discharge milestone. */

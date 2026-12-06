@@ -92,6 +92,10 @@ public class Milestones{
         return true;
     }
 
+    public static boolean has(Team team, String id){
+        return ObjectSet.with(state.rules.tags.get(tag(team), "").split(",")).contains(id);
+    }
+
     /** The rules tag holding a team's milestones: the plain tag for the default team (as saves before PvP support), suffixed for others. */
     public static String tag(Team team){
         return team == state.rules.defaultTeam ? tag : tag + "-" + team.id;

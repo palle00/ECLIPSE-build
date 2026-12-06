@@ -79,6 +79,7 @@ class WikiOverview{
             case noCatalyst, pressurizing, venting -> "chemistry";
             case outputFull, missing -> "logistics";
             case noRecipe, autoWaiting, moved -> "industry";
+            case unlearned -> "metallurgy";
             default -> null;
         };
     }
