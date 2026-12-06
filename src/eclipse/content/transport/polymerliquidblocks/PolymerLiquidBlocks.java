@@ -8,13 +8,14 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.blocks.liquid.*;
 
+import static eclipse.content.materials.silicones.Silicones.*;
 import static eclipse.content.materials.fluorine.Fluorine.*;
 import static eclipse.content.materials.polymers.Polymers.*;
 import static mindustry.type.ItemStack.*;
 
 /** Polymer liquid blocks: conduit, router, bridge and tank that acids cannot corrode. */
 public class PolymerLiquidBlocks extends ContentFamily{
-    public static Block polymerConduit, pvcConduit, ptfeConduit, polymerLiquidRouter, polymerBridgeConduit, polymerLiquidTank;
+    public static Block polymerConduit, pvcConduit, ptfeConduit, selfSealingConduit, polymerLiquidRouter, polymerBridgeConduit, polymerLiquidTank;
 
     public PolymerLiquidBlocks(){
         text("polymer-conduit", "Polymer Conduit",
@@ -28,6 +29,10 @@ public class PolymerLiquidBlocks extends ContentFamily{
         text("ptfe-conduit", "PTFE Conduit",
             "A PTFE-lined conduit. Corrosion-proof, holds half again as much as a polymer conduit and takes far more damage.", """
             The best chemical pipe: PTFE inside a metaglass jacket. Corrosion-proof like the other polymer pipes, it holds half again as much as a Polymer Conduit and is much harder to break, for the busiest acid and gas lines.
+            """);
+        text("self-sealing-conduit", "Self-Sealing Conduit",
+            "A silicone-sealed conduit. Never spills at an open end, and seals its own damage.", """
+            Silicone sealant in a polymer pipe. An open end holds its liquid instead of spilling it on the ground, and damage seals itself: it heals 1% of its health every second. Corrosion-proof like the other polymer pipes. Use it where a pipe gets shot at, or for lines you build ahead of the machine they will feed.
             """);
         text("polymer-liquid-router", "Polymer Liquid Router",
             "A corrosion-resistant liquid router.", """
@@ -66,6 +71,13 @@ public class PolymerLiquidBlocks extends ContentFamily{
             liquidPressure = 1.025f;
         }};
 
+        selfSealingConduit = new SelfSealingConduit("self-sealing-conduit"){{
+            requirements(Category.liquid, with(silicone, 1, polyethylene, 1, Items.metaglass, 1));
+            health = 120;
+            liquidCapacity = 16f;
+            liquidPressure = 1.025f;
+        }};
+
         polymerLiquidRouter = new LiquidRouter("polymer-liquid-router"){{
             requirements(Category.liquid, with(polyethylene, 4, Items.metaglass, 2));
             health = 90;
@@ -98,6 +110,7 @@ public class PolymerLiquidBlocks extends ContentFamily{
         r.after(SteamCracker.steamCracker, polymerConduit);
         r.after(polymerConduit, pvcConduit);
         r.after(polymerConduit, ptfeConduit);
+        r.after(polymerConduit, selfSealingConduit);
         r.after(polymerConduit, polymerLiquidRouter);
         r.after(polymerConduit, polymerBridgeConduit);
         r.after(polymerConduit, polymerLiquidTank);
@@ -105,7 +118,7 @@ public class PolymerLiquidBlocks extends ContentFamily{
 
     @Override
     public void menu(Menu m){
-        m.after(Conduits.surgeConduit, polymerConduit, pvcConduit, ptfeConduit);
+        m.after(Conduits.surgeConduit, polymerConduit, pvcConduit, ptfeConduit, selfSealingConduit);
         m.after(Blocks.liquidRouter, polymerLiquidRouter);
         m.after(Blocks.bridgeConduit, polymerBridgeConduit);
         m.after(Blocks.liquidTank, polymerLiquidTank);

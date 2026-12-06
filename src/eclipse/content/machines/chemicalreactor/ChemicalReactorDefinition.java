@@ -10,6 +10,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.silicones.Silicones.*;
 import static eclipse.content.materials.phosphorus.Phosphorus.*;
 import static eclipse.content.materials.fluorine.Fluorine.*;
 import static eclipse.content.materials.acids.Acids.*;
@@ -50,6 +51,8 @@ public class ChemicalReactorDefinition extends Machine{
             [accent]Cryolite[] (alumina, hydrogen fluoride and sodium hydroxide; wastewater out) and [accent]fertilizer from gypsum[] (with ammonia and carbon dioxide) (tier III).
 
             [accent]Phosphorus chemistry[] (tier III): triple superphosphate (phosphate rock and phosphoric acid: 4 fertilizer), phosphoric acid from biomass ash with sulfuric acid (on any map), and pyratite from red phosphorus and coal.
+
+            [accent]Methyl chloride[] (methanol and hydrochloric acid; water out of the right) and [accent]silicone oil[] from silicone (tier III; the oil tier II).
             """;
     }
 
@@ -72,6 +75,9 @@ public class ChemicalReactorDefinition extends Machine{
             //the phosphate in biomass ash, leached: phosphorus on any map
             recipe(3, 90f, with(biomass, 3), ItemStack.empty).liquidsIn(sulfuricAcid, 3f / 90f).liquidsOut(phosphoricAcid, 3f / 90f).named(biomass);
             recipe(3, 60f, with(phosphorus, 1, Items.coal, 1), with(Items.pyratite, 3)).named(phosphorus);
+            //CH3OH + HCl -> CH3Cl + H2O
+            recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(methanol, 3f / 60f, hydrochloricAcid, 3f / 60f).liquidsOut(methylChloride, 3f / 60f, Liquids.water, 3f / 60f).sides(1, 3);
+            recipe(2, 60f, with(silicone, 1), ItemStack.empty).liquidsOut(siliconeOil, 6f / 60f);
             //Merseburg: CaSO4 + 2NH3 + CO2 + H2O -> (NH4)2SO4 + CaCO3
             recipe(3, 60f, with(gypsum, 1), with(fertilizer, 2)).liquidsIn(ammonia, 6f / 60f, carbonDioxide, 3f / 60f).named(gypsum);
             //Al(OH)3 + 6HF + 3NaOH -> Na3AlF6 + 6H2O

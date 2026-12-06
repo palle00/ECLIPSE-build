@@ -17,4 +17,5 @@ Faster belts and conduits (aluminium up to surge) carry far more than vanilla on
 
 [accent]Flow Meter:[] a cheap block you put into a belt; it shows how many items per second pass.
 [accent]Liquid Analyzer:[] the same for pipes; it shows which liquid passes and how much per second.
+[accent]Self-Sealing Conduit:[] a silicone-sealed pipe that holds its liquid at an open end instead of spilling it, and seals its own damage.
 [accent]Upgrade Section[] (desktop): select a better belt, conduit or wall, hold Alt (rebindable in Controls) over an existing line and click: the whole connected line or wall gets replacement plans, built normally.

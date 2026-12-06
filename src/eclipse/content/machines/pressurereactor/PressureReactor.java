@@ -11,6 +11,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.silicones.Silicones.*;
 import static eclipse.content.materials.fluorine.Fluorine.*;
 import static eclipse.content.materials.catalysts.SpentCatalysts.*;
 import static eclipse.content.materials.ironoxide.IronOxide.*;
@@ -50,6 +51,8 @@ public class PressureReactor extends Machine{
             !tip Spent catalysts|A worn-out catalyst stays in the reactor as a spent catalyst (up to its item capacity; more is thrown away). Take it out with an unloader and regenerate it in the Blast Furnace, or recycle it.
 
             [accent]PTFE[] (tier III, 60% pressure): ethylene fluorinated with fluorine; the hydrogen leaves as hydrogen fluoride, for the Electrolyzer to split again.
+
+            [accent]Silicone[] (tier III, 50% pressure): silicon and methyl chloride over copper (one copper lasts 40 crafts), hydrolysed with water; the hydrochloric acid comes back.
             """;
     }
 
@@ -84,6 +87,9 @@ public class PressureReactor extends Machine{
                 .liquidsOut(reformate, 4f / 60f, Liquids.hydrogen, 6f / 60f).sides(1, 3).catalyst(platinum, 30, spentPlatinum).poisoned(naphtha).named(naphtha);
             recipe(3, 60f, ItemStack.empty, with(polyethylene, 1)).liquidsIn(ethylene, 5f / 60f).catalyst(polymerCatalyst, 12, spentPolymerCatalyst);
             recipe(3, 60f, ItemStack.empty, with(pvc, 2)).liquidsIn(vinylChloride, 6f / 60f).catalyst(polymerCatalyst, 12, spentPolymerCatalyst);
+            //the direct process: Si + 2CH3Cl -> (CH3)2SiCl2 over copper, hydrolysed into silicone and hydrochloric acid in the same vessel
+            recipe(3, 60f, with(Items.silicon, 1), with(silicone, 1)).liquidsIn(methylChloride, 6f / 60f, Liquids.water, 3f / 60f)
+                .liquidsOut(hydrochloricAcid, 6f / 60f).catalyst(Items.copper, 40).pressure(0.5f);
             //C2H4 + 4F2 -> C2F4 + 4HF, polymerized in the same vessel; the hydrogen fluoride goes back to the Electrolyzer
             recipe(3, 60f, ItemStack.empty, with(ptfe, 1)).liquidsIn(ethylene, 3f / 60f, fluorine, 12f / 60f).liquidsOut(hydrogenFluoride, 12f / 60f).pressure(0.6f);
             recipe(3, 60f, with(sulfur, 1), with(syntheticRubber, 2)).liquidsIn(ethylene, 3f / 60f, propylene, 3f / 60f).catalyst(polymerCatalyst, 12, spentPolymerCatalyst);

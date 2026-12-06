@@ -19,4 +19,6 @@ The chemical industry starts with water. The [accent]Water Treatment Plant[] mak
 
 [accent]Phosphorus:[] phosphate rock leached with sulfuric acid in the Acid Leaching Vat gives [accent]phosphoric acid[], gypsum and a little hydrogen fluoride; on any map the Chemical Reactor leaches phosphoric acid out of biomass ash. Phosphate rock with phosphoric acid is the richest fertilizer, and the Electric Furnace reduces phosphoric acid with coke into [accent]red phosphorus[]: incendiary Rivet rounds and pyratite.
 
+[accent]Silicones:[] methyl chloride (Chemical Reactor, from methanol and hydrochloric acid) and silicon make [accent]silicone[] in the Pressure Reactor, giving the hydrochloric acid back. Silicone builds the [accent]Self-Sealing Conduit[] (never spills at an open end, heals itself) and thins into [accent]silicone oil[], a coolant better than water that needs no cryofluid mixer, and a lubricant for sealed bearings.
+
 [accent]When a machine stops:[] select it. Its status bar says why, for example which output has nowhere to go, which input is missing, or that it needs heat or a catalyst. While placing a machine, coloured arrows show which liquid leaves which side.

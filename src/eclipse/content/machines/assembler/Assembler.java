@@ -11,6 +11,7 @@ import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
 
+import static eclipse.content.materials.silicones.Silicones.*;
 import static eclipse.content.materials.fluorine.Fluorine.*;
 import static eclipse.content.materials.rareearths.RareEarths.*;
 import static eclipse.content.materials.acids.Acids.*;
@@ -44,6 +45,8 @@ public class Assembler extends Machine{
             [accent]Pressure casings with PTFE seals[] (tier III): two casings from titanium plates, bolts and one PTFE, without metaglass or graphite.
 
             [accent]Sensors with a fluorite lens[] (tier III): fluorite instead of reinforced glass.
+
+            [accent]Sealed bearings[] (tier III): three industrial bearings from two titanium rings and copper, lubricated with silicone oil instead of graphite.
             """;
     }
 
@@ -76,6 +79,7 @@ public class Assembler extends Machine{
             recipe(2, 90f, with(titaniumPlate, 2, titaniumBolt, 2, Items.metaglass, 2, Items.graphite, 1), with(pressureCasing, 1));
             recipe(3, 120f, with(titaniumPlate, 3, titaniumBolt, 3, ptfe, 1), with(pressureCasing, 2)).named(ptfe);
             recipe(2, 60f, with(titaniumRing, 2, Items.copper, 2, Items.graphite, 1), with(industrialBearing, 2));
+            recipe(3, 60f, with(titaniumRing, 2, Items.copper, 2), with(industrialBearing, 3)).liquidsIn(siliconeOil, 2f / 60f).named(siliconeOil);
             recipe(3, 90f, with(titaniumGear, 1, titaniumScrew, 2, sensor, 1), with(precisionComponent, 1));
             recipe(3, 90f, with(leadPlate, 2, polyethylene, 1), with(leadAcidCell, 1)).liquidsIn(sulfuricAcid, 3f / 60f);
             recipe(3, 120f, with(Items.thorium, 4, superalloy, 1), with(thoriumFuelRod, 1));
