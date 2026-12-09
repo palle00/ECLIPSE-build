@@ -1,0 +1,8 @@
+name: "eclipse-trailer-capture"
+displayName: "ECLIPSE trailer capture"
+author: "ECLIPSE"
+main: "trailer.Capture"
+description: "Developer tool that records the chemistry trailer shots. Only runs when a job file is present; remove it after recording."
+version: "1"
+minGameVersion: "160"
+hidden: true
