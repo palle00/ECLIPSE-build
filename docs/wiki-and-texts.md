@@ -176,6 +176,7 @@ Translations are player-made files in `assets/Languages/`, named `bundle_<code>.
 | `block.eclipse-x.name`, `.description` (also `item.`, `liquid.`, `unit.`, `status.`, `planet.`) | A content's name and description from its definition file |
 | `wiki.eclipse-x` | A content's wiki page (a module family's page is keyed by its first tier) |
 | `wiki.eclipse-x.counter` | How to beat an enemy unit |
+| `eclipse.font` | The language's font: a Font setting id (`openmono`, `manrope`, `monospace`, `default` for the game's own) |
 
 Translated guides go in `assets/Languages/guides_<code>/`, with the same file names as `assets/wiki/guides/`.
 
@@ -190,6 +191,11 @@ flowchart LR
 The setting (Settings → ECLIPSE → Language) holds a code, or nothing to follow the game's language when a translation
 exists for it. Like the game's own language, a change applies at the next start, because content gets its names while
 loading. Lines a translation doesn't have stay English.
+
+**Fonts.** `FontChoice.apply()` picks the font at the client load, after the translation is read. With the Font setting
+on Default, the translation's `eclipse.font` is used. A picked font that lacks any letter the translation uses (Lexend
+has no Cyrillic or Hangul) is swapped for the translation's font, or for the game's own font when it names none, so
+text never mixes two fonts. Fonts ship in `assets/fonts` with their licence; the game's FreeType reads TrueType only.
 
 `test.ps1` writes `assets/Languages/translation_blueprint.properties`: every translatable text in English, the
 interface strings and then every content's name, description, page and tip, read from the loaded game. Translators

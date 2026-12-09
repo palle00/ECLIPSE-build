@@ -104,7 +104,7 @@ where.
 
 Sorters with rules, priority mergers, ratio splitters, line balancers, buffers that keep a reserve, batch gates and
 smart unloaders. The routers never lose or duplicate items. Belts go up to 60 items/s and conduits up to 6000
-liquid/s, and the vanilla junction, bridge and phase conveyor are sped up to match.
+liquid/s, with chromium and carbide junctions, bridges and phase blocks to match.
 
 The Robot Dispatch Hub sends logistics, repair and shield drones to jobs you give them, and logic processors can read
 ECLIPSE machines, set their recipe and overclock, and look up recipes.
@@ -225,6 +225,11 @@ modules and planets.
 ![All ECLIPSE content](docs/images/content.png)
 
 </details>
+
+## Credits
+
+[UnQuis](https://github.com/UnQuis) made the eclipse loading screen and the crisp text, which draws the UI font at the
+size it is shown instead of stretching it.
 
 ## License
 
