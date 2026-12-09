@@ -10,7 +10,6 @@ import arc.scene.event.*;
 import arc.scene.ui.layout.*;
 import arc.util.*;
 import mindustry.core.*;
-import mindustry.ui.*;
 
 import static eclipse.ui.EclipseStyles.*;
 import static mindustry.Vars.*;
@@ -263,13 +262,7 @@ public class MenuBackdrop extends Element{
         float lw = at[2], lh = lw * logoAspect(), cx = x + at[0], cy = y + at[1];
         drawLogo(logo, logoGlow != null && logoGlow.found() ? logoGlow : null, cx, cy, lw, lh, alpha);
         //what vanilla's hidden logo showed, the game and its version, on the logo's left edge like the buttons below
-        Font font = Fonts.outline;
-        float scale = font.getData().scaleX;
-        font.getData().setScale(Scl.scl(1f));
-        font.setColor(1f, 1f, 1f, 0.73f * alpha);
-        font.draw(versionLine, cx - lw / 2f, cy - lh / 2f - Scl.scl(10f), Align.left);
-        font.setColor(Color.white);
-        font.getData().setScale(scale);
+        EclipseFonts.get(EclipseFonts.Kind.outline, 1f).draw(versionLine, cx - lw / 2f, cy - lh / 2f - Scl.scl(10f), Tmp.c1.set(1f, 1f, 1f, 0.73f * alpha), 1f, true, Align.left);
         Draw.reset();
     }
 

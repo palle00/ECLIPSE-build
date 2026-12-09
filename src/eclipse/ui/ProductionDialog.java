@@ -232,8 +232,8 @@ public class ProductionDialog extends BaseDialog{
                 h.image(icon).size(22f).color(color).padRight(8f);
                 h.add(Core.bundle.get(titleKey)).color(subtle).left();
             }).left().row();
-            b.add(value).color(color).fontScale(1.6f).left().padTop(4f).row();
-            b.add(sub).color(subtle).fontScale(0.8f).left().wrap().growX().row();
+            b.add(value).color(color).with(EclipseFonts.crisp(1.6f)).left().padTop(4f).row();
+            b.add(sub).color(subtle).with(EclipseFonts.crisp(0.8f)).left().wrap().growX().row();
         }).growX().uniformX().minWidth(narrow ? 0f : 150f).pad(0f, 0f, narrow ? 10f : 0f, 10f).top().get();
         //two across on a phone held upright
         if(narrow && t.getChildren().size % 2 == 0) t.row();
@@ -360,7 +360,7 @@ public class ProductionDialog extends BaseDialog{
             top.table(box(well, steel, 2f, 6f), i -> i.image(c.uiIcon).size(64f)).padRight(14f);
             top.table(n -> {
                 n.left().top().defaults().left();
-                n.add(c.localizedName).style(Styles.outlineLabel).color(accent).fontScale(1.3f).row();
+                n.add(c.localizedName).style(Styles.outlineLabel).color(accent).with(EclipseFonts.crisp(1.3f)).row();
                 n.table(tags -> {
                     tags.left();
                     EclipseWidgets.tag(tags, Core.bundle.get("eclipse-production.badge." + category(c).name()), subtle);
@@ -428,7 +428,7 @@ public class ProductionDialog extends BaseDialog{
             r.image(b.uiIcon).size(26f).padRight(8f);
             r.table(txt -> {
                 txt.left().defaults().left();
-                txt.add(label).fontScale(0.9f).row();
+                txt.add(label).with(EclipseFonts.crisp(0.9f)).row();
                 txt.add(new ProductionGraphs.Bar(bar, color)).growX().height(5f).padTop(3f);
             }).growX();
             r.add(value).color(color).right().padLeft(8f);
@@ -457,7 +457,7 @@ public class ProductionDialog extends BaseDialog{
             shareRow(t, b, b.localizedName + "  [lightgray]×" + (counts == null ? 0 : counts.get(b, 0)), fmax <= 0f ? 0f : v / fmax, rate(v), color);
         }
         if(blocks.size > 5) t.add(Core.bundle.format("eclipse-production.attention.more", blocks.size - 5)).color(subtle).left().row();
-        t.add(Core.bundle.format("eclipse-production.share-total", rate(total))).color(subtle).fontScale(0.8f).left().padTop(2f).row();
+        t.add(Core.bundle.format("eclipse-production.share-total", rate(total))).color(subtle).with(EclipseFonts.crisp(0.8f)).left().padTop(2f).row();
     }
 
     /** How the base is doing with a material: its text (eclipse-production.advice.NAME) and its callout (2 warning, 1 tip, 3 note). */

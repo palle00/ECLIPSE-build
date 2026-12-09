@@ -136,7 +136,7 @@ class ProductionChains{
 
     void group(String key, Seq<UnlockableContent> materials){
         if(materials.isEmpty()) return;
-        pickGrid.add(Core.bundle.get("eclipse-production.chains.group." + key)).color(subtle).fontScale(0.75f).left().padTop(6f).padBottom(2f).row();
+        pickGrid.add(Core.bundle.get("eclipse-production.chains.group." + key)).color(subtle).with(EclipseFonts.crisp(0.75f)).left().padTop(6f).padBottom(2f).row();
         Table grid = new Table().left();
         int cols = Mathf.clamp((int)((Core.graphics.getWidth() / Scl.scl(1f) - 160f) / 214f), 1, 5), n = 0;
         for(UnlockableContent c : materials){
@@ -220,13 +220,13 @@ class ProductionChains{
                 r.table(n -> {
                     n.left().defaults().left();
                     n.add(b.localizedName).ellipsis(true).growX().minWidth(0f).row();
-                    n.add(makes.get(b, Seq::new).toString(", ")).color(subtle).fontScale(0.8f).ellipsis(true).growX().minWidth(0f);
+                    n.add(makes.get(b, Seq::new).toString(", ")).color(subtle).with(EclipseFonts.crisp(0.8f)).ellipsis(true).growX().minWidth(0f);
                 }).growX().minWidth(0f);
                 r.table(s -> {
                     s.right();
                     s.image(ok ? Icon.ok : Icon.cancel).size(16f).color(ok ? good : bad).padRight(6f);
                     s.add(Core.bundle.format("eclipse-production.chains.built", have, need)).color(ok ? good : bad);
-                    if(!ok) s.row().add(Core.bundle.format("eclipse-production.chains.missing", need - have)).color(subtle).fontScale(0.8f).colspan(2).right();
+                    if(!ok) s.row().add(Core.bundle.format("eclipse-production.chains.missing", need - have)).color(subtle).with(EclipseFonts.crisp(0.8f)).colspan(2).right();
                 }).right().padLeft(8f);
             }).growX().uniformX().pad(0f, 0f, 6f, 6f);
             if(t.getChildren().size % cols == 0) cell.row();
@@ -256,7 +256,7 @@ class ProductionChains{
         graph.zoom = dialog.chainZoom;
         graph.onZoom = z -> dialog.chainZoom = z;
         t.table(box(well, steel, 1f, 6f), f -> f.pane(Styles.smallPane, graph).grow()).grow().minHeight(220f).left().row();
-        t.add(Core.bundle.get(mobile ? "eclipse-production.chains.drag.mobile" : "eclipse-production.chains.drag")).color(subtle).fontScale(0.8f).left().padTop(4f);
+        t.add(Core.bundle.get(mobile ? "eclipse-production.chains.drag.mobile" : "eclipse-production.chains.drag")).color(subtle).with(EclipseFonts.crisp(0.8f)).left().padTop(4f);
     }
 
     /** A raw material has no chain of its own: show what it goes into instead, each a jump to that chain. */

@@ -66,6 +66,8 @@ public class EclipseMenu{
     static final float iconPadLeft = 12f, textPadRight = 16f, arrowSize = 16f, arrowPadLeft = 14f, arrowPadRight = 18f, tagWidth = 60f;
 
     static Table column, panel, footer, news;
+    /** The UI scale the column and the open panel are built at, below 1 when they would not fit (see arrange). */
+    static float columnScale = 1f, panelScale = 1f;
     static Element scrim;
     /** The button whose panel is open (Play, or another mod's button with a submenu). */
     static @Nullable MenuButton open;
@@ -188,21 +190,25 @@ public class EclipseMenu{
         float w = Core.graphics.getWidth(), h = Core.graphics.getHeight(), footH = Scl.scl(44f);
         footer.setBounds(0f, 0f, w, footH);
         if(MenuFooter.linksCell != null){
+            //the footer is fitted to its width with the tip on the logo's left edge: fit it again when either moves
             float pad = backdrop.logoLeftScreen() / Scl.scl(1f);
-            if(Math.abs(MenuFooter.linksPad - pad) > 0.5f){
+            if(Math.abs(MenuFooter.linksPad - pad) > 0.5f || w != MenuFooter.builtWidth){
                 MenuFooter.linksPad = pad;
-                MenuFooter.linksCell.padLeft(pad);
-                footer.invalidate();
+                MenuFooter.buildFooter();
             }
         }
-        //the column starts right under the logo's version line and is scaled down if it would reach the footer
+        //the column starts right under the logo's version line; if it would reach the footer it is built again smaller
+        //(not scaled down, which blurs its text)
         float left = backdrop.logoLeftScreen(), top = backdrop.logoBottomScreen() - Scl.scl(20f), floor = footH + Scl.scl(20f);
         column.pack();
-        float s = Math.min(1f, (top - floor) / column.getHeight());
-        column.setTransform(s < 0.999f);
-        column.setScale(s);
-        column.setPosition((int)left, (int)(top - column.getHeight() * s));
-        float columnRight = left + column.getWidth() * s;
+        float s = fitScale(columnScale, column.getHeight(), top - floor);
+        if(s != columnScale){
+            columnScale = s;
+            rebuild();
+            column.pack();
+        }
+        column.setPosition((int)left, (int)(top - column.getHeight()));
+        float columnRight = left + column.getWidth();
 
         news.pack();
         float nx = w - news.getWidth() - Scl.scl(72f), ny = footH + Scl.scl(48f);
@@ -217,15 +223,22 @@ public class EclipseMenu{
             panel.pack();
             float pw = panel.getWidth(), ph = panel.getHeight(), px = columnRight + Scl.scl(32f), availW = w - px - Scl.scl(48f);
             //not enough room beside the column: over it
-            boolean over = availW < pw * 0.8f;
+            boolean over = availW < pw / panelScale * 0.8f;
             if(over){
                 px = left;
                 availW = w - px - Scl.scl(48f);
             }
-            float ps = Math.min(1f, Math.min(availW / pw, (top - floor) / ph));
-            panel.setTransform(ps < 0.999f);
-            panel.setScale(ps);
-            panel.setPosition((int)px, (int)(top - ph * ps));
+            //too big: built again smaller, like the column
+            float ps = Math.min(fitScale(panelScale, pw, availW), fitScale(panelScale, ph, top - floor));
+            if(ps != panelScale){
+                panelScale = ps;
+                MenuButton b = open;
+                open = null;
+                toggle(b);
+                panel.pack();
+                ph = panel.getHeight();
+            }
+            panel.setPosition((int)px, (int)(top - ph));
             scrim.setBounds(over ? 0f : columnRight + Scl.scl(16f), footH, w, h - footH);
         }
 
@@ -286,7 +299,20 @@ public class EclipseMenu{
         return all;
     }
 
+    /**
+     * The UI scale to build something at that is {@code size} now, built at {@code scale}, to fit in {@code room}: smaller
+     * as soon as it doesn't fit, larger again only with room for two steps more, so it never flips between two sizes.
+     */
+    static float fitScale(float scale, float size, float room){
+        float want = Math.min(1f, EclipseFonts.step(scale * room / size));
+        return want < scale || want >= scale + 2f * EclipseFonts.stepSize || want == 1f ? want : scale;
+    }
+
     static void rebuild(){
+        EclipseFonts.scaled(columnScale, EclipseMenu::buildColumn);
+    }
+
+    static void buildColumn(){
         if(column == null) return;
         column.clear();
         columnNav.clear();
@@ -324,13 +350,16 @@ public class EclipseMenu{
             String k = key(b);
             //Settings opens ECLIPSE's settings screen, the same one the pause menu opens
             if("settings".equals(k) && EclipseSettingsDialog.instance != null) b = new MenuButton(b.text, b.icon, () -> EclipseSettingsDialog.instance.show());
-            if("settings".equals(k) || "quit".equals(k)) util.add(button(b, Kind.small, halfWidth, null)).size(halfWidth, Kind.small.height)
-                .padRight(util.getChildren().isEmpty() ? gap : 0f);
+            if("settings".equals(k) || "quit".equals(k)){
+                //the gap goes after the first of the two: decided before adding it, or every button counts as the second
+                boolean first = !util.hasChildren();
+                util.add(button(b, Kind.small, halfWidth, null)).size(halfWidth, Kind.small.height).padRight(first ? gap : 0f);
+            }
         }
         if(util.hasChildren()) grid.add(util).size(cellWidth, Kind.cell.height).padRight(cells.size % 2 == 0 ? gap : 0f).padBottom(gap).left();
         column.add(grid).left().padBottom(16f - gap).row();
 
-        column.add(Core.bundle.get("eclipse-menu.keys")).fontScale(0.65f).color(dim).left();
+        column.add(Core.bundle.get("eclipse-menu.keys")).with(EclipseFonts.crisp(0.65f)).color(dim).left();
     }
 
     /** Vanilla's bundle key of a button ("play" for "@play", "database" for "@database.button", "wiki" for ours), or null for a plain text (another mod's). */
@@ -397,12 +426,12 @@ public class EclipseMenu{
     static Label texts(Button button, MenuButton b, Kind kind, float width, @Nullable String tag){
         String subtitle = kind == Kind.small ? null : subtitle(b);
         Label title = new Label(text(b).toUpperCase());
-        title.setFontScale(kind.title);
+        EclipseFonts.crisp(title, kind.title);
         float textWidth = width < 0f ? -1f : width - iconPadLeft - kind.box - kind.iconGap
             - (kind.arrow ? arrowPadLeft + arrowSize + arrowPadRight : textPadRight) - (tag != null ? tagWidth : 0f);
         //a half-width button: shrink a long title (or a long translation) to fit before cutting it off
         if(kind == Kind.small && textWidth > 0f){
-            for(float scale = kind.title; title.getPrefWidth() > Scl.scl(textWidth) && scale > 0.55f; scale -= 0.05f) title.setFontScale(scale - 0.05f);
+            for(float scale = kind.title; title.getPrefWidth() > Scl.scl(textWidth) && scale > 0.55f; scale -= 0.05f) EclipseFonts.crisp(title, scale - 0.05f);
         }
         if(textWidth > 0f && tag == null) title.setEllipsis(true);
         button.table(texts -> {
@@ -414,7 +443,7 @@ public class EclipseMenu{
                 if(tag != null) tag(head, tag).padLeft(10f);
             }).left().row();
             if(subtitle != null){
-                Label s = texts.add(subtitle).fontScale(kind == Kind.cell ? 0.65f : 0.75f).color(muted).left().get();
+                Label s = texts.add(subtitle).with(EclipseFonts.crisp(kind == Kind.cell ? 0.65f : 0.75f)).color(muted).left().get();
                 if(textWidth > 0f){
                     texts.getCell(s).width(textWidth + (tag != null ? tagWidth : 0f));
                     s.setEllipsis(true);
@@ -433,11 +462,13 @@ public class EclipseMenu{
         panel.clear();
         panelNav.clear();
         focus = -1;
-        if("play".equals(key(b))){
-            PlayPanel.build(panel, b);
-        }else{
-            PlayPanel.generic(panel, b);
-        }
+        EclipseFonts.scaled(panelScale, () -> {
+            if("play".equals(key(b))){
+                PlayPanel.build(panel, b);
+            }else{
+                PlayPanel.generic(panel, b);
+            }
+        });
         panel.color.a = 0f;
         panel.actions(Actions.alpha(1f, 0.15f));
     }
@@ -454,7 +485,7 @@ public class EclipseMenu{
     static Button action(@Nullable Drawable icon, String text, Runnable run, @Nullable Seq<Button> nav){
         LitButton b = new LitButton(LitButton.style(chamfer(fill, steel, 6f), chamfer(fillLit, accent, 6f)), EclipseMenu::focused);
         Element image = icon == null ? null : b.add(new SizedIcon(icon)).size(16f).padLeft(14f).padRight(8f).get();
-        Label label = b.add(text).fontScale(0.75f).padLeft(icon == null ? 14f : 0f).padRight(14f).get();
+        Label label = b.add(text).with(EclipseFonts.crisp(0.75f)).padLeft(icon == null ? 14f : 0f).padRight(14f).get();
         b.update(() -> {
             label.setColor(b.lit() ? accent : Color.white);
             if(image != null) image.setColor(b.lit() ? accent : Color.white);

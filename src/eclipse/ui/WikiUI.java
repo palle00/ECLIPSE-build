@@ -12,7 +12,6 @@ import mindustry.*;
 import mindustry.ctype.*;
 import mindustry.gen.*;
 import mindustry.type.*;
-import mindustry.ui.*;
 import mindustry.world.*;
 import mindustry.world.blocks.environment.*;
 
@@ -46,7 +45,7 @@ public class WikiUI{
         b.add(program).color(cyan).left().top().growX();
         b.table(c -> {
             c.image(Icon.copySmall).size(16f).color(subtle).padRight(4f);
-            c.add(Core.bundle.get("eclipse-wiki.copy")).color(subtle).fontScale(0.8f);
+            c.add(Core.bundle.get("eclipse-wiki.copy")).color(subtle).with(EclipseFonts.crisp(0.8f));
         }).top().right().padLeft(24f);
         b.clicked(() -> {
             Core.app.setClipboardText(program);
@@ -80,10 +79,10 @@ public class WikiUI{
     /** A clickable icon + name (+ amount) with a hover card; ECLIPSE content opens in the wiki, vanilla in the database. */
     public static void link(Table t, UnlockableContent c, @Nullable String amount, Cons<UnlockableContent> open){
         Button b = t.button(bt -> {
-            bt.left();
-            bt.image(c.uiIcon).size(24f).padRight(4f);
+            bt.left().margin(2f, 6f, 2f, 10f);
+            bt.image(c.uiIcon).size(24f).padRight(6f);
             bt.add((amount == null ? "" : "[lightgray]" + amount + "[] ") + c.localizedName).left();
-        }, Styles.flatt, () -> open.get(c)).height(32f).pad(1f).padRight(8f).left().get();
+        }, tileStyle(), () -> open.get(c)).height(36f).pad(2f).left().get();
         hover(b, c);
     }
 
@@ -98,12 +97,12 @@ public class WikiUI{
                 row.table(n -> {
                     n.left().defaults().left();
                     n.add(c.localizedName).color(accent).row();
-                    n.add(kindLine(c)).color(subtle).fontScale(0.85f);
+                    n.add(kindLine(c)).color(subtle).with(EclipseFonts.crisp(0.85f));
                 });
             }).left().row();
             String d = firstSentence(c);
             if(!d.isEmpty()) t.add(d).wrap().width(300f).left().padTop(6f).row();
-            t.add(Core.bundle.get(EclipseWiki.hasPage(c) ? "eclipse-wiki.hover.open" : "eclipse-wiki.hover.database")).color(dim).fontScale(0.8f).left().padTop(4f);
+            t.add(Core.bundle.get(EclipseWiki.hasPage(c) ? "eclipse-wiki.hover.open" : "eclipse-wiki.hover.database")).color(dim).with(EclipseFonts.crisp(0.8f)).left().padTop(4f);
         }){{
             allowMobile = false;
         }});
@@ -142,14 +141,10 @@ public class WikiUI{
             bt.image(c.uiIcon).size(28f).padRight(6f);
             bt.table(txt -> {
                 txt.left().defaults().left();
-                txt.add(amount + c.localizedName).fontScale(0.9f).row();
-                txt.add(perSecond).color(cyan).fontScale(0.75f);
+                txt.add(amount + c.localizedName).with(EclipseFonts.crisp(0.9f)).row();
+                txt.add(perSecond).color(cyan).with(EclipseFonts.crisp(0.75f));
             });
-        }, new Button.ButtonStyle(){{
-            up = box(well, chipFrame, 2f, 4f);
-            over = box(raised, frameLit, 2f, 4f);
-            down = over;
-        }}, () -> open.get(c)).pad(2f).left().get();
+        }, tileStyle(), () -> open.get(c)).pad(2f).left().get();
         hover(b, c);
     }
 
@@ -171,8 +166,8 @@ public class WikiUI{
         for(LiquidStack s : liqOut){ chip(outs, s.liquid, "", rate(s.amount * 60f), open); if(++n % 2 == 0) outs.row(); }
         card.add(ins).left();
         card.table(a -> {
-            a.add("→").color(subtle).fontScale(1.4f).row();
-            a.add(Strings.autoFixed(seconds, 2) + " s").color(subtle).fontScale(0.8f);
+            a.add("→").color(subtle).with(EclipseFonts.crisp(1.4f)).row();
+            a.add(Strings.autoFixed(seconds, 2) + " s").color(subtle).with(EclipseFonts.crisp(0.8f));
         }).pad(0f, 10f, 0f, 10f);
         card.add(outs).left().growX();
         card.row();

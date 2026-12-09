@@ -13,7 +13,6 @@ import arc.util.pooling.*;
 import eclipse.ui.BuildLayout.*;
 import mindustry.graphics.*;
 import mindustry.type.*;
-import mindustry.ui.*;
 import mindustry.world.*;
 import mindustry.world.blocks.distribution.*;
 import mindustry.world.blocks.heat.*;
@@ -227,10 +226,9 @@ public class BuildDiagram extends Element{
     }
 
     void drawLabel(Label l){
-        Font font = Fonts.outline;
-        GlyphLayout layout = Pools.obtain(GlyphLayout.class, GlyphLayout::new);
         float scale = Mathf.clamp(ts / Scl.scl(40f), 0.55f, 0.85f);
-        font.getData().setScale(scale);
+        Font font = EclipseFonts.get(EclipseFonts.Kind.outline, scale);
+        GlyphLayout layout = Pools.obtain(GlyphLayout.class, GlyphLayout::new);
         layout.setText(font, l.text);
         float w = layout.width + ts * 0.35f, h = layout.height + ts * 0.3f;
         float lx = l.anchor == Label.Anchor.end ? tx(l.x) - w : l.anchor == Label.Anchor.middle ? tx(l.x) - w / 2f : tx(l.x), ly = ty(l.y) - h / 2f;
@@ -244,7 +242,6 @@ public class BuildDiagram extends Element{
         Lines.rect(lx, ly, w, h);
         font.setColor(c);
         font.draw(l.text, lx + ts * 0.17f, ly + h / 2f + layout.height / 2f);
-        font.getData().setScale(1f);
         font.setColor(Color.white);
         Pools.free(layout);
     }
@@ -256,10 +253,9 @@ public class BuildDiagram extends Element{
         int lx = Mathf.floor(m.x / ts), ly = Mathf.floor(m.y / ts);
         Part p = lay.at(lx, ly);
         if(p == null || !shown(p.step) || p.info.isEmpty()) return;
-        Font font = Fonts.def;
+        Font font = EclipseFonts.get(EclipseFonts.Kind.plain, 0.85f);
         GlyphLayout layout = Pools.obtain(GlyphLayout.class, GlyphLayout::new);
         String[] lines = p.lines();
-        font.getData().setScale(0.85f);
         float w = 0f, lh = font.getLineHeight();
         for(String s : lines){
             layout.setText(font, s);
@@ -279,7 +275,6 @@ public class BuildDiagram extends Element{
             font.setColor(i == 0 ? accent : Color.white);
             font.draw(lines[i], bx + pad, by + bh - pad - i * lh);
         }
-        font.getData().setScale(1f);
         font.setColor(Color.white);
         Pools.free(layout);
     }

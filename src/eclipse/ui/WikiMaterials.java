@@ -179,7 +179,7 @@ class WikiMaterials{
                 top.add(Numbers.rate(s.perSecond)).color(accent).padRight(6f);
                 top.add(s.item.localizedName).color(light).ellipsis(true).width(130f);
             }).row();
-            if(!note.isEmpty()) b.add(note).color(dim).fontScale(0.8f).wrap().width(200f).padTop(4f);
+            if(!note.isEmpty()) b.add(note).color(dim).with(EclipseFonts.crisp(0.8f)).wrap().width(200f).padTop(4f);
         }, stepStyle, () -> wiki.open(s.item)).width(230f).top().left();
     }
 
@@ -194,7 +194,7 @@ class WikiMaterials{
             if(!down) l.row();
             l.button(b.localizedName, Styles.flatt, () -> wiki.open(b)).height(32f);
             if(!down) l.row();
-            l.add(count).color(dim).fontScale(0.8f).padLeft(down ? 6f : 0f);
+            l.add(count).color(dim).with(EclipseFonts.crisp(0.8f)).padLeft(down ? 6f : 0f);
         }).pad(down ? 4f : 0f, down ? 24f : 6f, down ? 4f : 0f, 6f).left();
     }
 

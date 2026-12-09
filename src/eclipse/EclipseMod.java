@@ -72,6 +72,8 @@ public class EclipseMod extends Mod{
 
         Events.on(ClientLoadEvent.class, e -> {
             Log.info("[ECLIPSE] client loaded");
+            //first, so every ECLIPSE menu is built with the chosen font
+            CrashLog.optional("font", FontChoice::apply);
             //optional UI extras that hook into vanilla's UI: one that no longer fits a game update stays off (logged), the game runs on
             CrashLog.optional("settings", EclipseSettings::install);
             CrashLog.optional("settings screen", EclipseSettingsDialog::install);

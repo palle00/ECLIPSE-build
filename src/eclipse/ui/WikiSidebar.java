@@ -53,8 +53,8 @@ class WikiSidebar{
         groupRow("eclipse-wiki.guides", EclipseWiki.guideIcon("start"), WikiTexts.guides().size, guidesOpen);
         if(guidesOpen) for(WikiTexts.Guide g : WikiTexts.guides()) guideRow(g.id, null);
         heading("eclipse-wiki.browse", h -> {
-            h.button("@eclipse-wiki.filter.all", chipStyle(), () -> { wiki.unlockedOnly = false; buildList(); }).checked(b -> !wiki.unlockedOnly).height(26f).padRight(4f).get().getLabel().setFontScale(0.75f);
-            h.button("@eclipse-wiki.filter.unlocked", chipStyle(), () -> { wiki.unlockedOnly = true; buildList(); }).checked(b -> wiki.unlockedOnly).height(26f).get().getLabel().setFontScale(0.75f);
+            h.button("@eclipse-wiki.filter.all", chipStyle(), () -> { wiki.unlockedOnly = false; buildList(); }).checked(b -> !wiki.unlockedOnly).height(26f).padRight(4f).with(b -> EclipseFonts.crisp(b.getLabel(), 0.75f));
+            h.button("@eclipse-wiki.filter.unlocked", chipStyle(), () -> { wiki.unlockedOnly = true; buildList(); }).checked(b -> wiki.unlockedOnly).height(26f).with(b -> EclipseFonts.crisp(b.getLabel(), 0.75f));
         });
         out.button(b -> {
             b.left();
@@ -97,7 +97,7 @@ class WikiSidebar{
     void heading(String key, @Nullable Cons<Table> right){
         out.table(h -> {
             h.left();
-            h.add(Core.bundle.get(key).toUpperCase()).color(dim).fontScale(0.75f).left().growX();
+            h.add(Core.bundle.get(key).toUpperCase()).color(dim).with(EclipseFonts.crisp(0.75f)).left().growX();
             if(right != null) right.get(h);
         }).padTop(out.hasChildren() ? 14f : 2f).padBottom(4f).padLeft(6f).row();
     }
@@ -108,7 +108,7 @@ class WikiSidebar{
             b.left();
             b.image(icon).size(22f).padRight(10f);
             b.add(Core.bundle.get(key)).color(open ? Color.white : light).left().growX();
-            b.add(String.valueOf(count)).color(dim).fontScale(0.85f).right().padRight(4f);
+            b.add(String.valueOf(count)).color(dim).with(EclipseFonts.crisp(0.85f)).right().padRight(4f);
             b.image(open ? Icon.downOpen : Icon.rightOpen).size(12f).color(dim).padRight(4f);
         }, sideRow(), () -> {
             if(!wiki.openGroups.remove(key)) wiki.openGroups.add(key);
@@ -159,7 +159,7 @@ class WikiSidebar{
             bt.table(t -> {
                 t.left().defaults().left();
                 t.add(c.localizedName).color(accent).wrap().growX().row();
-                for(String s : why) t.add(s).color(subtle).fontScale(0.8f).wrap().growX().padTop(2f).row();
+                for(String s : why) t.add(s).color(subtle).with(EclipseFonts.crisp(0.8f)).wrap().growX().padTop(2f).row();
             }).growX();
         }, bestStyle, () -> wiki.open(c, null, true)).growX().padBottom(4f).get();
         out.row();
@@ -214,7 +214,7 @@ class WikiSidebar{
             bt.image(c.uiIcon).size(24f).padRight(8f);
             bt.add(c.localizedName).left().growX().wrap().update(l -> l.setColor(bt.isChecked() ? accent : light));
             if(reason != null && !reason.isEmpty()){
-                bt.add(reason).color(dim).fontScale(0.75f).right().padLeft(6f);
+                bt.add(reason).color(dim).with(EclipseFonts.crisp(0.75f)).right().padLeft(6f);
             }else{
                 tierBadge(bt, c);
             }
@@ -228,7 +228,7 @@ class WikiSidebar{
             b.left();
             b.image(EclipseWiki.guideIcon(id)).size(24f).padRight(8f);
             b.add(WikiTexts.guide(id).title).left().growX().wrap().update(l -> l.setColor(b.isChecked() ? accent : light));
-            if(reason != null && !reason.isEmpty()) b.add(reason).color(dim).fontScale(0.75f).right().padLeft(6f);
+            if(reason != null && !reason.isEmpty()) b.add(reason).color(dim).with(EclipseFonts.crisp(0.75f)).right().padLeft(6f);
         }, sideRow(), () -> wiki.open(id, null, true)).checked(x -> wiki.current != null && id.equals(wiki.current.target)).height(36f).padLeft(out == wiki.list ? 14f : 4f).row();
     }
 

@@ -9,7 +9,6 @@ import mindustry.content.*;
 import mindustry.entities.*;
 import mindustry.game.EventType.*;
 import mindustry.gen.*;
-import mindustry.ui.*;
 import mindustry.world.blocks.*;
 import mindustry.world.blocks.storage.CoreBlock.*;
 
@@ -211,12 +210,8 @@ public class DeploymentIntro implements LaunchAnimator{
     /** A line of text in world space at a fixed size on screen. */
     void drawTitle(float x, float y, String text, float alpha){
         if(alpha <= 0.01f) return;
-        Font font = Fonts.outline;
-        boolean ints = font.usesIntegerPositions();
-        font.setUseIntegerPositions(false);
-        float scale = 0.9f / Math.max(renderer.getScale(), 0.0001f); //UI-sized on screen at any zoom
-        font.draw(text, x, y, Tmp.c1.set(accent).a(alpha), scale, false, Align.center);
-        font.setUseIntegerPositions(ints);
-        font.setColor(Color.white);
+        //baked at its size on screen and shrunk by the zoom, so each glyph pixel lands on one screen pixel
+        Font font = EclipseFonts.get(EclipseFonts.Kind.outline, 0.9f);
+        font.draw(text, x, y, Tmp.c1.set(accent).a(alpha), 1f / Math.max(renderer.getScale(), 0.0001f), false, Align.center);
     }
 }

@@ -40,7 +40,7 @@ class WikiHeader{
             picture(EclipseWiki.guideIcon(id));
             wiki.head.table(n -> {
                 n.top().left().defaults().left();
-                n.add(WikiTexts.guide(id).title).color(Color.white).fontScale(1.4f).row();
+                n.add(WikiTexts.guide(id).title).color(Color.white).with(EclipseFonts.crisp(1.4f)).row();
                 n.table(tags -> {
                     tags.left();
                     EclipseWidgets.tag(tags, Core.bundle.get("eclipse-wiki.tag.guide"), muted);
@@ -56,7 +56,7 @@ class WikiHeader{
         picture(new TextureRegionDrawable(c.uiIcon));
         wiki.head.table(n -> {
             n.top().left().defaults().left();
-            n.add(c.localizedName).color(Color.white).fontScale(1.4f).row();
+            n.add(c.localizedName).color(Color.white).with(EclipseFonts.crisp(1.4f)).row();
             n.add(WikiUI.kindLine(c)).color(dim).row();
             n.table(tags -> {
                 tags.left();
@@ -172,11 +172,11 @@ class WikiHeader{
 
     /** Facts sit in a grid: four across on a wide page, two on a narrow one. */
     int factColumns(){
-        return wiki.pageWidth() >= 900f ? 4 : 2;
+        return wiki.pageWidth() >= 900f * FontChoice.widthFactor() ? 4 : 2;
     }
 
     float factWidth(){
-        return factColumns() == 4 ? 180f : 140f;
+        return (factColumns() == 4 ? 180f : 140f) * FontChoice.widthFactor();
     }
 
     void stat(Table t, String key, String value){
@@ -198,7 +198,7 @@ class WikiHeader{
     void fact(Table t, String key, Cons<Table> value){
         t.table(box(well, steel, 1f, 6f), f -> {
             f.left().defaults().left();
-            f.add(Core.bundle.get(key)).color(dim).fontScale(0.75f).ellipsis(true).width(factWidth() - 16f).row();
+            f.add(Core.bundle.get(key)).color(dim).with(EclipseFonts.crisp(0.75f)).ellipsis(true).width(factWidth() - 16f).row();
             value.get(f);
         }).width(factWidth()).pad(0f, 0f, 2f, 2f);
         if(t.getChildren().size % factColumns() == 0) t.row();

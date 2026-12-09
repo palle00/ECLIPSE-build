@@ -95,7 +95,7 @@ class ProductionGraphs{
                 Draw.color(graphGrid, parentAlpha);
                 Lines.stroke(Scl.scl(1f));
                 Lines.line(px, yy, px + pw, yy);
-                Fonts.outline.draw(shortNumber(max * i / 4f), px - Scl.scl(6f), yy + Scl.scl(6f), subtle, 0.8f, false, Align.right);
+                EclipseFonts.get(EclipseFonts.Kind.outline, 0.8f).draw(shortNumber(max * i / 4f), px - Scl.scl(6f), yy + Scl.scl(6f), subtle, 1f, true, Align.right);
             }
             series(da, madeColor, px, py, pw, ph, max);
             series(db, usedColor, px, py, pw, ph, max);

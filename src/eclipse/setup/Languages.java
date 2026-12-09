@@ -114,4 +114,22 @@ public class Languages{
     public static @Nullable String get(String key){
         return texts.get(key);
     }
+
+    /** The font the translation asks for (its "eclipse.font" line: a font id from the Font setting), or null. */
+    public static @Nullable String font(){
+        return texts.get("eclipse.font");
+    }
+
+    /** Every letter beyond plain ASCII that the translation uses ("" in English): what a font needs to write it. */
+    public static String letters(){
+        IntSet seen = new IntSet();
+        StringBuilder out = new StringBuilder();
+        for(String line : texts.values()){
+            for(int i = 0; i < line.length(); i++){
+                char c = line.charAt(i);
+                if(c > 127 && Character.isLetter(c) && seen.add(c)) out.append(c);
+            }
+        }
+        return out.toString();
+    }
 }

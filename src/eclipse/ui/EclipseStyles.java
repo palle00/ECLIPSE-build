@@ -123,7 +123,7 @@ public class EclipseStyles{
 
     /** A small gold tag with dark text, such as NEW. */
     public static Cell<Table> tag(Table table, String text){
-        return table.table(solid(accent), x -> x.add(text).fontScale(0.55f).color(ink).pad(1f, 6f, 0f, 6f));
+        return table.table(solid(accent), x -> x.add(text).with(EclipseFonts.crisp(0.55f)).color(ink).pad(1f, 6f, 0f, 6f));
     }
 
     /** A flat panel with a frame, padded inside. */
@@ -272,6 +272,17 @@ public class EclipseStyles{
         return new Button.ButtonStyle(){{
             over = solid(panel);
             checked = solid(rowSelected);
+            down = over;
+        }};
+    }
+
+    /** A framed dark tile, as the wiki's recipe inputs and outputs are drawn; also its links and buttons. */
+    public static TextButton.TextButtonStyle tileStyle(){
+        return new TextButton.TextButtonStyle(){{
+            font = Fonts.def;
+            fontColor = Color.white;
+            up = box(well, chipFrame, 2f, 4f);
+            over = box(raised, frameLit, 2f, 4f);
             down = over;
         }};
     }

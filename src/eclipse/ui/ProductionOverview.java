@@ -80,7 +80,7 @@ class ProductionOverview{
                 r.table(txt -> {
                     txt.left().defaults().left();
                     txt.add("×" + s.count + "  " + s.block.localizedName).row();
-                    txt.add(s.status.text()).color(StallOverlay.color(s.status.kind)).fontScale(0.85f);
+                    txt.add(s.status.text()).color(StallOverlay.color(s.status.kind)).with(EclipseFonts.crisp(0.85f));
                 }).growX();
                 if(s.status.content != null) r.image(s.status.content.uiIcon).size(26f).padRight(10f);
                 if(EclipseWiki.hasPage(s.block)) r.button("@eclipse-production.why", Icon.book, Styles.flatt,
@@ -111,7 +111,7 @@ class ProductionOverview{
         for(UnlockableContent c : shortages){
             if(++n > 6) break;
             float m = dialog.made(c), u = dialog.used(c);
-            row(t, c, c.localizedName, txt -> txt.add(Core.bundle.format("eclipse-production.made-used", rate(m), rate(u))).color(subtle).fontScale(0.8f),
+            row(t, c, c.localizedName, txt -> txt.add(Core.bundle.format("eclipse-production.made-used", rate(m), rate(u))).color(subtle).with(EclipseFonts.crisp(0.8f)),
                 b -> b.add(net(m - u, Math.max(m, u))).right().padLeft(8f));
         }
     }

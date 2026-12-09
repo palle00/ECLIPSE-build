@@ -15,7 +15,6 @@ import mindustry.ctype.*;
 import mindustry.entities.abilities.*;
 import mindustry.gen.*;
 import mindustry.type.*;
-import mindustry.ui.*;
 import mindustry.world.*;
 import mindustry.world.blocks.defense.turrets.*;
 import mindustry.world.blocks.environment.*;
@@ -45,7 +44,7 @@ class WikiOverview{
             wiki.page.add(box).width(w).left().padBottom(6f).row();
             String guide = fixGuide(k);
             if(guide != null) wiki.page.button(Core.bundle.format("eclipse-wiki.fix.guide",
-                WikiTexts.guide(guide).title), Icon.book, Styles.flatt, () -> wiki.open(guide, null, true))
+                WikiTexts.guide(guide).title), Icon.book, tileStyle(), () -> wiki.open(guide, null, true))
                 .height(40f).left().padBottom(8f).row();
         }
 
@@ -69,7 +68,9 @@ class WikiOverview{
             wiki.link(t, c.techNode.parent.content, null);
             wiki.page.add(t).left().row();
         }
-        wiki.page.button("@eclipse-wiki.stats", Icon.info, Styles.flatt, () -> ui.content.show(c)).size(240f, 44f).padTop(14f).row();
+        wiki.page.button("@eclipse-wiki.stats", Icon.info, tileStyle(), () -> ui.content.show(c)).minWidth(240f).height(44f).padTop(14f)
+            .left().get().getLabel().setWrap(false);
+        wiki.page.row();
     }
 
     static @Nullable String fixGuide(MachineStatus.Kind k){
@@ -99,7 +100,7 @@ class WikiOverview{
             EclipseWidgets.header(wiki.page, Core.bundle.get("eclipse-wiki.main-recipe"));
             wiki.page.add(wiki.recipes.recipeCard(rc, rc.recipes.first(), true, cw)).width(cw).left().row();
             if(rc.recipes.size > 1) wiki.page.button(Core.bundle.format("eclipse-wiki.more-recipes", rc.recipes.size - 1), Icon.right,
-                Styles.flatt, () -> wiki.open(b, "recipes", true)).height(40f).left().padTop(4f).row();
+                tileStyle(), () -> wiki.open(b, "recipes", true)).height(40f).left().padTop(4f).row();
             return;
         }
         MachineIO job = MachineIO.of(b, null);

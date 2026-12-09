@@ -55,10 +55,10 @@ public class EclipseSettingsDialog extends BaseDialog{
                 head.table(t -> {
                     t.left();
                     heading.setColor(accent);
-                    heading.setFontScale(1.3f);
+                    EclipseFonts.crisp(heading, 1.3f);
                     t.add(heading).left().row();
                     subheading.setColor(muted);
-                    subheading.setFontScale(0.75f);
+                    EclipseFonts.crisp(subheading, 0.75f);
                     t.add(subheading).left();
                 }).growX().left();
                 search.setMessageText(Core.bundle.get("eclipse-settings.search"));
@@ -67,6 +67,9 @@ public class EclipseSettingsDialog extends BaseDialog{
             }).growX().pad(32f, 44f, 14f, 52f).row();
             ScrollPane pane = new ScrollPane(content, Styles.smallPane);
             pane.setFadeScrollBars(false);
+            //no sideways scrolling: rows get the pane's width, so their text wraps; whatever still can't fit makes
+            //FitDialog shrink the whole screen (it counts only panes like this one)
+            pane.setScrollingDisabled(true, false);
             main.add(pane).grow().padLeft(44f).padRight(36f).padBottom(20f);
         }).grow();
         FitDialog.install(this);
@@ -80,6 +83,21 @@ public class EclipseSettingsDialog extends BaseDialog{
     public static void install(){
         if(headless) return;
         instance = new EclipseSettingsDialog();
+        //the game applies UI scale only at startup: say so when a settings screen (ours or vanilla's) closes with it changed
+        startScale = Core.settings.getInt("uiscale", 100);
+        instance.hidden(EclipseSettingsDialog::checkScale);
+        ui.settings.hidden(EclipseSettingsDialog::checkScale);
+    }
+
+    /** The UI scale this game started with, and the last new one the player was told about. */
+    static int startScale, toldScale = -1;
+
+    static void checkScale(){
+        int scale = Core.settings.getInt("uiscale", 100);
+        if(scale != startScale && scale != toldScale){
+            toldScale = scale;
+            ui.showInfo("@eclipse-settings.uiscale-restart");
+        }
     }
 
     void show(String id){
@@ -95,7 +113,7 @@ public class EclipseSettingsDialog extends BaseDialog{
     void rebuildNav(){
         nav.clear();
         nav.top().left().margin(36f, 36f, 24f, 18f);
-        nav.add(Core.bundle.get("eclipse-settings.rail")).fontScale(0.65f).color(muted).left().padBottom(10f).row();
+        nav.add(Core.bundle.get("eclipse-settings.rail")).with(EclipseFonts.crisp(0.65f)).color(muted).left().padBottom(10f).row();
         for(String id : tabs){
             boolean opensDialog = id.equals("controls") || id.equals("language") || id.equals("data");
             String hint = id.equals("eclipse") ? Core.bundle.format("eclipse-settings.count", EclipseSettings.all.size) : opensDialog ? "↗" : null;
@@ -129,8 +147,8 @@ public class EclipseSettingsDialog extends BaseDialog{
     static Button tabButton(String text, @Nullable String hint, boolean chosen, Runnable run){
         LitButton b = new LitButton(LitButton.style(chamfer(fill, steel, 10f), chamfer(fillLit, accent, 10f)), x -> chosen);
         b.left();
-        Label label = b.add(text).fontScale(0.9f).left().growX().padLeft(16f).get();
-        if(hint != null) b.add(hint).fontScale(0.6f).color(muted).padRight(14f);
+        Label label = b.add(text).with(EclipseFonts.crisp(0.9f)).left().growX().padLeft(16f).get();
+        if(hint != null) b.add(hint).with(EclipseFonts.crisp(0.6f)).color(muted).padRight(14f);
         b.update(() -> label.setColor(b.lit() ? accent : Color.white));
         b.clicked(run);
         return b;
@@ -293,10 +311,16 @@ public class EclipseSettingsDialog extends BaseDialog{
         String q = search.getText().trim().toLowerCase();
         boolean filtering = !q.isEmpty();
         int shown = 0;
-        if(matches(q, "setting." + Languages.setting)){
-            section("language");
+        boolean language = matches(q, "setting." + Languages.setting), font = matches(q, "setting." + FontChoice.setting);
+        if(language || font) section("language");
+        if(language){
             row(Core.bundle.get("setting." + Languages.setting + ".name"), Core.bundle.get("setting." + Languages.setting + ".description"),
                 t -> t.add(action(null, choiceLabel(Languages.chosen()), () -> showLanguages(this::rebuildContent))).height(40f));
+            shown++;
+        }
+        if(font){
+            row(Core.bundle.get("setting." + FontChoice.setting + ".name"), Core.bundle.get("setting." + FontChoice.setting + ".description"),
+                t -> t.add(action(null, FontChoice.picked().name(), () -> showFonts(this::rebuildContent))).height(40f));
             shown++;
         }
         for(String section : EclipseSettings.sections){
@@ -316,7 +340,7 @@ public class EclipseSettingsDialog extends BaseDialog{
             keysSection();
             section("gameplay");
             row(Core.bundle.get("eclipse-settings.factions"), Core.bundle.get("eclipse-settings.factions.description"),
-                t -> t.table(chamfer(chipFill, steel, 6f), c -> c.add(Core.bundle.get("eclipse-settings.factions.always")).fontScale(0.75f).color(muted).pad(6f, 12f, 6f, 12f)));
+                t -> t.table(chamfer(chipFill, steel, 6f), c -> c.add(Core.bundle.get("eclipse-settings.factions.always")).with(EclipseFonts.crisp(0.75f)).color(muted).pad(6f, 12f, 6f, 12f)));
             section("data");
             actionRow("eclipse-settings.wiki-history", Core.bundle.get("eclipse-settings.wiki-history.button"), () -> {
                 EclipseSettings.clearWikiHistory();
@@ -337,7 +361,7 @@ public class EclipseSettingsDialog extends BaseDialog{
     }
 
     void section(String id){
-        content.add(Core.bundle.get("eclipse-settings.section." + id)).fontScale(0.7f).color(muted).left().padTop(content.hasChildren() ? 26f : 4f).padBottom(4f).row();
+        content.add(Core.bundle.get("eclipse-settings.section." + id)).with(EclipseFonts.crisp(0.7f)).color(muted).left().padTop(content.hasChildren() ? 26f : 4f).padBottom(4f).row();
     }
 
     /** One setting: name and description on the left, its control on the right, a thin line under it. */
@@ -346,8 +370,9 @@ public class EclipseSettingsDialog extends BaseDialog{
             r.left();
             r.table(t -> {
                 t.left();
-                t.add(name).left().row();
-                Label d = t.add(text).fontScale(0.72f).color(description).left().wrap().growX().get();
+                t.add(name).left().wrap().growX().get().setAlignment(Align.left);
+                t.row();
+                Label d = t.add(text).with(EclipseFonts.crisp(0.72f)).color(description).left().wrap().growX().get();
                 d.setAlignment(Align.left);
             }).growX().left().padRight(24f);
             r.table(control).right();
@@ -369,6 +394,23 @@ public class EclipseSettingsDialog extends BaseDialog{
                 });
             }
         });
+    }
+
+    /** The font list, each name written in its own font. A change applies at the next start. */
+    static void showFonts(Runnable chosen){
+        BaseDialog d = new BaseDialog("@setting." + FontChoice.setting + ".name");
+        FitDialog.install(d);
+        d.cont.defaults().width(Math.min(Core.graphics.getWidth() / Scl.scl(1f) - 40f, 420f)).height(52f).pad(3f);
+        for(FontChoice.Choice c : FontChoice.choices()){
+            d.cont.button(b -> b.add(new Label(c.name(), new Label.LabelStyle(FontChoice.preview(c), Color.white))), Styles.flatTogglet, () -> {
+                Core.settings.put(FontChoice.setting, c.id());
+                d.hide();
+                chosen.run();
+                if(!c.id().equals(FontChoice.activeId())) ui.showInfo("@eclipse-font.restart");
+            }).checked(b -> FontChoice.picked().id().equals(c.id())).row();
+        }
+        d.addCloseButton();
+        d.show();
     }
 
     /** The language list: following the game, English, then every translation. A change applies at the next start. */
@@ -401,23 +443,27 @@ public class EclipseSettingsDialog extends BaseDialog{
 
     void keysSection(){
         section("keys");
+        //one key a line, the button beside them: four in a row are wider than the screen at a large UI scale
         content.table(r -> {
             r.left();
-            keyChip(r, ProductionDialog.key, "eclipse-settings.key.production");
-            keyChip(r, StallOverlay.key, "eclipse-settings.key.stalls");
-            keyChip(r, EclipseWiki.entryKey, "eclipse-settings.key.wiki");
-            keyChip(r, UpgradePlanner.key, "eclipse-settings.key.upgrade");
-            r.add().growX();
-            r.add(action(null, Core.bundle.get("eclipse-settings.keys.change"), () -> ui.controls.show())).height(40f);
+            r.table(keys -> {
+                keys.left().defaults().left().padBottom(6f);
+                keyChip(keys, ProductionDialog.key, "eclipse-settings.key.production");
+                keyChip(keys, StallOverlay.key, "eclipse-settings.key.stalls");
+                keyChip(keys, EclipseWiki.entryKey, "eclipse-settings.key.wiki");
+                keyChip(keys, UpgradePlanner.key, "eclipse-settings.key.upgrade");
+            }).growX().left();
+            r.add(action(null, Core.bundle.get("eclipse-settings.keys.change"), () -> ui.controls.show())).height(40f).top().padLeft(24f);
         }).growX().padTop(10f).padBottom(10f).row();
         content.image(Tex.whiteui).color(line).height(1f).growX().row();
     }
 
-    /** A key binding as a gold chip, and what it does. Nothing for a key that isn't registered (mobile). */
-    static void keyChip(Table row, @Nullable KeyBind key, String label){
+    /** A key binding as a gold chip, and what it does, on a line of its own. Nothing for a key that isn't registered (mobile). */
+    static void keyChip(Table keys, @Nullable KeyBind key, String label){
         if(key == null) return;
-        row.table(chamfer(chipFill, steel, 5f), c -> c.add(EclipseWiki.keyName(key)).fontScale(0.75f).color(accent).pad(3f, 9f, 3f, 9f)).padRight(8f);
-        row.add(Core.bundle.get(label)).fontScale(0.8f).padRight(26f);
+        keys.table(chamfer(chipFill, steel, 5f), c -> c.add(EclipseWiki.keyName(key)).with(EclipseFonts.crisp(0.75f)).color(accent).pad(3f, 9f, 3f, 9f)).padRight(10f);
+        keys.add(Core.bundle.get(label)).with(EclipseFonts.crisp(0.8f)).wrap().growX().get().setAlignment(Align.left);
+        keys.row();
     }
 
     /** An on/off switch: a gold track with the knob on the right when on. */

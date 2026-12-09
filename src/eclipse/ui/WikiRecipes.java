@@ -194,8 +194,8 @@ class WikiRecipes{
         box.table(r -> {
             r.left();
             if(icon != null) r.image(icon).size(22f).padRight(6f);
-            r.add(name).color(nameColor).fontScale(0.85f).left().growX();
-            r.add(value).color(cyan).fontScale(0.85f).right().padLeft(8f);
+            r.add(name).color(nameColor).with(EclipseFonts.crisp(0.85f)).left().growX();
+            r.add(value).color(cyan).with(EclipseFonts.crisp(0.85f)).right().padLeft(8f);
         }).growX().row();
     }
 

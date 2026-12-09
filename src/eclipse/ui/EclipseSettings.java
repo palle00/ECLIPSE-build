@@ -115,6 +115,17 @@ public class EclipseSettings{
                     }).left().padTop(3f).row();
                 }
             });
+            t.pref(new mindustry.ui.dialogs.SettingsMenuDialog.SettingsTable.Setting(FontChoice.setting){
+                @Override
+                public void add(mindustry.ui.dialogs.SettingsMenuDialog.SettingsTable table){
+                    table.table(r -> {
+                        r.left();
+                        r.add(Core.bundle.get("setting." + FontChoice.setting + ".name")).left().padRight(12f);
+                        r.button(b -> b.label(() -> FontChoice.picked().name()).pad(0f, 12f, 0f, 12f),
+                            mindustry.ui.Styles.defaultb, () -> EclipseSettingsDialog.showFonts(() -> {})).height(40f);
+                    }).left().padTop(3f).row();
+                }
+            });
             for(Setting s : all){
                 if(s.kind == Kind.toggle){
                     t.checkPref(s.key, s.def != 0, v -> apply());

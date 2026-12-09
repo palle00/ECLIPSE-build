@@ -35,7 +35,7 @@ public class EclipseWidgets{
 
     /** A small tag in a colour ("TIER III · 480/s", "HEAT 8"). */
     public static void tag(Table t, String text, Color color){
-        t.table(solid(raised), b -> b.add(text.toUpperCase()).color(color).fontScale(0.75f).pad(2f, 7f, 2f, 7f)).pad(2f);
+        t.table(solid(raised), b -> b.add(text.toUpperCase()).color(color).with(EclipseFonts.crisp(0.75f)).pad(2f, 7f, 2f, 7f)).pad(2f);
     }
 
     /**
@@ -73,7 +73,7 @@ public class EclipseWidgets{
     public static void header(Table t, String text){
         t.table(h -> {
             h.left();
-            h.add(text.toUpperCase()).color(dim).fontScale(0.8f).padRight(10f);
+            h.add(text.toUpperCase()).color(dim).with(EclipseFonts.crisp(0.8f)).padRight(10f);
             h.image().color(steel).height(1f).growX();
         }).growX().padTop(14f).padBottom(6f).row();
     }

@@ -148,7 +148,7 @@ class WikiBrowse{
                 b.table(t -> {
                     t.left().defaults().left();
                     t.add(Core.bundle.get(s.key)).color(Color.white).ellipsis(true).width(tile - 80f).row();
-                    t.add(String.valueOf(entries.size)).color(dim).fontScale(0.8f);
+                    t.add(String.valueOf(entries.size)).color(dim).with(EclipseFonts.crisp(0.8f));
                 }).growX();
             }, tileStyle, () -> {
                 wiki.openGroups.add(s.key);

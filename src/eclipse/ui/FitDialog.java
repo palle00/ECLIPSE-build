@@ -1,5 +1,6 @@
 package eclipse.ui;
 
+import arc.graphics.g2d.*;
 import arc.scene.*;
 import arc.scene.ui.*;
 import arc.scene.ui.layout.*;
@@ -53,6 +54,7 @@ class FitDialog{
             if(!d.fillParent){
                 d.setFillParent(true);
                 d.setScale(1f);
+                fitText(d, 1f);
                 d.setKeepWithinStage(true);
                 d.invalidate();
             }
@@ -68,6 +70,7 @@ class FitDialog{
         d.setSize(w / k, h / k);
         d.setOrigin(Align.center); //scaled about its centre, and Dialog centres it: it covers the screen exactly
         d.centerWindow();
+        fitText(d, k);
     }
 
     /** The most width cut off inside a widening vertical-only scroll pane under e (negative: the least room to spare), or max if none. */
@@ -78,6 +81,28 @@ class FitDialog{
         }
         if(e instanceof Group g) for(Element child : g.getChildren()) max = cutOff(d, child, max);
         return max;
+    }
+
+    /**
+     * Keeps the text of a dialog drawn scaled by {@code k} as sharp as a scale transform allows: a dialog can't be built
+     * again at its size the way menus are (EclipseFonts.scaled). The transform would stretch each baked font like
+     * fontScale does; instead every label is baked k times larger and drawn at 1/k, so its letters reach the screen at
+     * their baked size (though the transform still puts them between pixels). Laid out the same, as a label's size in
+     * the dialog barely changes. Cheap every frame: only labels that are new or were made for another k are baked again.
+     */
+    static void fitText(Group group, float k){
+        k = EclipseFonts.step(k);
+        for(Element e : group.getChildren()){
+            //labels in other fonts (icons, logic) keep them: they are left as the transform draws them
+            if(e instanceof Label label && (EclipseFonts.scales.containsKey(label) || EclipseFonts.isGameFont(label.getStyle().font))){
+                //a label first seen here keeps the size it was given: a vanilla label may have its own font scale
+                float scale = EclipseFonts.scales.computeIfAbsent(label, l -> l.getFontScaleX());
+                Font font = EclipseFonts.get(EclipseFonts.isOutline(label.getStyle().font) ? EclipseFonts.Kind.outline : EclipseFonts.Kind.plain, scale * k);
+                if(label.getStyle().font != font || Math.abs(label.getFontScaleX() * k - 1f) > 0.001f) EclipseFonts.apply(label, font, k);
+            }else if(e instanceof Group g){
+                fitText(g, k);
+            }
+        }
     }
 
     /** Whether e gets wider with the dialog: every cell between them stretches sideways and has no fixed width. */

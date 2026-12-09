@@ -32,7 +32,7 @@ class WikiGuides{
         String id = guide.id;
         float w = wiki.textWidth();
         GuideChapters.Chapter ch = chapters.get(index);
-        if(chapters.size > 1) wiki.page.add(ch.title).color(accent).fontScale(1.15f).padBottom(6f).row();
+        if(chapters.size > 1) wiki.page.add(ch.title).color(accent).with(EclipseFonts.crisp(1.15f)).padBottom(6f).row();
         WikiUI.text(wiki.page, ch.body, w);
 
         //the checklist: rows tick themselves from the player's base
@@ -74,7 +74,7 @@ class WikiGuides{
             r.table(tt -> {
                 tt.left().defaults().left();
                 tt.add(text.title).row();
-                tt.add(text.text).color(subtle).fontScale(0.85f).wrap().width(width - 300f);
+                tt.add(text.text).color(subtle).with(EclipseFonts.crisp(0.85f)).wrap().width(width - 300f);
             }).growX();
             if(built >= 0 && done){
                 r.add(Core.bundle.format("eclipse-wiki.checklist.built", built)).color(good).right().padLeft(10f);

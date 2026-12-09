@@ -207,7 +207,8 @@ public class EclipseWiki extends BaseDialog{
         if(!narrow){
             bar.button(Icon.right, iconButton(), 20f, this::goForward).size(44f).padLeft(4f).disabled(b -> forward.isEmpty()).tooltip("@eclipse-wiki.forward");
             bar.button(Core.bundle.get("eclipse-wiki.browse"), plainLink(), () -> openBrowse(false))
-                .checked(b -> current != null && browse.equals(current.target) && query.isEmpty()).height(44f).padLeft(12f);
+                .checked(b -> current != null && browse.equals(current.target) && query.isEmpty()).height(44f).padLeft(12f)
+                .get().getLabel().setWrap(false); //the crumbs and the search give way, not this word
             bar.label(this::crumbs).left().growX().minWidth(0f).ellipsis(true).padLeft(4f);
         }
         bar.table(s -> search = EclipseWidgets.searchBox(s, query, "eclipse-wiki.search.hint", text -> {
@@ -216,8 +217,10 @@ public class EclipseWiki extends BaseDialog{
             if(query.isEmpty() && !was) return;
             open(browse, null, current == null || !browse.equals(current.target));
         })).growX().maxWidth(narrow ? 10000f : 460f).height(44f).padLeft(narrow ? 8f : 12f);
-        bar.button(narrow ? "" : Core.bundle.get("eclipse-production"), Icon.chartBar, crossLink(), ProductionDialog::open)
-            .disabled(b -> !state.isGame()).height(44f).padLeft(8f).get().getLabelCell().padLeft(narrow ? 0f : 6f);
+        TextButton production = bar.button(narrow ? "" : Core.bundle.get("eclipse-production"), Icon.chartBar, crossLink(), ProductionDialog::open)
+            .disabled(b -> !state.isGame()).height(44f).padLeft(8f).get();
+        production.getLabelCell().padLeft(narrow ? 0f : 6f);
+        production.getLabel().setWrap(false);
         EclipseWidgets.closeButton(bar, this::hide);
     }
 
@@ -242,7 +245,7 @@ public class EclipseWiki extends BaseDialog{
     void navButton(Drawable icon, String key, Runnable action, Boolp here){
         bottomNav.button(b -> {
             b.image(icon).size(22f).update(i -> i.setColor(here.get() ? accent : dim)).row();
-            b.add(Core.bundle.get(key)).fontScale(0.75f).update(l -> l.setColor(here.get() ? accent : dim));
+            b.add(Core.bundle.get(key)).with(EclipseFonts.crisp(0.75f)).update(l -> l.setColor(here.get() ? accent : dim));
         }, sideRow(), action);
     }
 
@@ -432,7 +435,7 @@ public class EclipseWiki extends BaseDialog{
 
     /** Width for running text (kept readable). */
     float textWidth(){
-        return Math.min(pageWidth(), 760f);
+        return Math.min(pageWidth(), 760f * FontChoice.widthFactor());
     }
 
     /** Width for cards, tables and pictures: the whole page. */
