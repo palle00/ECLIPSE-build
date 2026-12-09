@@ -56,10 +56,13 @@ public class Assembler extends Machine{
         return assembler = new RecipeCrafter("assembler"){{
             requirements(Category.crafting, with(Items.titanium, 80, Items.lead, 60, Items.silicon, 40, Items.graphite, 40, titaniumGear, 10, titaniumRod, 10));
             size = 3;
+            //each arm swings between its bin (+swing) and the fixture (-swing) about its turret, carrying a part in
             drawer = new DrawMulti(new DrawDefault(),
-                new Animations.DrawMove("-arm-l"){{ pivotX = -8.25f; pivotY = -5.5f; swing = 12f; period = 80f; }},
-                new Animations.DrawMove("-arm-r"){{ pivotX = 8.25f; pivotY = -5.5f; swing = -12f; period = 80f; }},
-                new DrawParticles(){{ color = Color.valueOf("ffd9a0"); y = -1.5f; particles = 6; particleRad = 2.5f; particleSize = 0.7f; particleLife = 20f; }});
+                new Animations.DrawMove("-arm-l"){{ pivotX = -6.25f; pivotY = -5.25f; swing = 22.5f; period = 80f; }},
+                new Animations.DrawMove("-arm-l-part"){{ pivotX = -6.25f; pivotY = -5.25f; swing = 22.5f; period = 80f; oneWay = true; }},
+                new Animations.DrawMove("-arm-r"){{ pivotX = 6.25f; pivotY = -5.25f; swing = -22.5f; period = 80f; }},
+                new Animations.DrawMove("-arm-r-part"){{ pivotX = 6.25f; pivotY = -5.25f; swing = -22.5f; period = 80f; oneWay = true; }},
+                new DrawParticles(){{ color = Color.valueOf("ffd9a0"); particles = 6; particleRad = 2.5f; particleSize = 0.7f; particleLife = 20f; }});
             health = 600;
             itemCapacity = 20;
             liquidCapacity = 20f;

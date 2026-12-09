@@ -20,6 +20,7 @@ public class GearPress extends Machine{
         name = "Gear Press";
         description = "Presses metal into gears. Select the gear to make: copper gears (tier I power), titanium gears (tier II) or superalloy gears (tier III).";
         kind = Kind.press;
+        rotorSpeed = 0.75f;
         wiki = """
             Presses every gear: tap it and pick the gear to make. Copper gears need tier I power (30/s), titanium gears tier II (120/s), superalloy gears tier III (480/s). One of the first ECLIPSE machines to build.
             """;

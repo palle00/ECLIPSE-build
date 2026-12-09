@@ -45,6 +45,7 @@ production panel and logic without being registered anywhere.
 | ![](../src/eclipse/content/materials/electronics/control-unit.png) | **[Interface](ui.md)** | Every screen and HUD element, settings, keys, styles, and hooking into the game's UI safely |
 | ![](../src/eclipse/content/materials/electronics/circuit-board.png) | **[Wiki and texts](wiki-and-texts.md)** | Where every text lives, bundle keys, page markup and the guide files |
 | ![](../src/eclipse/content/materials/aetherite/aetherite.png) | **[Sprites and sounds](sprites-and-sounds.md)** | Sprite names and layers, the pixel art tool, review sheets, sounds |
+| ![](../src/eclipse/content/materials/glass/reinforced-glass.png) | **[Drawing sprites](drawing-sprites.md)** | Vanilla's sprite rules for blocks, machines, turrets, units and items, team colour, and the drawing tools |
 
 ## Common tasks
 
@@ -62,3 +63,4 @@ production panel and logic without being registered anywhere.
 | Add a logic field | [Logic › Adding a field](logic.md#adding-a-field) |
 | Write or change a guide | [Wiki and texts › Guides](wiki-and-texts.md#guides) |
 | Add a sound | [Sprites and sounds › Sounds](sprites-and-sounds.md#sounds) |
+| Draw a sprite that looks like vanilla's | [Drawing sprites](drawing-sprites.md) |

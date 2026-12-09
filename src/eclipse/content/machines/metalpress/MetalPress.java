@@ -8,6 +8,7 @@ import mindustry.content.*;
 import mindustry.ctype.*;
 import mindustry.type.*;
 import mindustry.world.*;
+import mindustry.world.draw.*;
 
 import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.aluminium.Aluminium.*;
@@ -37,6 +38,11 @@ public class MetalPress extends Machine{
             size = 2;
             health = 260;
             itemCapacity = 10;
+            //the rollers turn (ridges stepping along the sheet's way out) and their drive gears spin, the top pair
+            //against the bottom pair; gear offsets in world units from the centre
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 4; interval = 3f; sine = false; }},
+                Animations.spin("-gear", 4f, -5.5f, 2.125f), Animations.spin("-gear", 4f, 5.5f, 2.125f),
+                Animations.spin("-gear", -4f, -5.5f, -2.125f), Animations.spin("-gear", -4f, 5.5f, -2.125f));
             recipe(1, 40f, with(Items.copper, 2), with(copperPlate, 1));
             recipe(1, 40f, with(Items.lead, 2), with(leadPlate, 1));
             recipe(2, 50f, with(Items.titanium, 2), with(titaniumPlate, 1));

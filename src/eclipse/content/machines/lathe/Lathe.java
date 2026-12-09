@@ -32,7 +32,9 @@ public class Lathe extends Machine{
         return lathe = new RecipeCrafter("lathe"){{
             requirements(Category.crafting, with(Items.titanium, 40, Items.lead, 30, Items.graphite, 20, copperGear, 10));
             size = 2;
-            drawer = new DrawMulti(new DrawDefault(), Animations.spin("-chuck", 10f, -2.5f, 1.25f), new Animations.DrawMove("-carriage"){{ slideX = 2.5f; period = 120f; }});
+            //the chuck, rod and lead screw turn; the carriage slides along the bed under the rod
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 4; interval = 3f; sine = false; }},
+                new Animations.DrawMove("-carriage"){{ slideX = 1f; period = 120f; }});
             health = 260;
             itemCapacity = 10;
             recipe(2, 30f, with(titaniumRod, 1), with(titaniumBolt, 2));

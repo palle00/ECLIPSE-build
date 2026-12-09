@@ -36,7 +36,7 @@ public class Animations{
             parts.insert(main + 1, new DrawPress());
             boolean hasGlow = parts.contains(d -> d instanceof DrawGlowRegion || d instanceof DrawHeatOutput);
             if(!hasGlow){
-                DrawGlowRegion glow = new DrawGlowRegion();
+                DrawGlowRegion glow = c instanceof RecipeCrafter ? new RecipeGlow() : new DrawGlowRegion();
                 glow.color = productColor(c);
                 glow.alpha = 0.75f;
                 parts.add(glow);
@@ -51,6 +51,62 @@ public class Animations{
         if(c.outputLiquid != null) return c.outputLiquid.liquid.color;
         if(c.outputLiquids != null && c.outputLiquids.length > 0) return c.outputLiquids[0].liquid.color;
         return Pal.accent;
+    }
+
+    /**
+     * A RecipeCrafter's glow, in the colour of what its current recipe makes: such a block has no single output, so
+     * {@link #productColor} would give every recipe the same accent colour.
+     */
+    static class RecipeGlow extends DrawGlowRegion{
+        Color base;
+
+        @Override
+        public void draw(Building build){
+            //color points at an item's own Color, so swap the reference and never set() it
+            if(base == null) base = color;
+            Color c = recipeColor(build);
+            color = c == null ? base : c;
+            super.draw(build);
+        }
+    }
+
+    /** The colour of what a RecipeCrafter's current recipe makes, or null when none is selected. */
+    static Color recipeColor(Building build){
+        Recipe r = build instanceof RecipeCrafter.RecipeBuild b ? b.recipe : null;
+        return r == null ? null : r.outputs.length > 0 ? r.outputs[0].item.color
+            : r.liquidOutputs.length > 0 ? r.liquidOutputs[0].liquid.color : null;
+    }
+
+    /**
+     * Draws "&lt;block&gt;&lt;suffix&gt;", a white mask, in the colour of what the current recipe makes, whether or
+     * not the machine is working, like the metal showing in the ore it crushes. Nothing while no recipe is selected.
+     */
+    public static class DrawRecipeTint extends DrawBlock{
+        public String suffix;
+        public TextureRegion region;
+
+        public DrawRecipeTint(String suffix){
+            this.suffix = suffix;
+        }
+
+        @Override
+        public void load(Block block){
+            region = Core.atlas != null && Core.atlas.has(block.name + suffix) ? Core.atlas.find(block.name + suffix) : null;
+        }
+
+        @Override
+        public void draw(Building build){
+            Color c = recipeColor(build);
+            if(region == null || c == null) return;
+            Draw.color(c);
+            Draw.rect(region, build.x, build.y);
+            Draw.color();
+        }
+
+        @Override
+        public TextureRegion[] icons(Block block){
+            return new TextureRegion[0];
+        }
     }
 
     /**
@@ -103,10 +159,14 @@ public class Animations{
      * Draws "&lt;block&gt;&lt;suffix&gt;", a full-size layer, moving back and forth while the machine works: it swings
      * by {@code swing} degrees about a pivot, and/or slides by {@code slideX, slideY}. Pivot and slide are in world
      * units from the block centre (y up). One back-and-forth takes {@code period} ticks of production progress.
+     * With {@code oneWay} it only shows on the way from +swing/+slide to -swing/-slide, like a part an arm carries
+     * in, and stays out of the build-menu icon. With {@code byCraft} it moves once from -swing/-slide to
+     * +swing/+slide during each craft instead, in step with {@link DrawStages}.
      */
     public static class DrawMove extends DrawBlock{
         public String suffix;
         public float pivotX, pivotY, swing, slideX, slideY, period = 90f, phase;
+        public boolean oneWay, byCraft;
         public TextureRegion region;
 
         public DrawMove(String suffix){
@@ -121,14 +181,50 @@ public class Animations{
         @Override
         public void draw(Building build){
             if(region == null) return;
-            float s = Mathf.sin(build.totalProgress() * Mathf.PI2 / period + phase);
+            float a = build.totalProgress() * Mathf.PI2 / period + phase;
+            if(oneWay && Mathf.cos(a) >= 0f) return;
+            float s = byCraft ? build.progress() * 2f - 1f : Mathf.sin(a);
             float w = region.width * region.scl(), h = region.height * region.scl();
             Draw.rect(region, build.x + slideX * s, build.y + slideY * s, w, h, w / 2f + pivotX, h / 2f + pivotY, swing * s);
         }
 
         @Override
         public TextureRegion[] icons(Block block){
-            return region == null ? new TextureRegion[0] : new TextureRegion[]{region};
+            return region == null || oneWay ? new TextureRegion[0] : new TextureRegion[]{region};
+        }
+    }
+
+    /**
+     * Draws full-size layers "&lt;block&gt;&lt;suffix&gt;0" to "...&lt;count - 1&gt;" one after another as a craft
+     * goes on: layer k shows from progress (k + 0.5) / count until the craft ends, like parts placed on a board.
+     */
+    public static class DrawStages extends DrawBlock{
+        public String suffix;
+        public int count;
+        public TextureRegion[] regions;
+
+        public DrawStages(String suffix, int count){
+            this.suffix = suffix;
+            this.count = count;
+        }
+
+        @Override
+        public void load(Block block){
+            regions = new TextureRegion[count];
+            for(int i = 0; i < count; i++) regions[i] = Core.atlas != null ? Core.atlas.find(block.name + suffix + i) : null;
+        }
+
+        @Override
+        public void draw(Building build){
+            float p = build.progress();
+            for(int i = 0; i < count && p >= (i + 0.5f) / count; i++){
+                if(regions[i] != null && regions[i].found()) Draw.rect(regions[i], build.x, build.y);
+            }
+        }
+
+        @Override
+        public TextureRegion[] icons(Block block){
+            return new TextureRegion[0];
         }
     }
 

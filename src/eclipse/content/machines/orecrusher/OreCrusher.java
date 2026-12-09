@@ -34,7 +34,14 @@ public class OreCrusher extends Machine{
         return oreCrusher = new RecipeCrafter("ore-crusher"){{
             requirements(Category.crafting, with(Items.copper, 60, Items.lead, 40, Items.graphite, 30, copperGear, 15, titaniumGear, 10));
             size = 2;
-            drawer = new DrawMulti(new DrawDefault(), Animations.spin("-roller", 5f, -3.25f, 0f), Animations.spin("-roller", -5f, 3.25f, 0f));
+            //the ore's flecks in the metal's colour, the rolls turning in toward the nip, and a ram in each corner
+            //pumping toward the centre (slides in world units along its diagonal)
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawRecipeTint("-ore"),
+                new DrawFrames(){{ frames = 4; interval = 3f; sine = false; }},
+                new Animations.DrawMove("-ram0"){{ slideX = -0.265f; slideY = -0.265f; period = 30f; }},
+                new Animations.DrawMove("-ram1"){{ slideX = -0.265f; slideY = 0.265f; period = 30f; }},
+                new Animations.DrawMove("-ram2"){{ slideX = 0.265f; slideY = 0.265f; period = 30f; }},
+                new Animations.DrawMove("-ram3"){{ slideX = 0.265f; slideY = -0.265f; period = 30f; }});
             health = 320;
             itemCapacity = 10;
             recipe(1, 60f, with(Items.scrap, 3), with(crushedOre, 2, Items.sand, 1)); //scrap for the ore washer, on any map
