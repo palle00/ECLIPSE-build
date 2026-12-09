@@ -343,20 +343,26 @@ public class EclipseMenu{
             grid.add(button(b, Kind.cell, cellWidth, tag)).size(cellWidth, Kind.cell.height).padRight(i % 2 == 0 ? gap : 0f).padBottom(gap);
             if(i % 2 == 1) grid.row();
         }
-        //Settings and Quit share the next grid slot, half a button each
+        //Settings and Quit: half a button each in the last row's free slot, or (when the row is full, as without
+        //Steam's Workshop button) a full slot each on a row of their own
+        boolean share = cells.size % 2 == 1;
         Table util = new Table();
         float halfWidth = (cellWidth - gap) / 2f;
+        int placed = 0;
         for(MenuButton b : all){
             String k = key(b);
             //Settings opens ECLIPSE's settings screen, the same one the pause menu opens
             if("settings".equals(k) && EclipseSettingsDialog.instance != null) b = new MenuButton(b.text, b.icon, () -> EclipseSettingsDialog.instance.show());
-            if("settings".equals(k) || "quit".equals(k)){
-                //the gap goes after the first of the two: decided before adding it, or every button counts as the second
-                boolean first = !util.hasChildren();
+            if(!"settings".equals(k) && !"quit".equals(k)) continue;
+            //the gap goes after the first of the two
+            boolean first = placed++ == 0;
+            if(share){
                 util.add(button(b, Kind.small, halfWidth, null)).size(halfWidth, Kind.small.height).padRight(first ? gap : 0f);
+            }else{
+                grid.add(button(b, Kind.cell, cellWidth, null)).size(cellWidth, Kind.cell.height).padRight(first ? gap : 0f).padBottom(gap);
             }
         }
-        if(util.hasChildren()) grid.add(util).size(cellWidth, Kind.cell.height).padRight(cells.size % 2 == 0 ? gap : 0f).padBottom(gap).left();
+        if(util.hasChildren()) grid.add(util).size(cellWidth, Kind.cell.height).padBottom(gap).left();
         column.add(grid).left().padBottom(16f - gap).row();
 
         column.add(Core.bundle.get("eclipse-menu.keys")).with(EclipseFonts.crisp(0.65f)).color(dim).left();
