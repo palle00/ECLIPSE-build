@@ -12,6 +12,16 @@ version = modVersionMatcher.group(1)
 
 sourceSets.main.java.srcDirs = ["src", "build-gen/src"]
 
+tasks.register("generateDefinitionList", Exec) {
+    group = "build"
+    description = "Generate DefinitionList and stage content sprites (required before compile)."
+    commandLine "python3", ".github/scripts/prepare_build.py"
+}
+
+tasks.named("compileJava") {
+    dependsOn "generateDefinitionList"
+}
+
 repositories {
     mavenCentral()
     maven { url "https://jitpack.io" }
