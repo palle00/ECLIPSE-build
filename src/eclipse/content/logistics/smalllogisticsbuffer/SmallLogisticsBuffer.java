@@ -16,7 +16,7 @@ public class SmallLogisticsBuffer extends BlockDefinition{
 
     public SmallLogisticsBuffer(){
         name = "Small Logistics Buffer";
-        description = "Smooths uneven supply: stores up to 60 items from the back and sides and exports them through the front at up to 60 items/s.\nCan keep a reserve of one item.";
+        description = "Smooths uneven supply: stores up to 60 items from the back and sides and exports them through the front at up to 20 items/s.\nCan keep a reserve of one item.";
         wiki = """
             Stores up to 60 items from its back and sides and exports them through the front. It can keep a minimum of one item type that is never exported.
             """;
@@ -29,7 +29,7 @@ public class SmallLogisticsBuffer extends BlockDefinition{
             size = 2;
             health = 300;
             capacity = 60;
-            itemsPerSecond = 60f;
+            itemsPerSecond = 20f;
         }};
     }
 

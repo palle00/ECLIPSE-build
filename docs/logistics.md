@@ -162,13 +162,26 @@ Belt and conduit tiers are families in `src/eclipse/content/transport/` (`convey
 | Belt | 60 items/s |
 | Conduit | 6,000 liquid/s |
 
-`Conveyors` also speeds up three vanilla blocks to keep up, without changing their cost, size or range:
+Each family also has two tiers of the blocks that cross and bridge them, so a faster belt or conduit needs a matching
+junction and bridge. The vanilla ones cover the first tier: the junction and bridge conveyor are brought up to the
+aluminium belt's 20 items/s (from about 13 and 11), the bridge and phase conduit down to the plated conduit's 3,000/s
+(from 6,000):
 
-| Vanilla block | Before |
-|---|--:|
-| Junction | about 25 items/s |
-| Bridge conveyor | about 22 items/s |
-| Phase conveyor | about 30 items/s |
+| | Vanilla | Chromium | Carbide |
+|---|--:|--:|--:|
+| Junction | 20 items/s | 40 | 60 |
+| Bridge conveyor | 20 items/s | 40 | 60 |
+| Phase conveyor | 30 items/s | 40 | 60 |
+| Bridge conduit | 3,000 liquid/s | 4,800 | 6,000 |
+| Phase conduit | 3,000 liquid/s | 4,800 | 6,000 |
+
+The chromium tier is for the chromium and superalloy belts and conduits, the carbide tier for the carbide and surge ones;
+those belts and conduits place their tier's junction and bridge when dragged across something (`junctionReplacement`,
+`bridgeReplacement`). The vanilla liquid junction holds no liquid: it hands it straight to the next block, so it is
+always as fast as the conduits around it and needs no tiers. Throughputs are checked in `LogisticsTests.bridgeTiers`.
+
+ECLIPSE routers are capped to match: the Small Logistics Buffer at 20 items/s, the Distribution Hub and Line Balancer
+at 40, the Industrial Logistics Buffer at 60.
 
 Polymer and metal conduits resist corrosion; ordinary ones don't (see [Game systems](systems.md#corrosion)).
 

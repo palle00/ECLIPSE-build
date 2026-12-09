@@ -18,9 +18,9 @@ public class DistributionHub extends BlockDefinition{
 
     public DistributionHub(){
         name = "Distribution Hub";
-        description = "A 2x2 routing junction: four item rules to the left, front or right, plus a fallback side. Input from the back.\nHandles 60 items/s. Needs a little power.";
+        description = "A 2x2 routing junction: four item rules to the left, front or right, plus a fallback side. Input from the back.\nHandles 40 items/s. Needs a little power.";
         wiki = """
-            A 2x2 sorter with four item rules and a fallback side, at 60 items per second. Needs a little power.
+            A 2x2 sorter with four item rules and a fallback side, at 40 items per second. Needs a little power.
             """;
     }
 
@@ -31,7 +31,7 @@ public class DistributionHub extends BlockDefinition{
             size = 2;
             health = 400;
             slots = 4;
-            itemsPerSecond = 60f;
+            itemsPerSecond = 40f;
             consumePower(0.3f);
         }};
     }

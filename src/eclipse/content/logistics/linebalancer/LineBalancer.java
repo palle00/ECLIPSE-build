@@ -18,7 +18,7 @@ public class LineBalancer extends BlockDefinition{
 
     public LineBalancer(){
         name = "Line Balancer";
-        description = "Shares one supply fairly across up to four production lines (every building on its left, front and right): evenly, by ratio, or by priority. Input from the back.\nHandles 60 items/s. Needs power.";
+        description = "Shares one supply fairly across up to four production lines (every building on its left, front and right): evenly, by ratio, or by priority. Input from the back.\nHandles 40 items/s. Needs power.";
         wiki = """
             A 2x2 splitter that shares one supply fairly between up to four buildings on its left, front and right. Needs power.
             """;
@@ -32,7 +32,7 @@ public class LineBalancer extends BlockDefinition{
             health = 400;
             maxBranches = 4;
             perBuilding = true;
-            itemsPerSecond = 60f;
+            itemsPerSecond = 40f;
             consumePower(0.3f);
         }};
     }
