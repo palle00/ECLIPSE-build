@@ -10,13 +10,25 @@ that eats through ordinary pipes.
 There is a war side too: 19 new turrets, two new unit lines, three enemy factions that join your waves, and a planet
 for each of them.
 
-All in all it adds 144 buildings, 93 materials, 29 liquids and gases, 70 upgrade modules, 30 units and 8 ores.
+All in all it adds 167 buildings, 141 items, 66 liquids and gases, 71 upgrade modules, 32 units and 13 ores.
 
 **[Download the latest release](https://github.com/palle00/ECLIPSE-build/releases/latest)** &nbsp;·&nbsp;
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3838312796) &nbsp;·&nbsp;
 [Discord](https://discord.gg/tbeqDZed2) &nbsp;·&nbsp; [Report a bug](https://github.com/palle00/ECLIPSE-build/issues)
 
 ![A night-time ECLIPSE base](docs/images/hero-night.png)
+
+## New in 2.0
+
+- Every block, unit, item and liquid is redrawn in the game's own style, and machines act out their job while they work.
+- You can dig tunnels through mountains. See [Digging tunnels](#digging-tunnels).
+- The Tide's submarines attack on its own planet too.
+- Item lists have a search box, and the Codex and the production panel fit phones held upright.
+
+The full list is in the [release notes](https://github.com/palle00/ECLIPSE-build/releases/tag/v2.0.0), and in the game
+under What's new.
+
+![Machines at work](docs/images/machines.gif)
 
 ## Installing
 
@@ -48,6 +60,8 @@ A good first order:
 3. Drop a Flow Meter into any belt to see how many items per second pass through it.
 4. Once titanium flows, add a Metal Press, a Lathe and an Assembler for the parts the mid game is built from.
 
+![The Codex](docs/images/wiki.png)
+
 When something stops, the machine tells you why ("Brine has nowhere to go", "No heat", "Underpowered: needs 480/s").
 The production panel (O, or the button in the Codex) shows what your base makes and uses, what runs short and which
 machines are stuck. K marks every stopped machine on the map.
@@ -73,26 +87,40 @@ Some other things you will run into:
 - Furnaces and reactors run on heat from heaters, geothermal taps or a fission reactor. Heat can be passed along with
   heat exchangers and kept in thermal storage.
 - The new ore veins are real minerals: pentlandite, chromite, cobaltite, wolframite, molybdenite, three platinum ores
-  (native platinum, isoferroplatinum, cooperite), gold-bearing quartz and bauxite. Crushing gives 1 metal per ore; flotation, smelting,
-  leaching and pressure leaching give 1.25, 1.5, 2 and 3. Platinum can also be refined through aqua regia for 2.5 per ore. Scrap can be washed for
-  metals on any map.
+  (native platinum, isoferroplatinum, cooperite), gold-bearing quartz, bauxite, fluorite and phosphate rock. The only
+  invented one is aetherite. Crushing gives 1 metal per ore; flotation, smelting, leaching and pressure leaching give
+  1.25, 1.5, 2 and 3. Platinum can also be refined through aqua regia for 2.5 per ore. Scrap can be washed for metals
+  on any map.
 - Power goes from fuel cells, methane turbines and biofuel engines up through solar farms and combined-cycle turbines
   to fission, breeder and fusion reactors. At the very end is the World Engine, which is built in six stages.
 - The Lattice Drill spreads over a whole ore patch and mines all of it through one building. Coolant speeds it up, by
   up to 2.65x with liquid nitrogen.
-- A pair of Boring Machines digs a tunnel through solid rock with explosives, or dissolves it with the right acid.
-  A wide tunnel needs supports, or it caves in on whatever you built there.
 - A Component Depot keeps your core stocked with parts, so you don't run out halfway through building something.
 
-The sprites are drawn in vanilla's pixel style, and machines are animated while they work.
+![Blast Furnaces and Electric Furnaces, each line ending in a Vacuum Freezer](docs/images/smelting.png)
 
-![ECLIPSE machines](docs/images/smelting.png)
-
-| Chemistry | Fission power |
+| Chemistry | Power |
 |---|---|
-| ![Chemistry](docs/images/chemistry.png) | ![Fission reactor](docs/images/fission.png) |
+| ![Chemistry](docs/images/chemistry.png) | ![Fission, fusion, a combined-cycle turbine and solar farms](docs/images/fission.png) |
 | Components | Lattice Drill |
 | ![Component production](docs/images/components.png) | ![Lattice Drill](docs/images/lattice.png) |
+
+### Digging tunnels
+
+Place two Boring Machines on opposite sides of a mountain, link them and start them. They dig towards each other and
+leave a permanent tunnel, up to 30 tiles long and 4 wide. The Advanced Boring Machine manages 60 tiles and 8 wide.
+
+![Two Advanced Boring Machines dig a tunnel, sped up](docs/images/tunnel.gif)
+
+- They blast the rock with ANFO or Blast Compound, cooled with cryofluid, or dissolve it with a liquid that suits it: water for ice
+  and sand, acids or lye for harder stone.
+- The more rock they cut at once, the slower they go, so a narrow tunnel is done much sooner than a wide one.
+- Tunnels wider than 2 tiles need supports. Without enough of them the rock comes down again, on whatever you built there.
+- It is dark inside, so bring Illuminators.
+- The machines wear out as they dig. Surge Alloy or an Emergency Repair Dispatch Bay renews them.
+- Ground enemies use your tunnels too.
+
+![A finished tunnel with supports, a belt and a conduit](docs/images/tunnel.png)
 
 ### Upgrade modules
 
@@ -113,7 +141,7 @@ ECLIPSE machines, set their recipe and overclock, and look up recipes.
 
 ## Turrets
 
-![ECLIPSE turrets and walls](docs/images/gallery-turrets-and-walls.png)
+![ECLIPSE turrets](docs/images/gallery-turrets.png)
 
 | Turret | What it does |
 |---|---|
@@ -145,7 +173,7 @@ There are two new unit lines from the vanilla factories: tanks from Reaper to Co
 to Leviathan. On top of those come the Dreadnought, a titan you can only have one of per team, and an Electronic
 Warfare Drone that slows down enemy turrets.
 
-After the Nucleus come two more cores, Bastion and Citadel. They hold more, raise the unit cap, work as a power node and
+After the Nucleus come two more cores, Rampart Keep and Citadel. They hold more, raise the unit cap, work as a power node and
 bring their own builders.
 
 Wave intelligence buildings tell you exactly what the next wave holds (logic displays can show it too), and others
@@ -164,6 +192,8 @@ Custom games and campaign sectors with waves get three factions on top of the ma
 - The Tide comes every 5th wave. Its boats cross both water and land, and each one sprays a liquid that sets up a
   reaction for the others. If the map has a spawn point at sea it also sends submarines, which can't be hit underwater
   until a Sonar has found them.
+
+![The Swarm and the Tide](docs/images/gallery-factions.png)
 
 Every 5th wave can also bring an eclipse, and the chance grows the longer the game goes on. The sky goes dark, and
 until the next wave every enemy is tougher and hits harder.
@@ -191,7 +221,8 @@ players yet, so tell me if anything about it goes out of sync.
 
 ## Translations
 
-ECLIPSE follows the game's language when there is a translation for it. So far there is Russian, made by a player.
+ECLIPSE follows the game's language when there is a translation for it. So far there are Russian and Korean, both made
+by players.
 Settings → ECLIPSE → Language picks a different one, and the change applies the next time you start the game.
 
 To translate ECLIPSE into your language, copy
@@ -222,7 +253,7 @@ modules and planets. [TESTING.md](TESTING.md) explains how to run and write the 
 ## Everything in the mod
 
 <details>
-<summary>Show all 370 items, liquids, blocks and units</summary>
+<summary>Show all 490 items, liquids, blocks and units</summary>
 
 ![All ECLIPSE content](docs/images/content.png)
 
@@ -231,7 +262,8 @@ modules and planets. [TESTING.md](TESTING.md) explains how to run and write the 
 ## Credits
 
 [UnQuis](https://github.com/UnQuis) made the eclipse loading screen and the crisp text, which draws the UI font at the
-size it is shown instead of stretching it.
+size it is shown instead of stretching it. UnQuis also started the terrain excavation: the Boring Machines, the supports and
+the cave-ins.
 
 ## License
 
@@ -240,8 +272,3 @@ ECLIPSE, Copyright (C) 2026 palle00
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE) for the full text.
 
 **Additional term (GPL-3.0 section 7(b)):** If you distribute this work, or any work based on it, you must credit palle00 as the original author of ECLIPSE, with a link to https://github.com/palle00/ECLIPSE-build. The credit must be placed where users can reasonably see it, such as the mod description, the mod's download page, or its README.
-
-## Credits
-
-[UnQuis](https://github.com/UnQuis) made the eclipse loading screen and the crisp text, which draws the UI font at the
-size it is shown instead of stretching it.
