@@ -1,8 +1,10 @@
 package eclipse.content.cores.coreupgrades;
 
 import arc.graphics.*;
+import arc.graphics.g2d.*;
 import eclipse.defs.*;
 import mindustry.content.*;
+import mindustry.entities.*;
 import mindustry.entities.bullet.*;
 import mindustry.entities.pattern.*;
 import mindustry.type.*;
@@ -27,6 +29,14 @@ import static mindustry.type.ItemStack.*;
 public class CoreUpgrades extends ContentFamily{
     public static UnitType delta, epsilon;
     public static Block coreBastion, coreCitadel;
+
+    /** {@link Fx#healBlockFull}, but faint: at full strength bloom turns a block as big as a core solid white. */
+    static final Effect repairFlash = new Effect(30f, e -> {
+        if(!(e.data instanceof Block b)) return;
+        Draw.mixcol(e.color, 1f);
+        Draw.alpha(e.fout() * 0.25f);
+        Draw.rect(b.fullIcon, e.x, e.y);
+    });
 
     public CoreUpgrades(){
         text("core-bastion", "Core: Rampart Keep",
@@ -156,6 +166,8 @@ public class CoreUpgrades extends ContentFamily{
             shootY = 3f;
             mirror = false;
             beamWidth = 0.6f;
+            reload = 40f; //time between two flashes; the healing itself doesn't use it
+            healEffect = repairFlash;
             repairSpeed = repair;
             fractionRepairSpeed = repairFraction;
             targetUnits = false;

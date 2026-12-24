@@ -62,7 +62,9 @@ class CoreTest{
         assertEquals(gamma + 4, volley(CoreUpgrades.epsilon), "Epsilon's volley against Gamma's");
         for(UnitType u : new UnitType[]{CoreUpgrades.delta, CoreUpgrades.epsilon}){
             assertTrue(gun(u).bullet.homingPower >= 0.08f, () -> u.name + "'s bullets don't home");
-            assertTrue(u.weapons.contains(w -> w instanceof RepairBeamWeapon), () -> u.name + " has no repair beam");
+            RepairBeamWeapon beam = (RepairBeamWeapon)u.weapons.find(w -> w instanceof RepairBeamWeapon);
+            assertNotNull(beam, () -> u.name + " has no repair beam");
+            assertTrue(beam.reload >= beam.healEffect.lifetime, () -> u.name + "'s repair flashes overlap and hide the block: one every " + beam.reload + " ticks");
         }
         assertTrue(gun(CoreUpgrades.epsilon).bullet.splashDamage > 0f, "Epsilon's bullets don't explode");
         assertEquals(0f, gun(CoreUpgrades.delta).bullet.splashDamage, "Delta's bullets explode");
