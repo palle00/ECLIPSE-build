@@ -41,7 +41,7 @@ production panel and logic without being registered anywhere.
 
 | | Page | Covers |
 |:-:|---|---|
-| ![](../src/eclipse/content/materials/acids/sulfuric-acid.png) | **[Game systems](systems.md)** | Corrosion, milestones, production statistics, machine status, shield grants, the crash log |
+| ![](../src/eclipse/content/materials/acids/sulfuric-acid.png) | **[Game systems](systems.md)** | Corrosion, milestones, production statistics, machine status, shield grants, terrain excavation, the crash log |
 | ![](../src/eclipse/content/materials/electronics/microchip.png) | **[Logic](logic.md)** | The `esensor`, `econtrol` and `recipe` instructions, and how to add a field |
 | ![](../src/eclipse/content/materials/electronics/transistor.png) | **[QOL mods](../qol/README.md)** | The features also published as mods of their own, how ECLIPSE plugs into them, and making a release |
 | ![](../src/eclipse/content/materials/electronics/control-unit.png) | **[Interface](ui.md)** | Every screen and HUD element, settings, keys, styles, and hooking into the game's UI safely |

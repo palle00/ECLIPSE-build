@@ -23,10 +23,23 @@ import static mindustry.Vars.*;
  * Emergency Repair Dispatch Bay: repairs ONE chosen friendly building in range, fast but from finite stock.
  * Select the bay, then tap the building to service (tap the bay again to clear). Every {@link #healthPerStock} health
  * repaired uses one {@link #stock} item. It never builds, never repairs enemy blocks and never repairs an area,
- * so it is a deliberate service, not a better mender.
+ * so it is a deliberate service, not a better mender. Parts that wear out ({@link Wearing}) are renewed once the health is full.
  */
 public class RepairDispatchBay extends AnimatedBlock{
     public static final Stat serviceStat = new Stat("eclipse-repair-service", StatCat.function);
+
+    /** A building that wears out with use, apart from its health: 1 is worn out. Renewing it all costs as much as its full health. */
+    public interface Wearing{
+        float wear();
+
+        /** Adds wear, or takes it away when negative. */
+        void addWear(float amount);
+    }
+
+    /** Health and wear left to repair, in health. */
+    static float missing(Building b){
+        return b.maxHealth - b.health + (b instanceof Wearing w ? w.wear() * b.maxHealth : 0f);
+    }
 
     public Item stock;
     /** Optional stronger stock, used first when the bay holds it (thermite welding); null: none. */
@@ -85,7 +98,7 @@ public class RepairDispatchBay extends AnimatedBlock{
             Building b = targetBuild();
             if(target == -1) return Core.bundle.get("eclipse-bay.no-target");
             if(b == null) return Core.bundle.get("eclipse-bay.invalid");
-            if(b.health >= b.maxHealth) return Core.bundle.get("eclipse-bay.full");
+            if(missing(b) <= 0f) return Core.bundle.get("eclipse-bay.full");
             if(efficiency <= 0f) return Core.bundle.get("eclipse-bay.no-power");
             if(items.get(stock) <= 0 && (strongStock == null || items.get(strongStock) <= 0) && debt <= 0f) return Core.bundle.format("eclipse-bay.no-stock", stock.localizedName);
             return null;
@@ -101,7 +114,7 @@ public class RepairDispatchBay extends AnimatedBlock{
             animate(repairing);
             repairing = false;
             Building b = targetBuild();
-            if(b == null || b.health >= b.maxHealth || efficiency <= 0f) return;
+            if(b == null || missing(b) <= 0f || efficiency <= 0f) return;
             //pay for the next batch up front, so stock is never overdrawn
             if(debt <= 0f){
                 if(strongStock != null && items.has(strongStock)){
@@ -114,9 +127,11 @@ public class RepairDispatchBay extends AnimatedBlock{
                 }
             }
             float amount = Math.min(Math.min(b.maxHealth * repairFraction, maxRepairPerSecond) * efficiency * delta() / 60f, debt);
-            amount = Math.min(amount, b.maxHealth - b.health);
+            amount = Math.min(amount, missing(b));
             if(amount <= 0f) return;
-            b.heal(amount);
+            float health = Math.min(amount, b.maxHealth - b.health);
+            if(health > 0f) b.heal(health);
+            if(amount > health && b instanceof Wearing w) w.addWear((health - amount) / b.maxHealth);
             debt -= amount;
             repairing = true;
             if(Mathf.chanceDelta(0.05)) Fx.healBlockFull.at(b.x, b.y, b.block.size, beamColor, b.block);
@@ -163,6 +178,7 @@ public class RepairDispatchBay extends AnimatedBlock{
             table.label(() -> {
                 Building b = targetBuild();
                 String head = b == null ? "" : b.block.localizedName + "  " + (int)(b.health / b.maxHealth * 100) + "%\n";
+                if(b instanceof Wearing w && w.wear() > 0f) head += Core.bundle.format("bar.eclipse-boring-wear", Mathf.ceil(w.wear() * 100f)) + "\n";
                 String reason = idleReason();
                 return head + (reason == null ? Core.bundle.get("eclipse-bay.repairing") : "[lightgray]" + reason) + "\n[lightgray]" + Core.bundle.get("eclipse-bay.hint");
             }).minWidth(240f);

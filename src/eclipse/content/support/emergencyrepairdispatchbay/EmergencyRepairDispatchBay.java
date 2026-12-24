@@ -22,6 +22,8 @@ public class EmergencyRepairDispatchBay extends BlockDefinition{
         description = "Repairs one chosen friendly building quickly, using titanium rods as repair stock (or thermite, which welds twice as much per item). Select the bay, then tap the building to service; tap the bay again to clear. It never repairs an area and never builds.";
         wiki = """
             Repairs one chosen building quickly. Select the bay, then tap the building; tap the bay again to clear. Each chunk of repair uses a titanium rod.
+
+            Set to a [accent]Boring Machine[], it renews its worn parts as well.
             """;
     }
 

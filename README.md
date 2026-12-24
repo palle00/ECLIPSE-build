@@ -10,7 +10,7 @@ that eats through ordinary pipes.
 There is a war side too: 19 new turrets, two new unit lines, three enemy factions that join your waves, and a planet
 for each of them.
 
-All in all it adds 139 buildings, 92 materials, 29 liquids and gases, 70 upgrade modules, 30 units and 8 ores.
+All in all it adds 144 buildings, 93 materials, 29 liquids and gases, 70 upgrade modules, 30 units and 8 ores.
 
 **[Download the latest release](https://github.com/palle00/ECLIPSE-build/releases/latest)** &nbsp;·&nbsp;
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3838312796) &nbsp;·&nbsp;
@@ -80,6 +80,8 @@ Some other things you will run into:
   to fission, breeder and fusion reactors. At the very end is the World Engine, which is built in six stages.
 - The Lattice Drill spreads over a whole ore patch and mines all of it through one building. Coolant speeds it up, by
   up to 2.65x with liquid nitrogen.
+- A pair of Boring Machines digs a tunnel through solid rock with explosives, or dissolves it with the right acid.
+  A wide tunnel needs supports, or it caves in on whatever you built there.
 - A Component Depot keeps your core stocked with parts, so you don't run out halfway through building something.
 
 The sprites are drawn in vanilla's pixel style, and machines are animated while they work.

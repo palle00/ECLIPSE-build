@@ -45,7 +45,7 @@ public class Petrochemicals extends MaterialFamily{
             """);
         text("diesel", "Diesel",
             "A middle distillate of crude oil. Fuel in ANFO explosives and the solvent carrier in fuel reprocessing.", """
-            A middle distillate, out of the front of the Distillation Column. Mixed with ammonium nitrate it makes ANFO (blast compound) in the Chemical Reactor, and the Reprocessing Plant carries its extractant in it, as real PUREX plants use kerosene.
+            A middle distillate, out of the front of the Distillation Column. Mixed with ammonium nitrate it makes ANFO in the Chemical Reactor, and the Reprocessing Plant carries its extractant in it, as real PUREX plants use kerosene.
             """);
         text("ethylene", "Ethylene",
             "The most important building block of the polymer industry.", """

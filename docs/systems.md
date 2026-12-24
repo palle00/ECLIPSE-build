@@ -3,15 +3,15 @@
 # Game systems
 
 The systems content plugs into: corrosion, milestones, production statistics, machine status, shield grants, wave
-information, the crash log, and ECLIPSE's changes to vanilla content. Most register their event listeners in the mod's
+information, terrain excavation, the crash log, and ECLIPSE's changes to vanilla content. Most register their event listeners in the mod's
 constructor (`EclipseMod`).
 
 **Code** `src/eclipse/systems/`, plus `VanillaCosts` and `EclipsePal` in `src/eclipse/setup/`; production statistics and
-machine status in `src/eclipse/qol/production/`
+machine status in `src/eclipse/qol/production/`; terrain excavation in `src/eclipse/world/`
 
 **On this page:** [How the numbers flow](#how-the-numbers-flow) · [Corrosion](#corrosion) · [Milestones](#milestones) ·
 [Production statistics](#production-statistics) · [Machine status](#machine-status) · [Shield grants](#shield-grants) ·
-[Wave information](#wave-information) · [Crash log](#crash-log) · [Changes to vanilla content](#changes-to-vanilla-content) ·
+[Wave information](#wave-information) · [Terrain excavation](#terrain-excavation) · [Crash log](#crash-log) · [Changes to vanilla content](#changes-to-vanilla-content) ·
 [Colours](#colours)
 
 ## How the numbers flow
@@ -129,6 +129,50 @@ it. Nothing here changes the wave. It is computed once per wave and game second,
 campaign, difficulty scales the counts, so the Wave Scanner shows them as approximate (`WaveInfo.approximate()`).
 
 The eclipse (`EclipseEvent`) is on [Units and factions](units-and-factions.md#the-eclipse).
+
+## Terrain excavation
+
+<img src="../src/eclipse/content/machines/boringmachine/boring-machine.png" height="40" alt="Boring Machine">&nbsp;
+<img src="../src/eclipse/content/machines/advancedboringmachine/advanced-boring-machine.png" height="40" alt="Advanced Boring Machine">&nbsp;
+<img src="../src/eclipse/content/support/titaniumsupport/titanium-support.png" height="40" alt="Titanium Support">&nbsp;
+<img src="../src/eclipse/content/support/surgesupport/surge-support.png" height="40" alt="Surge Support">&nbsp;
+<img src="../src/eclipse/content/support/surgesuperalloysupport/surge-superalloy-support.png" height="40" alt="Surge Superalloy Support">
+
+Boring machines blast or dissolve natural walls, supports carry the rock above what was dug, and rock without enough
+support falls in again.
+
+| Class | What it does |
+|---|---|
+| `TunnelExcavation` | Which walls are rock and which must stay; digs them and remembers what each tile was; what the machines hold; the cave-ins; the save |
+| `TunnelStability` | The loads for one state of the map: what each support carries, how stressed it is, and the groups of tiles nothing carries. Made anew after every change, and also for plans (`planDig`, `planSupport`) that the menus and previews show |
+| `TunnelLight` | How dark each tile of a tunnel is and what lights it. Only drawn; off with the game's light setting |
+| `RockType` | What each natural wall is made of: the liquids that dissolve it, how long that takes and the waste |
+| `BoringMachineBlock` | The pair: link, route, method, cost, progress and wear, and the cutters that drive out of their docks |
+| `SupportBlock` | A support with its capacity, reach and lamps |
+
+| Rule | Detail |
+|---|---|
+| **Rock** | Every natural wall except trees and metal ruins. A new planet's metal walls go into the `metal` set in `TunnelExcavation.init()`. |
+| **Protected** | The dark band at the edge of the map, enemy core areas and enemy drop zones |
+| **Weight** | A dug tile with rock on one of its four sides carries itself. Every other one weighs 1 on the nearest support in reach. |
+| **Rock loss** | A support's load is multiplied by how much of the rock within 16 tiles is gone: 1x up to 40%, 1.75x at 60%, 2.5x at 80%, 5x at 100% |
+| **Cave-in** | A support above 100%, or more than 12 connected tiles without one, falls after 45 seconds. Tiles within 8 of a cutter are held until a minute after the job. |
+| **Outcrops** | A formation of at most 60 tiles, counting what was dug from it, never weighs anything |
+| **Width** | Always even, so that a route is centred on its 2x2 machines |
+| **Dissolving** | A pair is set to one reagent. In each row the rock it can't dissolve is blasted first, then the rest is dissolved. A tile takes the same power and reagent however long it takes. |
+| **Wear** | Every tile wears both machines. From 60% they work at 75% speed, at 100% they stop. Surge alloy takes 10% away; the repair bay renews whatever implements `RepairDispatchBay.Wearing`. |
+| **Darkness** | 65% from 3 tiles inside. Illuminators light 8 tiles and supports 2, neither through rock; cutters light 4 |
+
+- The server digs and lets rock fall, and sends clients the tiles in one packet. Loads, holds and countdowns are worked
+  out from the same data everywhere, so nothing else is sent.
+- The save has its own chunk (`eclipse-tunnels`) with every dug tile's wall, floor and overlay by name, the holds and
+  the running countdowns. Joining players get it with the world. Without the mod the chunk is skipped and the tunnels
+  stay open.
+- Call `TunnelExcavation.changed()` when something that carries rock appears or goes; the loads follow on the next
+  update.
+- The walls of a new planet go into the lists in `RockType.load()`. A wall in no list is silicate rock.
+- To add a support, make another definition with a `SupportBlock` and its own `capacity` and `reach`. Another kind of
+  building can carry rock too if it implements `TunnelExcavation.Support`.
 
 ## Crash log
 

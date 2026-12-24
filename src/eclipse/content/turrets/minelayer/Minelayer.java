@@ -23,9 +23,9 @@ public class Minelayer extends BlockDefinition{
 
     public Minelayer(){
         name = "Minelayer";
-        description = "Lobs mines onto the enemy's path. Each mine waits on the ground for up to 30 seconds and goes off under the first ground unit to cross it. Fires ammonium nitrate or blast compound.";
+        description = "Lobs mines onto the enemy's path. Each mine waits on the ground for up to 30 seconds and goes off under the first ground unit to cross it. Fires ammonium nitrate, ANFO or blast compound.";
         wiki = """
-            Lobs mines onto the enemy's path. Each mine waits up to 30 seconds and goes off under the first ground unit that crosses it. Fires ammonium nitrate or blast compound.
+            Lobs mines onto the enemy's path. Each mine waits up to 30 seconds and goes off under the first ground unit that crosses it. Fires ammonium nitrate, ANFO or blast compound, each stronger than the one before.
             """;
     }
 
@@ -49,6 +49,7 @@ public class Minelayer extends BlockDefinition{
             coolant = consumeCoolant(0.2f);
             ammo(
                 ammoniumNitrate, mineShell(48f, 26f, Color.valueOf("f2efe4"), 2f),
+                anfo, mineShell(60f, 29f, Color.valueOf("f0a878"), 2f),
                 Items.blastCompound, blasted(mineShell(70f, 32f, Color.valueOf("ff795e"), 3f))
             );
             shootEffect = Fx.shootSmokeSquare;

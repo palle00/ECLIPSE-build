@@ -154,6 +154,7 @@ public class EclipseMod extends Mod{
         Definitions.load(); //everything else defined in its own folder (src/eclipse/content/machines, turrets, augments, units...), once every item, liquid and status effect exists
         AugmentContent.load(); //after the module families: components in every module's recipe
         FactionWaves.init();
+        TunnelExcavation.init(); //after the planets: their ruins are walls too, but not rock
         EclipseTechTree.load();
         EclipseItems.mergeIntoVanilla(); //after the planets: vanilla tungsten and carbide shown everywhere ECLIPSE is, old saves aliased
         ErekirSupport.load();
