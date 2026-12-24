@@ -95,8 +95,9 @@ public class Electrolyzer extends Machine{
                 .liquidsOut(sulfuricAcid, 21f / 90f, spentSulfuricAcid, 3f / 90f, oxygen, 12f / 90f).sides(1, 3, 0).named(copperSulfateSolution);
             //most of the chlorine goes back to the leach
             recipe(3, 90f, with(leadChloride, 8), with(Items.lead, 8)).liquidsOut(chlorine, 21f / 90f).named(leadChloride);
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 16; interval = 2f; sine = false; }},
-                new DrawGlowRegion(){{ color = EclipsePal.electric; }});
+            //hydrogen blows off twice, oxygen once: 72 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawWork(72, 3f),
+                new DrawFrames(){{ frames = 72; interval = 3f; sine = false; }});
         }};
     }
 

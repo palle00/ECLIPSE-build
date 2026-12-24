@@ -1,6 +1,5 @@
 package eclipse.content.augments;
 
-import arc.graphics.g2d.*;
 import arc.scene.ui.layout.*;
 import arc.struct.*;
 import arc.util.*;
@@ -81,7 +80,7 @@ public class ModuleAssembler extends AnimatedBlock{
         addBar("progress", (AssemblerBuild e) -> new Bar("bar.progress", Pal.ammo, () -> e.progress));
     }
 
-    public class AssemblerBuild extends AnimatedBuild{
+    public class AssemblerBuild extends AnimatedBuild implements ModuleWork{
         public @Nullable AugmentModule selected;
         public float progress;
 
@@ -138,11 +137,18 @@ public class ModuleAssembler extends AnimatedBlock{
         }
 
         @Override
-        public void draw(){
-            super.draw();
-            if(selected != null){
-                Draw.rect(selected.fullIcon, x, y, 6f + size * 2f, 6f + size * 2f);
-            }
+        public @Nullable AugmentModule module(){
+            return selected;
+        }
+
+        @Override
+        public float craftTime(){
+            return selected == null ? 0f : selected.craftTime;
+        }
+
+        @Override
+        public float progress(){
+            return progress;
         }
 
         @Override

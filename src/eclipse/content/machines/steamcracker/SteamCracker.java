@@ -45,9 +45,9 @@ public class SteamCracker extends Machine{
                 .heat(10f, 2f).named(hydrotreatedNaphtha);
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(ethylene, 3f / 60f, chlorine, 3f / 60f)
                 .liquidsOut(vinylChloride, 3f / 60f, hydrochloricAcid, 3f / 60f).sides(1, 3).heat(8f);
-            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawRecipeTint("-product"),
-                new DrawFrames(){{ frames = 32; interval = 3f; sine = false; }},
-                new DrawGlowRegion(){{ color = EclipsePal.heatGlow; }}, new DrawHeatInput());
+            //one molecule snaps: 60 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawWork(60, 3f),
+                new DrawFrames(){{ frames = 60; interval = 3f; sine = false; }}, new DrawHeatInput());
         }};
     }
 

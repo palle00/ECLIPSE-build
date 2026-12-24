@@ -34,10 +34,10 @@ import static mindustry.Vars.*;
 public class EclipseSettingsDialog extends BaseDialog{
     public static EclipseSettingsDialog instance;
 
-    static final String[] tabs = {"eclipse", "game", "graphics", "sound", "controls", "language", "data"};
+    static final String[] tabs = {"eclipse", "game", "graphics", "sound", "controls", "language", "data", "dev"};
 
     String tab = "eclipse";
-    final Table nav = new Table(), content = new Table();
+    final Table nav = new Table(), rail = new Table(), content = new Table();
     final Label heading = new Label(""), subheading = new Label("");
     final TextField search = new TextField("");
 
@@ -49,6 +49,12 @@ public class EclipseSettingsDialog extends BaseDialog{
         cont.background(solid(ground));
 
         nav.background(solid(background));
+        nav.top().left().margin(36f, 36f, 24f, 10f);
+        nav.add(Core.bundle.get("eclipse-settings.rail")).with(EclipseFonts.crisp(0.65f)).color(muted).left().padBottom(10f).row();
+        //a small screen, or many mods with settings: the tabs scroll and Back stays
+        nav.pane(Styles.smallPane, rail).grow().padBottom(8f).get().setScrollingDisabledX(true);
+        nav.row();
+        nav.add(tabButton(Core.bundle.get("back"), "Esc", false, this::hide)).growX().height(50f).padRight(8f);
         cont.add(nav).width(260f).growY();
         cont.table(main -> {
             main.top().left();
@@ -107,19 +113,20 @@ public class EclipseSettingsDialog extends BaseDialog{
         tab = id;
         rebuildNav();
         boolean eclipse = id.equals("eclipse");
-        heading.setText(eclipse ? Core.bundle.get("eclipse-settings.title") : Core.bundle.get("eclipse-settings.tab." + id));
-        subheading.setText(Core.bundle.get(eclipse ? "eclipse-settings.subtitle" : "eclipse-settings.vanilla"));
+        SettingsMenuDialog.SettingsCategory mod = category(id);
+        search.visible = mod == null;
+        heading.setText(eclipse ? Core.bundle.get("eclipse-settings.title") : mod != null ? title(mod) : tabTitle(id));
+        subheading.setText(Core.bundle.get(eclipse ? "eclipse-settings.subtitle" : mod != null ? "eclipse-settings.mod" : "eclipse-settings.vanilla"));
         rebuildContent();
     }
 
     void rebuildNav(){
-        nav.clear();
-        nav.top().left().margin(36f, 36f, 24f, 18f);
-        nav.add(Core.bundle.get("eclipse-settings.rail")).with(EclipseFonts.crisp(0.65f)).color(muted).left().padBottom(10f).row();
+        rail.clear();
+        rail.top().left().marginRight(8f); //clear of the scrollbar
         for(String id : tabs){
             boolean opensDialog = id.equals("controls") || id.equals("language") || id.equals("data");
             String hint = id.equals("eclipse") ? Core.bundle.format("eclipse-settings.count", EclipseSettings.all.size) : opensDialog ? "↗" : null;
-            nav.add(tabButton(Core.bundle.get("eclipse-settings.tab." + id), hint, tab.equals(id), () -> {
+            rail.add(tabButton(tabTitle(id), hint, tab.equals(id), () -> {
                 if(id.equals("controls")){
                     ui.controls.show();
                 }else if(id.equals("language")){
@@ -129,10 +136,33 @@ public class EclipseSettingsDialog extends BaseDialog{
                 }else{
                     show(id);
                 }
-            })).growX().height(50f).padBottom(8f).row();
+            })).growX().minWidth(0f).height(50f).padBottom(8f).row();
         }
-        nav.add().growY().row();
-        nav.add(tabButton(Core.bundle.get("back"), "Esc", false, this::hide)).growX().height(50f);
+        for(SettingsMenuDialog.SettingsCategory mod : modCategories()){
+            String id = modTab + mod.name;
+            rail.add(tabButton(title(mod), null, tab.equals(id), () -> show(id))).growX().minWidth(0f).height(50f).padBottom(8f).row();
+        }
+    }
+
+    /** Before the name of another mod's settings category in a tab's id. */
+    static final String modTab = "mod:";
+
+    static String tabTitle(String id){
+        return Core.bundle.get(id.equals("dev") ? "settings.dev" : "eclipse-settings.tab." + id);
+    }
+
+    /** The settings other mods added to the game's menu, which this screen stands in for. */
+    static Seq<SettingsMenuDialog.SettingsCategory> modCategories(){
+        String own = Core.bundle.get("eclipse-settings.title");
+        return ui.settings.getCategories().select(c -> !own.equals(c.name));
+    }
+
+    static @Nullable SettingsMenuDialog.SettingsCategory category(String id){
+        return id.startsWith(modTab) ? modCategories().find(c -> id.equals(modTab + c.name)) : null;
+    }
+
+    static String title(SettingsMenuDialog.SettingsCategory mod){
+        return mod.name.startsWith("@") ? Core.bundle.get(mod.name.substring(1)) : mod.name;
     }
 
     static void showData(){
@@ -149,7 +179,7 @@ public class EclipseSettingsDialog extends BaseDialog{
     static Button tabButton(String text, @Nullable String hint, boolean chosen, Runnable run){
         LitButton b = new LitButton(LitButton.style(chamfer(fill, steel, 10f), chamfer(fillLit, accent, 10f)), x -> chosen);
         b.left();
-        Label label = b.add(text).with(EclipseFonts.crisp(0.9f)).left().growX().padLeft(16f).get();
+        Label label = b.add(text).with(EclipseFonts.crisp(0.9f)).left().ellipsis(true).minWidth(0f).growX().padLeft(16f).padRight(8f).get();
         if(hint != null) b.add(hint).with(EclipseFonts.crisp(0.6f)).color(muted).padRight(14f);
         b.update(() -> label.setColor(b.lit() ? accent : Color.white));
         b.clicked(run);
@@ -158,11 +188,18 @@ public class EclipseSettingsDialog extends BaseDialog{
 
     void rebuildContent(){
         content.clear();
-        content.top().left();
+        content.top().left().marginRight(14f); //the controls clear of the scrollbar
+        SettingsMenuDialog.SettingsCategory mod = category(tab);
+        if(mod != null){
+            //as the mod built it: it may hold more than plain settings
+            content.add(mod.table).growX().row();
+            return;
+        }
         switch(tab){
             case "game" -> buildVanilla(ui.settings.game);
             case "graphics" -> buildVanilla(ui.settings.graphics);
             case "sound" -> buildVanilla(ui.settings.sound);
+            case "dev" -> buildVanilla(ui.settings.dev);
             default -> buildEclipse();
         }
     }

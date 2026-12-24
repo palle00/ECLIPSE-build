@@ -36,8 +36,10 @@ public class AdvancedModuleAssembler extends Machine{
             minTier = 2;
             maxTier = 3;
             consumePower(3f);
-            drawer = new DrawMulti(new DrawDefault(), new DrawGlowRegion(){{ color = Color.valueOf("8ae4ff"); }},
-                new Animations.DrawMove("-head-a"){{ slideX = 5f; period = 100f; }}, new Animations.DrawMove("-head-b"){{ slideX = -5f; period = 100f; }});
+            //every loop the robot sets a chip on the left half and a gear on the right one
+            drawer = new DrawMulti(new DrawDefault(),
+                new DrawModuleWork.Layers(75, 48f, 47f){{ left = 29f / 75f; right = 66f / 75f; }},
+                new DrawGlowRegion(){{ color = Color.valueOf("8ae4ff"); }});
         }};
     }
 

@@ -47,7 +47,7 @@ public class WikiTables{
             t.add(num + power(g.powerProduction * 60f));
             t.add("[lightgray]" + fuel(g)).left().row();
         }
-        page.add(t).left().row();
+        WikiUI.wide(page, t, wiki.pageWidth()).row();
         //heat into power, from the boiler and turbine data
         if(IndustrialBoiler.industrialBoiler instanceof HeatCrafter boiler && boiler.outputLiquid != null
             && SteamTurbine.steamTurbine instanceof PowerGenerator turbine){
@@ -55,7 +55,7 @@ public class WikiTables{
             if(steamUse != null){
                 float steamPerHeat = boiler.outputLiquid.amount / boiler.heatRequirement, powerPerSteam = turbine.powerProduction / steamUse.amount;
                 page.add("[lightgray]" + Core.bundle.format("eclipse-wiki.compare.heat-power", Strings.autoFixed(steamPerHeat * powerPerSteam * 60f, 0)))
-                    .wrap().width(600f).left().padBottom(8f).row();
+                    .wrap().width(Math.min(wiki.textWidth(), 600f)).left().padBottom(8f).row();
             }
         }
     }
@@ -77,7 +77,7 @@ public class WikiTables{
 
     static void turrets(EclipseWiki wiki, Table page){
         EclipseWiki.sub(page, "eclipse-wiki.compare.turrets");
-        page.add("[lightgray]" + Core.bundle.get("eclipse-wiki.compare.turrets.hint")).wrap().width(600f).left().padBottom(4f).row();
+        page.add("[lightgray]" + Core.bundle.get("eclipse-wiki.compare.turrets.hint")).wrap().width(Math.min(wiki.textWidth(), 600f)).left().padBottom(4f).row();
         Table t = table("eclipse-wiki.compare.col.block", "eclipse-wiki.compare.col.size", "eclipse-wiki.compare.col.range", "eclipse-wiki.compare.col.ammo");
         for(Block b : content.blocks()){
             if(!(b instanceof Turret tur) || !EclipseMod.owns(b) || !b.isVisible()) continue;
@@ -101,7 +101,7 @@ public class WikiTables{
             }
             t.add(ammo).left().row();
         }
-        page.add(t).left().padBottom(8f).row();
+        WikiUI.wide(page, t, wiki.pageWidth()).padBottom(8f).row();
     }
 
     /** Damage per hit (direct + blast) and hits per second; a beam gives its damage per second. */
@@ -113,7 +113,7 @@ public class WikiTables{
 
     static void units(EclipseWiki wiki, Table page){
         EclipseWiki.sub(page, "eclipse-wiki.compare.units");
-        page.add("[lightgray]" + Core.bundle.get("eclipse-wiki.compare.units.hint")).wrap().width(600f).left().padBottom(4f).row();
+        page.add("[lightgray]" + Core.bundle.get("eclipse-wiki.compare.units.hint")).wrap().width(Math.min(wiki.textWidth(), 600f)).left().padBottom(4f).row();
         Table t = table("eclipse-wiki.compare.col.unit", "eclipse-wiki.compare.col.health", "eclipse-wiki.compare.col.armor", "eclipse-wiki.compare.col.dps");
         for(UnitType u : content.units()){
             if(!EclipseMod.owns(u)) continue;
@@ -123,7 +123,7 @@ public class WikiTables{
             float dps = dps(u);
             t.add(dps <= 0f ? "[lightgray]-" : num + Strings.autoFixed(dps, 0)).left().row();
         }
-        page.add(t).left().padBottom(8f).row();
+        WikiUI.wide(page, t, wiki.pageWidth()).padBottom(8f).row();
     }
 
     /** Direct + blast damage per second of a unit's weapons (point defence and repair beams don't count). */

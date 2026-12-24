@@ -35,7 +35,9 @@ public class Extruder extends Machine{
         return extruder = new RecipeCrafter("extruder"){{
             requirements(Category.crafting, with(Items.copper, 60, Items.lead, 40, Items.graphite, 20, copperGear, 10));
             size = 2;
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 4; interval = 3f; sine = false; }}); //the screw turning in its slot
+            //one billet pressed into wire: 60 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawWork(60, 3f),
+                new DrawFrames(){{ frames = 60; interval = 3f; sine = false; }});
             health = 260;
             itemCapacity = 10;
             recipe(1, 30f, with(Items.copper, 1), with(copperWire, 2));

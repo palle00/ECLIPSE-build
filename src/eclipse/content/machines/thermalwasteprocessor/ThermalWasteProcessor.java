@@ -44,8 +44,9 @@ public class ThermalWasteProcessor extends Machine{
             outputLiquid = new LiquidStack(flueGas, 2f / 60f);
             ignoreLiquidFullness = true;
             craftEffect = Fx.smeltsmoke;
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 30; interval = 3f; sine = false; }},
-                new DrawGlowRegion(){{ color = EclipsePal.heatGlow; }}, new DrawHeatInput());
+            //one step of the hearth: 45 frames x 2 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 45; interval = 2f; sine = false; }},
+                new DrawHeatInput());
         }};
     }
 

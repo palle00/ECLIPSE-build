@@ -22,7 +22,6 @@ public class CoolingTower extends Machine{
         name = "Cooling Tower";
         description = "Cools water by evaporation into chilled water, a cheap coolant. Some water is lost to the air.";
         kind = Kind.steam;
-        rotorSpeed = 7f;
         wiki = """
             Cools water by evaporation into chilled water, a cheap coolant. Some water is lost. Runs faster on ice and snow.
             """;
@@ -42,7 +41,8 @@ public class CoolingTower extends Machine{
             consumeLiquid(Liquids.water, 12f / 60f);
             consumePower(0.4f);
             outputLiquid = new LiquidStack(chilledWater, 10f / 60f);
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 16; interval = 3f; sine = false; }});
+            //half a turn of the sprinkler: 60 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 60; interval = 3f; sine = false; }});
         }};
     }
 

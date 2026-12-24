@@ -58,11 +58,11 @@ public class Tide extends UnitLine{
         counter("lamprey", "Leaps from the water onto your nearest turret and freezes it. Keep turrets back from the shore, or covered by other turrets that can shoot it off. Anti-air can hit it in the air.");
         unit("lurker", "Lurker",
             "Tide submarine. Dives when not attacking; while submerged nothing can target or hit it except mines, unless a Sonar has it. Surfaces to fire cavitation torpedoes, which run under water and cannot be shot down.", """
-            Tide. The first submarine, from wave 10 on maps with a spawn point on water. Under water it is invisible to your turrets: build a [accent]Sonar[] near the coast so they can see it, or lay mines in the water. It surfaces for a moment whenever it fires, and then anything can hit it.
+            Tide. The first submarine, from wave 10 on maps with a spawn point on water, from wave 6 on the Tide's own planet (later near its start sector). Under water it is invisible to your turrets: build a [accent]Sonar[] near the coast so they can see it, or lay mines in the water. It surfaces for a moment whenever it fires, and then anything can hit it.
             """);
         counter("lurker", "Can't be hit under water. A Sonar puts it on contact so your turrets can fire; mines go off under it anyway.");
         unit("barracuda", "Barracuda", "Tide submarine. Twin cavitation torpedoes and a deck gun; dives when not attacking.", """
-            Tide. A heavier hunter-killer from wave 20, with twin torpedoes and a deck gun for whatever it surfaces next to. Same counters as the Lurker: Sonar to see it, mines to hit it under water.
+            Tide. A heavier hunter-killer from wave 20 (wave 13 on the Tide's own planet), with twin torpedoes and a deck gun for whatever it surfaces next to. Same counters as the Lurker: Sonar to see it, mines to hit it under water.
             """);
         counter("barracuda", "Twin torpedoes and a deck gun; dives when it stops firing. Sonar and mines, as for the Lurker.");
         unit("abyss", "Abyss",
@@ -142,7 +142,7 @@ public class Tide extends UnitLine{
             t.speed = 0.8f;
             t.armor = 8f;
             t.hitSize = 20f;
-            t.weapons.add(spray(Liquids.slag, 14f, 40f, 8.4f), mineDropper(150f, 80f, 30f), shock(14f, 12, 90f));
+            t.weapons.add(spray(Liquids.slag, 14f, 40f, 0f), mineDropper(150f, 80f, 30f), shock(14f, 12, 90f));
             t.weapons.get(1).y = -8.4f; //the mine rack 34 px behind the centre of its 157 px hull
         });
         maelstrom = tideBoat("maelstrom", t -> {

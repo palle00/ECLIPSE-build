@@ -63,6 +63,7 @@ public class EclipseSettings{
     public static final Setting
         compactCore = toggle(CompactCoreDisplay.setting, "interface"),
         machineStatus = toggle("eclipse-machine-status", "interface"),
+        productIcon = toggle("eclipse-product-icon", "interface", 0),
         placementHints = toggle("eclipse-placement-hints", "interface"),
         blockSearch = toggle("eclipse-block-search", "interface"),
         liveMap = toggle("eclipse-live-map", "interface"),

@@ -31,7 +31,8 @@ public class OrbitalPlatform extends Block{
     public float range = 150f * tilesize, chargeTime = 60f * 120f, strikeDelay = 180f, strikeRadius = 10f * tilesize, strikeDamage = 3000f;
     public Color color = EclipsePal.heatGlow;
     static final Color chargeGlow = Color.valueOf("8ae4ff");
-    public TextureRegion dishRegion, glowRegion;
+    /** The lamp at the top of the ring; as many light up as twelfths of the charge are done. */
+    public TextureRegion dishRegion, glowRegion, lampRegion;
     /** Liquids burned together while charging and the charge speed they give, fastest first. */
     public Seq<Propellant> propellants = new Seq<>();
     public float noPropellantSpeed = 0.5f;
@@ -81,6 +82,7 @@ public class OrbitalPlatform extends Block{
         super.load();
         dishRegion = Core.atlas.find(name + "-dish");
         glowRegion = Core.atlas.find(name + "-glow");
+        lampRegion = Core.atlas.find(name + "-lamp");
     }
 
     @Override
@@ -209,11 +211,13 @@ public class OrbitalPlatform extends Block{
         @Override
         public void draw(){
             Draw.rect(block.region, x, y);
-            if(glowRegion.found() && charge > 0f){
+            if(charge > 0f){
                 Draw.z(Layer.blockAdditive);
                 Draw.blend(Blending.additive);
                 Draw.color(chargeGlow, chargeFraction() * (0.65f + Mathf.absin(Time.time, 8f, 0.3f)));
                 Draw.rect(glowRegion, x, y);
+                Draw.color(chargeGlow);
+                for(int i = 0; i < (int)(chargeFraction() * 12f); i++) Draw.rect(lampRegion, x, y, -30f * i);
                 Draw.blend();
                 Draw.reset();
                 Draw.z(Layer.block);

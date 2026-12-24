@@ -3,6 +3,8 @@ package eclipse.ui;
 import arc.*;
 import arc.func.*;
 import arc.graphics.*;
+import arc.math.geom.*;
+import arc.scene.*;
 import arc.scene.style.*;
 import arc.scene.ui.*;
 import arc.scene.ui.layout.*;
@@ -10,6 +12,7 @@ import arc.struct.*;
 import arc.util.*;
 import eclipse.content.augments.*;
 import eclipse.content.machines.*;
+import eclipse.qol.common.*;
 import mindustry.ctype.*;
 import mindustry.gen.*;
 import mindustry.type.*;
@@ -36,11 +39,14 @@ class WikiSidebar{
 
     /** The table the rows go into: the sidebar's list, or the page while it shows search results. */
     Table out;
+    /** The list's group rows by key, to scroll to one. */
+    final ObjectMap<String, Element> groupRows = new ObjectMap<>();
 
     void buildList(){
         out = wiki.list;
         out.clear();
-        out.top().left().defaults().left().growX();
+        //a button asks for its full width as its least: without the 0 a long name runs out of the list instead of being cut short
+        out.top().left().defaults().left().growX().minWidth(0f);
 
         Seq<String> pins = EclipseWiki.keys(EclipseWiki.pinsKey);
         if(pins.any()){
@@ -53,17 +59,33 @@ class WikiSidebar{
         groupRow("eclipse-wiki.guides", EclipseWiki.guideIcon("start"), WikiTexts.guides().size, guidesOpen);
         if(guidesOpen) for(WikiTexts.Guide g : WikiTexts.guides()) guideRow(g.id, null);
         heading("eclipse-wiki.browse", h -> {
-            h.button("@eclipse-wiki.filter.all", chipStyle(), () -> { wiki.unlockedOnly = false; buildList(); }).checked(b -> !wiki.unlockedOnly).height(26f).padRight(4f).with(b -> EclipseFonts.crisp(b.getLabel(), 0.75f));
-            h.button("@eclipse-wiki.filter.unlocked", chipStyle(), () -> { wiki.unlockedOnly = true; buildList(); }).checked(b -> wiki.unlockedOnly).height(26f).with(b -> EclipseFonts.crisp(b.getLabel(), 0.75f));
+            h.button("@eclipse-wiki.filter.all", chipStyle(), () -> { wiki.unlockedOnly = false; buildList(); }).checked(b -> !wiki.unlockedOnly).height(26f).padRight(4f).with(WikiSidebar::filterChip);
+            h.button("@eclipse-wiki.filter.unlocked", chipStyle(), () -> { wiki.unlockedOnly = true; buildList(); }).checked(b -> wiki.unlockedOnly).height(26f).with(WikiSidebar::filterChip);
         });
         out.button(b -> {
             b.left();
-            b.image(Icon.grid).size(20f).color(accent).padRight(10f);
+            b.add(new SizedIcon(Icon.grid)).size(20f).color(accent).padRight(10f);
             b.add(Core.bundle.get("eclipse-wiki.browse.all")).left().growX().update(l -> l.setColor(((Button)l.parent).isChecked() ? accent : light));
         }, sideRow(), () -> wiki.openBrowse(true)).checked(x -> wiki.current != null && EclipseWiki.browse.equals(wiki.current.target) && wiki.query.isEmpty())
             .height(38f).row();
         for(Section s : sections()) section(s.key, all(s.filter));
+        QolWidgets.clampScroll(pane());
+    }
 
+    /** What the list scrolls in: its own column, or the page on a narrow screen. */
+    ScrollPane pane(){
+        return wiki.narrow ? wiki.pageScroll : wiki.listScroll;
+    }
+
+    /** Opens a group of the catalogue and scrolls the list to it. */
+    void openGroup(String key){
+        wiki.openGroups.add(key);
+        buildList();
+        ScrollPane pane = pane();
+        Element row = groupRows.get(key), all = pane.getWidget();
+        if(row == null || !row.isDescendantOf(all)) return;
+        Vec2 top = row.localToAscendantCoordinates(all, new Vec2(0f, row.getHeight()));
+        pane.setScrollY(all.getHeight() - top.y);
     }
 
     /** The search results, on the page: the best match with why, then the rest grouped by how they matched. */
@@ -73,7 +95,7 @@ class WikiSidebar{
         if(groups.isEmpty()) t.add("[lightgray]" + Core.bundle.get("eclipse-wiki.search.none")).wrap().width(width).padTop(8f).row();
         WikiSearch.Hit best = groups.any() && groups.first().key.equals("eclipse-wiki.search.names") ? groups.first().hits.first() : null;
         Table list = new Table();
-        list.top().left().defaults().left().growX();
+        list.top().left().defaults().left().growX().minWidth(0f);
         out = list;
         if(best != null) bestMatch(best, groups);
         for(WikiSearch.Group g : groups){
@@ -93,6 +115,11 @@ class WikiSidebar{
         out = wiki.list;
     }
 
+    static void filterChip(TextButton b){
+        QolWidgets.oneLine(b);
+        EclipseFonts.crisp(b.getLabel(), 0.75f);
+    }
+
     /** A small grey heading in capitals, with room on its right for controls. */
     void heading(String key, @Nullable Cons<Table> right){
         out.table(h -> {
@@ -104,16 +131,17 @@ class WikiSidebar{
 
     /** A group of the list as one row (icon, name, count); tapping it shows or hides what is in it. */
     void groupRow(String key, Drawable icon, int count, boolean open){
-        out.button(b -> {
+        groupRows.put(key, out.button(b -> {
             b.left();
-            b.image(icon).size(22f).padRight(10f);
-            b.add(Core.bundle.get(key)).color(open ? Color.white : light).left().growX();
-            b.add(String.valueOf(count)).color(dim).with(EclipseFonts.crisp(0.85f)).right().padRight(4f);
-            b.image(open ? Icon.downOpen : Icon.rightOpen).size(12f).color(dim).padRight(4f);
+            b.add(new SizedIcon(icon)).size(22f).padRight(10f);
+            b.add(Core.bundle.get(key)).color(open ? Color.white : light).left().ellipsis(true).minWidth(0f).growX();
+            b.add(String.valueOf(count)).color(dim).with(EclipseFonts.crisp(0.85f)).right().padLeft(6f).padRight(8f);
+            b.add(new SizedIcon(open ? Icon.downOpen : Icon.rightOpen)).size(12f).color(dim).padRight(6f);
         }, sideRow(), () -> {
             if(!wiki.openGroups.remove(key)) wiki.openGroups.add(key);
             buildList();
-        }).height(38f).row();
+        }).height(38f).get());
+        out.row();
     }
 
     /** A group of the catalogue: its title's bundle key and what belongs in it. */
@@ -185,7 +213,7 @@ class WikiSidebar{
     void groupHeader(String key, int count, boolean foldable, @Nullable Boolean open){
         out.button(b -> {
             b.left();
-            if(foldable) b.image(open ? Icon.downOpen : Icon.rightOpen).size(14f).color(subtle).padRight(6f);
+            if(foldable) b.add(new SizedIcon(open ? Icon.downOpen : Icon.rightOpen)).size(14f).color(subtle).padRight(6f);
             b.add(Core.bundle.get(key)).color(accent).left().growX();
             if(count >= 0) b.add(String.valueOf(count)).color(dim).right().padRight(4f);
         }, Styles.flatt, () -> {
@@ -212,7 +240,7 @@ class WikiSidebar{
         Button b = out.button(bt -> {
             bt.left();
             bt.image(c.uiIcon).size(24f).padRight(8f);
-            bt.add(c.localizedName).left().growX().wrap().update(l -> l.setColor(bt.isChecked() ? accent : light));
+            bt.add(c.localizedName).left().ellipsis(true).minWidth(0f).growX().update(l -> l.setColor(bt.isChecked() ? accent : light));
             if(reason != null && !reason.isEmpty()){
                 bt.add(reason).color(dim).with(EclipseFonts.crisp(0.75f)).right().padLeft(6f);
             }else{
@@ -226,8 +254,8 @@ class WikiSidebar{
     void guideRow(String id, @Nullable String reason){
         out.button(b -> {
             b.left();
-            b.image(EclipseWiki.guideIcon(id)).size(24f).padRight(8f);
-            b.add(WikiTexts.guide(id).title).left().growX().wrap().update(l -> l.setColor(b.isChecked() ? accent : light));
+            b.add(new SizedIcon(EclipseWiki.guideIcon(id))).size(24f).padRight(8f);
+            b.add(WikiTexts.guide(id).title).left().ellipsis(true).minWidth(0f).growX().update(l -> l.setColor(b.isChecked() ? accent : light));
             if(reason != null && !reason.isEmpty()) b.add(reason).color(dim).with(EclipseFonts.crisp(0.75f)).right().padLeft(6f);
         }, sideRow(), () -> wiki.open(id, null, true)).checked(x -> wiki.current != null && id.equals(wiki.current.target)).height(36f).padLeft(out == wiki.list ? 14f : 4f).row();
     }

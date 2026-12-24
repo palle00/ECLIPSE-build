@@ -12,6 +12,7 @@ import mindustry.world.blocks.defense.turrets.*;
 import mindustry.world.draw.*;
 
 import static eclipse.content.materials.machineparts.MachineParts.*;
+import static eclipse.content.turrets.PartMotion.*;
 import static mindustry.type.ItemStack.*;
 
 public class Tremor extends BlockDefinition{
@@ -28,7 +29,11 @@ public class Tremor extends BlockDefinition{
     @Override
     public Block create(){
         return tremor = new PowerTurret("tremor"){{
-            drawer = new DrawTurret(){{ parts.add(new RegionPart("-arm"){{ mirror = true; progress = PartProgress.recoil; moveX = 2f; }}); }};
+            drawer = new DrawTurret(){{
+                parts.add(new RegionPart("-jack"){{ mirror = true; under = true; progress = reloading(0.45f, 1f); moveX = 2.2f; }});
+                //lifted towards the viewer while it reloads, dropped by the shot
+                parts.add(new RegionPart("-hammer"){{ outline = false; growProgress = reloading(0f, 0.85f); growX = growY = -0.26f; }});
+            }};
             requirements(Category.turret, with(Items.titanium, 120, Items.silicon, 60, Items.lead, 80, Items.thorium, 40, piston, 4, pressureCasing, 4));
             size = 3;
             health = 1900;

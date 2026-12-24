@@ -94,6 +94,38 @@ class AssetsTest{
         assertTrue(missing.isEmpty(), () -> "sprites asked for but not shipped: " + missing);
     }
 
+    @Test
+    void iconLayersAreAllTheSameSize(){
+        //the game puts an icon's layers on each other by their top left corners: a trimmed one sits askew in the build menu
+        Core.atlas = new TextureAtlas(){
+            @Override
+            public AtlasRegion find(String name){
+                AtlasRegion region = new AtlasRegion();
+                region.name = name;
+                return region;
+            }
+
+            @Override
+            public boolean has(String name){
+                return name.startsWith("eclipse-") && shipped.containsKey(name.substring("eclipse-".length()));
+            }
+        };
+        Seq<String> bad = new Seq<>();
+        for(Block b : content.blocks()){
+            if(!b.name.startsWith("eclipse-")) continue;
+            b.load();
+            BufferedImage first = null;
+            for(TextureRegion region : b.getGeneratedIcons()){
+                Fi sprite = region instanceof AtlasRegion r && r.name.startsWith("eclipse-") ? shipped.get(r.name.substring("eclipse-".length())) : null;
+                if(sprite == null) continue;
+                BufferedImage layer = image(sprite);
+                if(first == null) first = layer;
+                else if(layer.getWidth() != first.getWidth() || layer.getHeight() != first.getHeight()) bad.add(sprite.name());
+            }
+        }
+        assertTrue(bad.isEmpty(), () -> "icon layers smaller or bigger than their block: " + bad);
+    }
+
     /** Sprites the game probes and does without, or generates itself (outlines, wrecks, tread frames), so they may be missing. */
     static Seq<String> optionalSprites(UnlockableContent u){
         String n = u.name;

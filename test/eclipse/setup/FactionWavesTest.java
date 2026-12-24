@@ -1,10 +1,12 @@
 package eclipse.setup;
 
 import arc.*;
+import arc.files.*;
 import arc.func.*;
 import arc.struct.*;
 import arc.util.*;
 import eclipse.*;
+import eclipse.content.planets.tide.*;
 import eclipse.content.units.strikeline.*;
 import eclipse.content.units.swarm.*;
 import eclipse.content.units.tankline.*;
@@ -14,10 +16,14 @@ import mindustry.content.*;
 import mindustry.entities.abilities.*;
 import mindustry.game.*;
 import mindustry.game.EventType.*;
+import mindustry.gen.*;
+import mindustry.io.*;
 import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.blocks.environment.*;
 import org.junit.jupiter.api.*;
+
+import java.io.*;
 
 import static eclipse.test.TestGame.*;
 import static mindustry.Vars.*;
@@ -215,6 +221,79 @@ class FactionWavesTest{
             }
         }
         assertTrue(bad.isEmpty(), () -> bad.toString("\n"));
+    }
+
+    static ObjectSet<UnitType> subs(){
+        return ObjectSet.with(Tide.lurker, Tide.barracuda, Tide.abyss);
+    }
+
+    @Test
+    void aBoatsRouteEndsInAPondUnlessTheSeaReachesTheBase(){
+        //a core on land with the sea six tiles away, and a pond far behind it
+        world(80, 40);
+        place(Blocks.coreShard, 40, 20);
+        for(int y = 0; y < 40; y++) for(int x = 0; x < 80; x++) if(x < 34 || x > 70) world.tile(x, y).setFloor((Floor)Blocks.deepwater);
+        SeaRoute route = new SeaRoute(world.tiles, state.rules.defaultTeam);
+        float range = Tide.lurker.maxRange;
+        assertTrue(route.reaches(world.tile(3, 20), range), "a submarine at sea can't reach the base");
+        assertFalse(route.reaches(world.tile(75, 20), range), "a submarine in the pond reaches the base");
+        assertFalse(route.reaches(world.tile(50, 20), range), "a submarine on land reaches the base");
+    }
+
+    @Test
+    void theTidesPlanetSendsSubmarinesOnlyFromSpawnPointsTheyCanAttackFrom(){
+        //the start sector's second spawn point is in a pond; on sector 10 the sea doesn't reach the base at all
+        for(int id : new int[]{TidePlanet.tide.startSector, 10}){
+            world(10, 10);
+            world.loadSector(TidePlanet.tide.sectors.get(id));
+            Events.fire(new PlayEvent());
+            SeaRoute route = new SeaRoute(world.tiles, state.rules.defaultTeam);
+            Seq<SpawnGroup> sent = state.rules.spawns.select(g -> subs().contains(g.type));
+            assertEquals(id != 10, sent.any(), () -> "sector " + id + " sends submarines: " + sent.any());
+            assertTrue(sent.allMatch(g -> world.tile(g.spawn).overlay() == Blocks.spawn), () -> "sector " + id + ": a submarine isn't pinned to a spawn point");
+            assertTrue(sent.allMatch(g -> route.reaches(world.tile(g.spawn), g.type.maxRange)), () -> "sector " + id + ": a submarine would be stuck");
+            if(sent.any()) assertTrue(sent.contains(g -> g.type == Tide.lurker && g.begin < state.rules.winWave - 1), "the sector is won before its first submarine");
+        }
+    }
+
+    @Test
+    void aTideSaveWithSubmarinesOfAnotherMapGetsItsOwnOnce() throws IOException{
+        world(10, 10);
+        world.loadSector(TidePlanet.tide.sectors.get(TidePlanet.tide.startSector));
+        Events.fire(new PlayEvent());
+        Seq<SpawnGroup> right = state.rules.spawns;
+        Seq<Integer> pins = right.select(g -> subs().contains(g.type)).map(g -> g.spawn);
+        //what 1.2.7 and earlier saved: pinned to where the last map had its spawn points
+        state.rules.spawns = right.select(g -> !subs().contains(g.type));
+        for(SpawnGroup g : FactionWaves.subGroups()){
+            g.spawn = world.tile(5, 5).pos();
+            state.rules.spawns.add(g);
+        }
+        Fi file = Fi.tempFile("eclipse-tide-save");
+        SaveIO.write(file);
+        world(10, 10);
+        SaveIO.load(file);
+        assertEquals(pins, state.rules.spawns.select(g -> subs().contains(g.type)).map(g -> g.spawn), "the submarines' spawn points");
+        Seq<SpawnGroup> repaired = state.rules.spawns;
+        Events.fire(new WorldLoadEndEvent());
+        assertTrue(repaired.size == state.rules.spawns.size && repaired.allMatch(g -> state.rules.spawns.contains(g, true)), "replaced again on the next load");
+    }
+
+    @Test
+    void aLoadedMapsWavesNeverUseTheLastMapsSpawnPoints(){
+        //the game lists a map's spawn points only after WorldLoadEndEvent; here the last map had one on deep water
+        world(60, 60);
+        world.tile(10, 30).setFloor((Floor)Blocks.deepwater);
+        world.tile(10, 30).setOverlay(Blocks.spawn);
+        world.tile(50, 30).setOverlay(Blocks.spawn);
+        spawner.reset();
+        world(60, 60);
+        world.tile(30, 50).setOverlay(Blocks.spawn);
+        state.rules.waves = true;
+        state.rules.spawns = new Seq<>();
+        Events.fire(new WorldLoadEndEvent());
+        assertTrue(state.rules.spawns.any(), "no faction joined");
+        assertTrue(state.rules.spawns.allMatch(g -> g.spawn == -1), "a group is pinned to the last map's spawn point");
     }
 
     @Test

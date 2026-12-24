@@ -1,6 +1,5 @@
 package eclipse.content.machines.electricheater;
 
-import arc.graphics.*;
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
 import eclipse.content.machines.industrialheater.*;
@@ -36,8 +35,8 @@ public class ElectricHeater extends Machine{
             health = 300;
             heatOutput = 4f;
             consumePower(5f); //300/s for 4 heat: more than a boiler and turbine get back from it (70/s per heat), so no free power
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 16; interval = 3f; sine = false; }},
-                new DrawGlowRegion("-coils"){{ color = Color.valueOf("ff6a3d"); alpha = 0.9f; glowScale = 5f; glowIntensity = 0.3f; }},
+            //two surges through every coil: 48 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 48; interval = 3f; sine = false; }},
                 new DrawHeatOutput());
         }};
     }

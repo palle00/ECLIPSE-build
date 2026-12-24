@@ -44,7 +44,8 @@ public class MineralSeparator extends Machine{
             results = with(vanadium, 3, chromium, 2, fluorite, 1);
             consumeLiquids(LiquidStack.with(Liquids.slag, 4f / 60f, sulfuricAcid, 2f / 60f));
             consumePower(1.1f);
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 20; interval = 2f; sine = false; }},
+            //two turns of the table: 60 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 60; interval = 3f; sine = false; }},
                 new DrawGlowRegion(){{ color = Color.valueOf("ff9a4a"); }});
         }};
     }

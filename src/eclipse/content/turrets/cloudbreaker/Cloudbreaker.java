@@ -17,6 +17,7 @@ import static eclipse.content.materials.electronics.Electronics.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.nitrogenchemistry.NitrogenChemistry.*;
 import static eclipse.content.materials.polymers.Polymers.*;
+import static eclipse.content.turrets.PartMotion.*;
 import static eclipse.content.turrets.TurretBullets.*;
 import static mindustry.type.ItemStack.*;
 
@@ -34,7 +35,19 @@ public class Cloudbreaker extends BlockDefinition{
     @Override
     public Block create(){
         return cloudbreaker = new LimitedTurret("cloudbreaker"){{
-            drawer = new DrawTurret(){{ parts.add(new RegionPart("-spine"){{ progress = PartProgress.recoil; moveY = -2f; }}); }};
+            drawer = new DrawTurret(){{
+                parts.add(new RegionPart("-sled"){{ outline = false; y = 2.2f; progress = reloading(0f, 0.9f); moveY = 5.5f; }});
+                parts.add(new RegionPart("-mine"){{
+                    outline = false;
+                    y = 4.2f;
+                    progress = reloading(0.05f, 0.85f);
+                    moveY = -3.5f;
+                    growProgress = gone(0.85f);
+                    growX = growY = -1f;
+                }});
+                //six mines: one step of the drum for every shot
+                parts.add(new RegionPart("-drum"){{ outline = false; y = -3.5f; progress = reloading(0f, 1f); moveRot = 60f; }});
+            }};
             requirements(Category.turret, with(Items.titanium, 100, Items.plastanium, 40, aluminium, 80, carbonComposite, 15, microchip, 8, industrialBearing, 6));
             size = 3;
             health = 1600;

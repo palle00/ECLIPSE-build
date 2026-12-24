@@ -122,7 +122,7 @@ public class GuideChapters{
         add(out, Core.bundle.get("eclipse-wiki.waves.sea"), u, FactionWaves.subGroups());
         add(out, HivePlanet.hive.localizedName, u, FactionWaves.swarmWorldWaves());
         add(out, IronholdPlanet.ironhold.localizedName, u, FactionWaves.dominionWorldWaves());
-        add(out, TidePlanet.tide.localizedName, u, FactionWaves.tideWorldWaves(), FactionWaves.subGroups());
+        add(out, TidePlanet.tide.localizedName, u, FactionWaves.tideWorldWaves(), FactionWaves.subWorldGroups());
         return out;
     }
 

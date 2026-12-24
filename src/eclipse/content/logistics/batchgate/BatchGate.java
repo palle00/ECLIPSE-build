@@ -1,7 +1,10 @@
 package eclipse.content.logistics.batchgate;
 
 import arc.*;
+import arc.graphics.g2d.*;
+import arc.math.*;
 import arc.scene.ui.layout.*;
+import arc.util.*;
 import arc.util.io.*;
 import eclipse.ui.*;
 import mindustry.gen.*;
@@ -11,13 +14,17 @@ import mindustry.ui.*;
 import mindustry.world.*;
 import mindustry.world.meta.*;
 
+import static mindustry.Vars.*;
+
 /**
  * Collects a configured batch of items from the back, then releases the whole batch through the front before
  * collecting again. Items wait inside while collecting; no production bonus. Config: Integer batch size, null resets.
+ * The tray in the sprite fills with the batch, and the doors ("-door", split into its two halves) slide open to release it.
  */
 public class BatchGate extends Block{
     public static final int[] sizes = {2, 5, 10, 20};
     public float itemsPerSecond = 30f;
+    public TextureRegion doorRegion, leftDoor, rightDoor;
 
     public BatchGate(String name){
         super(name);
@@ -34,6 +41,21 @@ public class BatchGate extends Block{
         envEnabled = Env.any;
         config(Integer.class, (GateBuild b, Integer size) -> b.batch = Math.max(1, Math.min(size, itemCapacity)));
         configClear((GateBuild b) -> b.batch = 10);
+    }
+
+    @Override
+    public void load(){
+        super.load();
+        doorRegion = Core.atlas.find(name + "-door");
+        if(doorRegion.texture == null) return; //no pictures in the tests
+        int half = doorRegion.height / 2;
+        leftDoor = new TextureRegion(doorRegion, 0, 0, doorRegion.width, half);
+        rightDoor = new TextureRegion(doorRegion, 0, half, doorRegion.width, half);
+    }
+
+    @Override
+    protected TextureRegion[] icons(){
+        return new TextureRegion[]{region, doorRegion};
     }
 
     @Override
@@ -54,6 +76,8 @@ public class BatchGate extends Block{
         /** True while emptying a completed batch. */
         public boolean releasing;
         float budget;
+        /** How far the doors are open, 0 to 1. */
+        float open;
         public int batchesReleased;
 
         @Override
@@ -68,7 +92,26 @@ public class BatchGate extends Block{
         }
 
         @Override
+        public void draw(){
+            super.draw();
+            float angle = rotdeg();
+            if(items.total() > 0){
+                TextureRegion icon = items.first().fullIcon;
+                int shown = Math.min(Mathf.ceil(4f * items.total() / batch), 4);
+                for(int i = 0; i < shown; i++){
+                    Tmp.v1.trns(angle, i / 2 * 2f - 1.6f, i % 2 * 2.2f - 1.1f);
+                    Draw.rect(icon, x + Tmp.v1.x, y + Tmp.v1.y, 2.4f, 2.4f);
+                }
+            }
+            float slide = tilesize / 4f + open * 1.25f;
+            Tmp.v1.trns(angle, 0f, slide);
+            Draw.rect(leftDoor, x + Tmp.v1.x, y + Tmp.v1.y, angle);
+            Draw.rect(rightDoor, x - Tmp.v1.x, y - Tmp.v1.y, angle);
+        }
+
+        @Override
         public void updateTile(){
+            open = Mathf.approachDelta(open, releasing ? 1f : 0f, 0.12f);
             budget = Math.min(budget + itemsPerSecond / 60f * delta(), Math.max(1f, itemsPerSecond / 60f * 2f));
             //the batch size may have been lowered below what is already inside
             if(!releasing && items.total() >= batch) releasing = true;

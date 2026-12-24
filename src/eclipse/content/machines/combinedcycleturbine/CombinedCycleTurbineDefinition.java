@@ -40,7 +40,8 @@ public class CombinedCycleTurbineDefinition extends Machine{
             outputLiquid = new LiquidStack(flueGas, 23f / 60f);
             generateEffect = Fx.generatespark;
             effectChance = 0.08f;
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 24; interval = 2f; sine = false; }},
+            //two turns of the shaft: 40 frames x 2 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 40; interval = 2f; sine = false; }},
                 new DrawGlowRegion(){{ color = Color.valueOf("ff9a4a"); }}, new DrawHeatOutput());
         }};
     }

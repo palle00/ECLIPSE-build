@@ -83,8 +83,9 @@ public class OreProcessingComplex extends Machine{
                 .liquidsOut(nitrogenDioxide, 6f / 240f, hydrochloricAcid, 25.5f / 240f, sulfuricAcid, 3f / 240f).sides(1, 3, 0).pressure(0.8f).named(cooperite).learned();
             recipe(4, 240f, with(goldBearingQuartz, 2), with(gold, 3)).liquidsIn(aquaRegia, 6f / 240f, sulfurDioxide, 13.5f / 240f)
                 .liquidsOut(nitrogenDioxide, 3f / 240f, acidicWaste, 13.5f / 240f).sides(1, 3).pressure(0.8f).named(goldBearingQuartz).learned();
-            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawRecipeTint("-product"),
-                new DrawFrames(){{ frames = 48; interval = 4f; sine = false; }});
+            //one plate grown and lifted out: 90 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawWork(90, 3f){{ x = 1f; y = -7f; }},
+                new DrawFrames(){{ frames = 90; interval = 3f; sine = false; }});
         }};
     }
 

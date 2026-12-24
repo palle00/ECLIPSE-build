@@ -52,7 +52,8 @@ public class ChemicalSynthesisComplex extends Machine{
             consumePower(6f);
             outputItem = new ItemStack(superconductor, 2);
             craftEffect = Fx.smeltsmoke;
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 40; interval = 3f; sine = false; }},
+            //one coil wound and flashed: 108 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 108; interval = 3f; sine = false; }},
                 new DrawGlowRegion(){{ color = Color.valueOf("7fe0ff"); }});
         }};
     }

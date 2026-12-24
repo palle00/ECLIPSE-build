@@ -49,10 +49,40 @@ public class QolWidgets{
         b.getLabel().setWrap(false);
     }
 
-    /** An icon button's words: on one line, a little apart from the icon and the button's edge. */
+    /**
+     * An icon button's icon and words: the words on one line, the icon at their size and in their colour, a little apart
+     * from each other and from the button's edge. Without words (a narrow screen) the icon alone, wide enough to tap.
+     */
     public static void iconText(TextButton b){
         oneLine(b);
-        if(b.getText().length() > 0) b.getLabelCell().padLeft(6f).padRight(4f);
+        boolean words = b.getText().length() > 0;
+        for(Cell<?> cell : b.getCells()){
+            if(!(cell.get() instanceof Image image)) continue;
+            SizedIcon icon = new SizedIcon(image.getDrawable());
+            icon.update(() -> icon.setColor(b.getLabel().getStyle().fontColor));
+            cell.setElement(icon).size(20f).padLeft(words ? 10f : 12f).padRight(words ? 0f : 12f);
+        }
+        if(words) b.getLabelCell().padLeft(8f).padRight(10f);
+    }
+
+    /** The wheel goes back to the map when the cursor leaves the pane, as in the game's own item menus. */
+    public static void releaseScroll(ScrollPane pane){
+        pane.exited(() -> {
+            if(pane.hasScroll()) Core.scene.setScrollFocus(null);
+        });
+    }
+
+    /** After a pane's contents were rebuilt: Arc leaves it scrolled past the end of shorter ones, showing nothing. */
+    public static void clampScroll(ScrollPane pane){
+        pane.validate();
+        if(pane.getScrollY() <= pane.getMaxY()) return;
+        pane.setScrollY(pane.getMaxY());
+        pane.updateVisualScroll();
+    }
+
+    /** A button for the game's pause menu: icon beside the words, or above them in a phone's square buttons, as the game's own. */
+    public static TextButton pauseButton(String text, Drawable icon, Runnable run){
+        return mobile ? new Table().buttonRow(text, icon, run).get() : new Table().button(text, icon, run).get();
     }
 
     /** The close button at the right end of a top bar. */
@@ -64,7 +94,7 @@ public class QolWidgets{
     public static TextField searchBox(Table s, String text, String hintKey, Cons<String> changed){
         s.background(box(panel, steel, 1f, 0f));
         s.left().margin(0f, 10f, 0f, 6f);
-        s.image(Icon.zoom).size(18f).color(dim).padRight(8f);
+        s.add(new SizedIcon(Icon.zoom)).size(18f).color(dim).padRight(8f);
         TextField.TextFieldStyle style = new TextField.TextFieldStyle(Styles.defaultField);
         style.background = style.focusedBackground = style.disabledBackground = new BaseDrawable();
         TextField field = s.field(text, style, changed::get).growX().height(40f).get();
@@ -88,11 +118,11 @@ public class QolWidgets{
         Drawable mark = kind == 2 ? Icon.warning : kind == 1 ? Icon.ok : Icon.right;
         Table t = new Table(card());
         t.top().left();
-        t.table(box(Color.clear, c, 2f, 0f), m -> m.image(mark).size(16f).color(c)).size(28f).top().padRight(10f);
+        t.table(box(Color.clear, c, 2f, 0f), m -> m.add(new SizedIcon(mark)).size(16f).color(c)).size(28f).top().padRight(10f);
         t.table(body -> {
             body.top().left().defaults().left();
-            if(!title.isEmpty()) body.add(title).color(Color.white).wrap().width(width - 60f).padBottom(2f).row();
-            body.add(text).color(subtle).wrap().width(width - 60f);
+            if(!title.isEmpty()) body.add(title).color(Color.white).wrap().minWidth(width - 60f).growX().padBottom(2f).row();
+            body.add(text).color(subtle).wrap().minWidth(width - 60f).growX();
         }).growX();
         return t;
     }

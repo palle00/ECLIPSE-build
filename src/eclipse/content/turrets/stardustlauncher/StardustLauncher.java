@@ -15,6 +15,7 @@ import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.nitrogenchemistry.NitrogenChemistry.*;
 import static eclipse.content.materials.petrochemicals.Petrochemicals.*;
 import static eclipse.content.materials.titanium.Titanium.*;
+import static eclipse.content.turrets.PartMotion.*;
 import static mindustry.type.ItemStack.*;
 
 public class StardustLauncher extends BlockDefinition{
@@ -33,7 +34,21 @@ public class StardustLauncher extends BlockDefinition{
     public Block create(){
         //Supernova, part 2: the Primer's marks set off these clouds
         return stardustLauncher = new ItemTurret("stardust-launcher"){{
-            drawer = new DrawTurret(){{ parts.add(new RegionPart("-tubes"){{ progress = PartProgress.recoil; moveY = -2f; }}); }};
+            drawer = new DrawTurret(){{
+                for(int i = 0; i < 3; i++){
+                    int tube = i;
+                    parts.add(new RegionPart("-tube"){{
+                        under = true;
+                        x = (tube - 1) * 4.1f;
+                        y = tube == 1 ? 5.8f : 5f;
+                        recoilIndex = tube;
+                        progress = PartProgress.recoil;
+                        moveY = -2.6f;
+                        heatProgress = PartProgress.recoil.mul(2f).add(-1f);
+                    }});
+                }
+                parts.add(new RegionPart("-stirrer"){{ outline = false; y = -4.75f; progress = reloading(0f, 1f); moveRot = 120f; }});
+            }};
             requirements(Category.turret, with(Items.titanium, 120, Items.graphite, 80, Items.lead, 100, titaniumGear, 10, industrialBearing, 6, pressureCasing, 4));
             size = 3;
             health = 1500;
@@ -44,6 +59,7 @@ public class StardustLauncher extends BlockDefinition{
             velocityRnd = 0.2f;
             shootY = 9f;
             recoil = 1f;
+            recoils = 3; //the tubes kick one after the other
             shootSound = Sounds.shoot;
             coolant = consumeCoolant(0.2f);
             Item[] items = stardustItems();

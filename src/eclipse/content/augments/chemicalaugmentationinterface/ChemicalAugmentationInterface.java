@@ -35,6 +35,8 @@ public class ChemicalAugmentationInterface extends BlockDefinition{
             requirements(Category.effect, with(polyethylene, 20, reinforcedGlass, 15, microchip, 5, Items.titanium, 20, pressureCasing, 10, circuitBoard, 4));
             health = 200;
             slots = 3;
+            wells = new float[][]{{-6.5f, -6.5f}, {6.5f, -6.5f}, {-6.5f, 6.5f}};
+            moduleSize = 12.5f;
             onlyCategory = ModuleCategory.chemical;
             liquidCapacity = 60f;
         }};

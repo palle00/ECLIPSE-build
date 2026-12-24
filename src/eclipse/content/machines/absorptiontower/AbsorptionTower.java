@@ -55,7 +55,8 @@ public class AbsorptionTower extends Machine{
             recipe(2, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(chlorine, 3f / 60f, sodiumHydroxide, 6f / 60f)
                 .liquidsOut(brine, 6f / 60f, oxygen, 1.5f / 60f).sides(1, 3);
             recipe(3, 60f, with(urea, 2), ItemStack.empty).liquidsIn(nitrogenDioxide, 9f / 60f).liquidsOut(Liquids.nitrogen, 10f / 60f);
-            drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(), new DrawDefault());
+            //the wash turns into the recipe's product from tray to tray: 40 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawRecipeTint("-tint"), new DrawFrames(){{ frames = 40; interval = 3f; sine = false; }});
         }};
     }
 

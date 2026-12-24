@@ -95,7 +95,8 @@ public class AcidLeachingVat extends Machine{
             recipe(3, 90f, with(molybdenite, 4), with(sulfur, 8)).liquidsIn(sodiumHydroxide, 48f / 90f, oxygen, 36f / 90f)
                 .liquidsOut(sodiumMolybdateSolution, 24f / 90f).named(molybdenite);
             craftEffect = Fx.smeltsmoke;
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 32; interval = 3f; sine = false; }});
+            //one basket of ore: 90 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 90; interval = 3f; sine = false; }});
         }};
     }
 

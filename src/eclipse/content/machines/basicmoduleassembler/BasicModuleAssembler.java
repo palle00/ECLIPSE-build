@@ -34,8 +34,10 @@ public class BasicModuleAssembler extends Machine{
             health = 320;
             minTier = maxTier = 1;
             consumePower(1f);
-            drawer = new DrawMulti(new DrawDefault(), new DrawGlowRegion(){{ color = Color.valueOf("fdb380"); }},
-                new Animations.DrawMove("-head"){{ slideX = 4f; period = 90f; }});
+            //one module per loop: the gear drops, the case closes over it, the screwdrivers go in
+            drawer = new DrawMulti(new DrawDefault(),
+                new DrawModuleWork.Halves(90, 32f, 32f){{ loopTime = 360f; from = 22f / 90f; to = 42f / 90f; lit = 82f / 90f; }},
+                new DrawGlowRegion(){{ color = Color.valueOf("9dffb0"); }});
         }};
     }
 

@@ -4,6 +4,7 @@ import arc.*;
 import arc.graphics.*;
 import arc.scene.ui.layout.*;
 import arc.struct.*;
+import eclipse.qol.common.*;
 import eclipse.qol.lineupgrader.*;
 import eclipse.qol.production.*;
 import mindustry.ctype.*;
@@ -47,16 +48,15 @@ class WikiGuides{
         if(id.equals("compare") && index == chapters.size - 1) WikiTables.build(wiki, wiki.page);
         if(index < chapters.size - 1){
             wiki.page.button(Core.bundle.format("eclipse-wiki.next-chapter", chapters.get(index + 1).title), Icon.right, Styles.flatt, () -> wiki.open(id, "c" + (index + 1), true))
-                .height(44f).padTop(10f).left().row();
+                .height(44f).padTop(10f).left().with(QolWidgets::iconText).row();
         }else if(guide.related.any()){
             EclipseWidgets.header(wiki.page, Core.bundle.get("eclipse-wiki.related"));
-            Table links = new Table().left();
-            for(int i = 0; i < guide.related.size; i++){
-                UnlockableContent c = EclipseWiki.byName(guide.related.get(i));
+            Table links = new Table();
+            for(String name : guide.related){
+                UnlockableContent c = EclipseWiki.byName(name);
                 if(c != null) wiki.link(links, c, null);
-                if(i % 3 == 2) links.row();
             }
-            wiki.page.add(links).left().row();
+            wiki.page.add(WikiUI.columns(links, w, 3)).left().row();
         }
     }
 
@@ -69,18 +69,18 @@ class WikiGuides{
             : new GuideChapters.Callout(Core.bundle.format("eclipse-wiki.check.build", b.localizedName), b.description == null ? "" : b.description);
         wiki.page.table(card(), r -> {
             r.left();
-            r.table(box(Color.clear, done ? good : outline, 3f, 0f), box -> { if(done) box.image(Icon.ok)
+            r.table(box(Color.clear, done ? good : outline, 3f, 0f), box -> { if(done) box.add(new SizedIcon(Icon.ok))
                 .size(16f).color(good); }).size(26f).padRight(10f);
             r.image(b.uiIcon).size(40f).padRight(10f);
             r.table(tt -> {
                 tt.left().defaults().left();
-                tt.add(text.title).row();
+                tt.add(text.title).wrap().width(width - 300f).row();
                 tt.add(text.text).color(subtle).with(EclipseFonts.crisp(0.85f)).wrap().width(width - 300f);
             }).growX();
             if(built >= 0 && done){
                 r.add(Core.bundle.format("eclipse-wiki.checklist.built", built)).color(good).right().padLeft(10f);
             }else{
-                r.button("@eclipse-wiki.checklist.show", Styles.flatt, () -> wiki.open(b, null, true)).height(36f).right().padLeft(10f);
+                r.button("@eclipse-wiki.checklist.show", Styles.flatt, () -> wiki.open(b, null, true)).height(36f).right().padLeft(10f).with(QolWidgets::oneLine);
             }
         }).width(width).left().padBottom(4f).row();
     }

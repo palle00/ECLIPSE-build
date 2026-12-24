@@ -1,6 +1,7 @@
 package eclipse.content.turrets.heatlance;
 
 import arc.graphics.*;
+import arc.math.*;
 import eclipse.defs.*;
 import eclipse.setup.*;
 import mindustry.content.*;
@@ -15,6 +16,7 @@ import mindustry.world.draw.*;
 import static eclipse.content.materials.glass.Glass.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.superalloy.Superalloy.*;
+import static eclipse.content.turrets.PartMotion.*;
 import static mindustry.type.ItemStack.*;
 
 public class HeatLance extends BlockDefinition{
@@ -31,7 +33,15 @@ public class HeatLance extends BlockDefinition{
     @Override
     public Block create(){
         return heatLance = new HeatBeamTurret("heat-lance"){{
-            drawer = new DrawTurret(){{ parts.add(new RegionPart("-emitter"){{ progress = PartProgress.warmup; moveY = 2f; heatColor = EclipsePal.heatGlow; }}); }};
+            drawer = new DrawTurret(){{
+                parts.add(new RegionPart("-emitter"){{ under = true; y = -2.4f; progress = opening(); moveY = 2.6f; }});
+                parts.add(new RegionPart("-core"){{
+                    drawRegion = false;
+                    heatColor = EclipsePal.heatGlow;
+                    heatProgress = p -> p.warmup * (0.55f + Mathf.sin(5f, 0.3f));
+                }});
+                parts.add(new RegionPart("-wing"){{ mirror = true; x = 4f; y = 0.6f; progress = opening(); moveX = 1.3f; moveY = 0.2f; moveRot = 21f; }});
+            }};
             requirements(Category.turret, with(Items.silicon, 120, Items.graphite, 100, Items.titanium, 80, reinforcedGlass, 30, superalloyFrame, 8, precisionComponent, 4));
             size = 3;
             health = 1600;

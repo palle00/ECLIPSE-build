@@ -39,8 +39,9 @@ public class WaterTreatmentPlant extends Machine{
             autoSelect = true;
             recipe(1, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(Liquids.water, 18f / 60f).liquidsOut(purifiedWater, 13f / 60f, brine, 5f / 60f)
                 .sides(1, 3).filter(activatedCarbon, 20, 1.5f);
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 16; interval = 2f; sine = false; }},
-                Animations.spin("-pump", 6f, -5.25f, 0f), new DrawRecipeOutputs());
+            //one stroke of the piston: 60 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 60; interval = 3f; sine = false; }},
+                new DrawRecipeOutputs());
         }};
     }
 

@@ -1,6 +1,5 @@
 package eclipse.content.machines.industrialboiler;
 
-import arc.graphics.*;
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
 import eclipse.content.machines.biofuelengine.*;
@@ -40,8 +39,9 @@ public class IndustrialBoiler extends Machine{
             maxEfficiency = 20f; //up to 200 heat: a fission reactor (80) drives it at 8x, a breeder reactor (200) at 20x
             consumeLiquid(purifiedWater, 6f / 60f);
             outputLiquid = new LiquidStack(steam, 12f / 60f);
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 40; interval = 3f; sine = false; }},
-                new DrawGlowRegion(){{ color = Color.valueOf("ff8a3d"); }}, new DrawHeatInput());
+            //the pressure climbs and is let off once: 72 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 72; interval = 3f; sine = false; }},
+                new DrawHeatInput());
         }};
     }
 

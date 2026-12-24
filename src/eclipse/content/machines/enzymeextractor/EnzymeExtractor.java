@@ -1,6 +1,5 @@
 package eclipse.content.machines.enzymeextractor;
 
-import arc.graphics.*;
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
 import eclipse.content.machines.biomasscultivator.*;
@@ -40,8 +39,8 @@ public class EnzymeExtractor extends Machine{
             consumePower(0.8f);
             outputItem = new ItemStack(enzymeExtract, 1);
             craftEffect = Fx.pulverizeSmall;
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 40; interval = 3f; sine = false; }},
-                new DrawGlowRegion(){{ color = Color.valueOf("e86fd0"); }});
+            //one run of the centrifuge: 90 frames x 2 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 90; interval = 2f; sine = false; }});
         }};
     }
 

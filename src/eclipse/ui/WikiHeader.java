@@ -4,10 +4,12 @@ import arc.*;
 import arc.func.*;
 import arc.graphics.*;
 import arc.scene.style.*;
+import arc.scene.ui.*;
 import arc.scene.ui.layout.*;
 import arc.struct.*;
 import arc.util.*;
 import eclipse.content.machines.*;
+import eclipse.qol.common.*;
 import eclipse.qol.production.*;
 import eclipse.systems.*;
 import mindustry.ctype.*;
@@ -41,7 +43,7 @@ class WikiHeader{
             picture(EclipseWiki.guideIcon(id));
             wiki.head.table(n -> {
                 n.top().left().defaults().left();
-                n.add(WikiTexts.guide(id).title).color(Color.white).with(EclipseFonts.crisp(1.4f)).row();
+                title(n, WikiTexts.guide(id).title);
                 n.table(tags -> {
                     tags.left();
                     EclipseWidgets.tag(tags, Core.bundle.get("eclipse-wiki.tag.guide"), muted);
@@ -55,23 +57,41 @@ class WikiHeader{
         Table facts = new Table().left();
         statsOf(facts, c);
         picture(new TextureRegionDrawable(c.uiIcon));
+        Table tags = new Table().left();
+        tagsOf(tags, c);
         wiki.head.table(n -> {
             n.top().left().defaults().left();
-            n.add(c.localizedName).color(Color.white).with(EclipseFonts.crisp(1.4f)).row();
+            title(n, c.localizedName);
             n.add(WikiUI.kindLine(c)).color(dim).row();
-            n.table(tags -> {
-                tags.left();
-                tagsOf(tags, c);
-            }).left().padTop(4f).row();
-            if(facts.hasChildren()) n.add(facts).left().padTop(8f);
+            if(!wiki.narrow) tagsAndFacts(n, tags, facts);
         }).growX().top();
         pin(target);
+        if(wiki.narrow){
+            //the picture and the pin leave them too little room beside
+            wiki.head.row();
+            wiki.head.table(n -> {
+                n.left().defaults().left();
+                tagsAndFacts(n, tags, facts);
+            }).colspan(3).growX();
+        }
         live(c);
+    }
+
+    /** The page's name; on a narrow screen a long one wraps in the room between the picture and the pin. */
+    void title(Table n, String name){
+        Cell<Label> l = n.add(name).color(Color.white).with(EclipseFonts.crisp(1.4f));
+        if(wiki.narrow) l.wrap().width(wiki.pageWidth() - 200f);
+        n.row();
+    }
+
+    static void tagsAndFacts(Table t, Table tags, Table facts){
+        if(tags.hasChildren()) t.add(tags).padTop(4f).row();
+        if(facts.hasChildren()) t.add(facts).padTop(8f);
     }
 
     /** The page's icon in a dark frame. */
     void picture(Drawable icon){
-        wiki.head.table(box(well, steel, 2f, 8f), i -> i.image(icon).size(mobile ? 48f : 64f)).top().padRight(16f);
+        wiki.head.table(box(well, steel, 2f, 8f), i -> i.add(new SizedIcon(icon)).size(mobile ? 48f : 64f)).top().padRight(16f);
     }
 
     /** Pin or unpin this page (P): pinned pages head the sidebar. */
@@ -107,7 +127,7 @@ class WikiHeader{
         wiki.head.table(edge(goldWell, accent, 3f, 2), l -> {
             l.left().margin(6f, 14f, 6f, 8f);
             l.add(text).color(light).wrap().growX();
-            l.button("@eclipse-production", Icon.chartBar, chipStyle(), open).height(38f).padLeft(10f);
+            l.button("@eclipse-production", Icon.chartBar, chipStyle(), open).height(38f).padLeft(10f).with(QolWidgets::iconText);
         }).colspan(3).growX().padTop(12f);
     }
 
@@ -177,7 +197,7 @@ class WikiHeader{
     }
 
     float factWidth(){
-        return (factColumns() == 4 ? 180f : 140f) * FontChoice.widthFactor();
+        return (factColumns() == 4 ? 180f : 156f) * FontChoice.widthFactor();
     }
 
     void stat(Table t, String key, String value){

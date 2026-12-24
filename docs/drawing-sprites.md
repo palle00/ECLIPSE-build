@@ -7,11 +7,13 @@ from vanilla's sprites, and the tools that draw and check them. Where the files 
 [Sprites and sounds](sprites-and-sounds.md).
 
 **Study** `art/drafts/vanilla.py` &nbsp;·&nbsp; **Draw blocks** `art/drafts/shapelib.py` &nbsp;·&nbsp; **Draw turrets,
-units, items** `tools/PixelArt.java` with the `art/drafts` libraries &nbsp;·&nbsp; **Compare** `tools/ArtCompare.java`
+items, units, small blocks** `art/drafts/turrets`, `art/drafts/materials`, `art/drafts/units`, `art/drafts/building` &nbsp;·&nbsp; **Compare** `tools/ArtCompare.java`
 
 **On this page:** [How to work](#how-to-work) · [Rules for every sprite](#rules-for-every-sprite) ·
 [Team colour](#team-colour) · [Blocks and machines](#blocks-and-machines) · [Turrets](#turrets) · [Units](#units) ·
 [Items and liquids](#items-and-liquids) · [Drawing blocks with shapelib](#drawing-blocks-with-shapelib) ·
+[Drills, walls, conduits, logistics and batteries](#drills-walls-conduits-logistics-and-batteries) ·
+[Upgrade modules, support blocks and terrain](#upgrade-modules-support-blocks-and-terrain) ·
 [Worked example: the cores](#worked-example-the-cores) · [Checklist](#checklist)
 
 ## How to work
@@ -32,8 +34,9 @@ units, items** `tools/PixelArt.java` with the `art/drafts` libraries &nbsp;·&nb
 
    The letter map shows what a picture hides: how wide the grooves are, where a part changes tone, which edges are
    blended. Read one before drawing a kind of sprite for the first time.
-3. **Draw it.** Blocks and machines with [shapelib](#drawing-blocks-with-shapelib); turrets, units and items as letter
-   grids for `tools/PixelArt.java` (see [Pixel art sources](sprites-and-sounds.md#pixel-art-sources)).
+3. **Draw it.** Blocks and machines with [shapelib](#drawing-blocks-with-shapelib); turrets with
+   `art/drafts/turrets`, items, liquids and ores with `art/drafts/materials`, units as letter grids for
+   `tools/PixelArt.java` (see [Pixel art sources](sprites-and-sounds.md#pixel-art-sources)).
 4. **Compare.** Put it beside the references at native size and at 2-3x, with team colours applied: `shapelib.preview`
    with `vanilla_sprite(...)`, or `tools/ArtCompare.java` with `v:` names. Judge it at native size first; that is how
    players see it.
@@ -226,22 +229,41 @@ than machines.
 - The game outlines every part with 4 px of `404049` and fills the gaps between parts with it. Leave at least 4 px
   empty at the canvas edge, or the outline is cut off.
 - `-heat` is a white mask of the parts that glow after firing; its edges are mostly soft.
+- `-preview` is the whole turret with every part at its ready position, without an outline. The game uses it for the
+  icon and the shadow; without it the icon shows only the body.
+- `-liquid` is a white mask that the game tints with the loaded liquid (the Acid Mortar's tanks).
+- The game draws the outline of a part under the body, so a part that lies on top of the body (`outline = false`) has
+  its own edge of `404049`, 1 to 2 pixels wide, drawn into the sprite. Parts under the body (`under = true`) get the
+  game's outline and need the 4 empty pixels too.
+- Let the parts act out the shot and the reload: the missile leaves its rail and the next one slides in, the drum turns
+  one step, the ram is hauled back. `PartMotion` has the timing: `reloading(from, to)` for a stretch of the reload,
+  `gone(point)` for what the shot takes with it, `opening()` for parts that open when there is a target.
 
-`tools/PixelArt.java`'s `mirror` mode gives the turret light: draw the left half, and the right half is mirrored with
-dark and light swapped. `base N` previews it on the vanilla base with the game's outline. Helpers: `turretlib.py`,
-`draft.py`, `turret_preview.py`.
+`art/drafts/turrets/tur.py` draws the left half, mirrors it with dark and light swapped, and moves the parts through a
+firing cycle on the vanilla base with the game's outline; `export.py` beside it writes the sprites the game loads.
+`tools/PixelArt.java` has the same light as its `mirror` mode, and `base N` for the preview.
 
 ## Units
 
-- They point up, and left and right are exact mirrors, light included. Each armour plate has a light top and outer
-  rim and a dark bottom and inner rim.
-- Block grays plus one accent for the unit's power core: `ffa664` / `d06b53` for attack units, `84f490` / `62ae7e`
-  for support units, `bf92f8` / `665c9f` for crawler-type units.
-- The cell (`-cell`) is a few small pieces in `ffffff` and `dcc6c6`.
-- The game adds a 3 px `565666` outline and makes the wrecks, so draw neither, and leave 3 px of margin.
+- They point up, and left and right are exact mirrors, light included. Edges run straight or at 45 degrees, with every
+  corner cut a pixel or two; notches break up the outline of the big ones.
+- Plates are flat and lit from the front: `b0b9c0` along the front and outer edges, `989aa4` in the middle, dark
+  `6e7080` masses behind. No dark seams between plates: a plate lying on another has a `565666` step under it. On
+  hulls over 100 px the borders between the tones run in stairs.
+- One bold accent shape per plate is the team cell: `ffa664` with a `d06b53` front edge for attack units, `84f490` /
+  `62ae7e` for support units, `bf92f8` / `665c9f` for crawler-type units. The cell sprite (`-cell`) is the same shape in
+  `ffffff` and `dcc6c6`. Guns can have one too.
+- One body part shows the unit's job: the bomb bay, the mortar's outriggers, the acid bladder, the ice bow.
+- Weapons sit at their mount: (x, y) in the code is (4x, 4y) in the sprite's pixels, and `shootY` is the muzzle.
+- The Swarm has its own colours: chitin `7d8669` / `5c6450` / `40473a`, bone `e8dbb4` / `c0aa7c` / `8c764c`, acid
+  `c4ff6e` / `79cf38` / `437f26`, and a dark outline set in `Swarm.java`.
+- The game adds a 3 px outline (`565666`, or the unit's `outlineColor`) and makes the wrecks, so draw neither, and leave
+  3 px of margin.
 
 Legs, bases and rotors are separate sprites; see [Units and factions › Sprites](units-and-factions.md#sprites).
-Helper: `unitlib.py` (`panel()` draws a plate with its rims).
+Tools, all in `art/drafts/units`: `ulib.py` has the shapes and shading, `air.py`, `tanks.py`, `swarm2.py` and `tide.py`
+one function per unit. `python look.py OUT.png 3 wraith v:flare` puts drawings beside vanilla's, `python export.py --apply`
+writes every sprite into the mod, and `stages.py` with `gallery.py` records them walking and firing in the game.
 
 ## Items and liquids
 
@@ -249,13 +271,24 @@ Helper: `unitlib.py` (`panel()` draws a plate with its rims).
   chunks, crystals, fabric), in a three- to five-tone ramp of the item's colour, lit on its top and right edges, dark
   on its bottom and left edges, with no outline. Copper is `eac1a8` / `d89d73` / `b8705c`; titanium `a4b8fa` / `909fe6`
   / `7575c8`.
-- Liquids are a drop, a blob or a splash in the liquid's ramp with a highlight; gases are a swirl. Helpers:
-  `itemlib.py`, `fluids.py`.
+- Long things (ingots, rods, tools) lie from the top left to the bottom right, so their dark side is the whole lower-left
+  length. Vanilla's items cover 400 to 540 of the 1024 pixels and leave one or two pixels free at the edge.
+- Every item gets a shape of its own, taken from what it is: cobalt is plated out in buttons, gold is a cast bar,
+  bauxite has round peas in it. Two items never differ in colour alone, except a hot casting, which is the cold one glowing.
+- A liquid's shape says what kind it is: water is a drop, a solution is a drop with a crystal of the dissolved metal in it,
+  an acid is a fizzing blob, a fuel runs down like oil, cold liquids and molten metal splash.
+- Gases are vanilla's swirl. Beads beside it are its atoms: gray for each carbon, yellow sulfur, blue nitrogen, red oxygen,
+  lime chlorine. A mixture is two swirls.
+- Ores are two or three chunks in two tones, light on the top right, each chunk turned another way, with a shadow of
+  black at 30%, 3 pixels lower. `<ore>.png` is the same picture as `<ore>1.png`.
+
+`art/drafts/materials/` draws all of them: `mat.py` is the drawing library, `look.py OUT.png @metals` shows a group beside
+the old icons and at belt size, `export.py --apply` writes the sprites into the mod. A new material needs a function with
+`@icon("its-name")`; `export.py` stops if one is missing.
 
 > [!NOTE]
-> `itemlib.py` lights the top and left rim of an icon (the current icons were drawn that way); vanilla's items are lit
-> on the top and right. Likewise `blocklib.py` and `smalllib.py` draw grooves in `757887` and `5c5e6c`, darker than
-> vanilla's `989aa4`.
+> `itemlib.py`, `fluids.py` and `ores.py` directly in `art/drafts` drew the old icons, lit from the top left. Likewise
+> `blocklib.py` and `smalllib.py` draw grooves in `757887` and `5c5e6c`, darker than vanilla's `989aa4`.
 
 ## Drawing blocks with shapelib
 
@@ -333,6 +366,36 @@ g.save("my-mixer-glow", out)
 Save it in `art/drafts` (it imports `shapelib` from there), run `python my_mixer.py out`, and look at the result with
 `composite()` and `preview()`. Work in small steps: add a part, render, look at it at 3x beside a vanilla reference,
 adjust.
+
+## Drills, walls, conduits, logistics and batteries
+
+`art/drafts/building` holds the scripts of the small blocks: `bl.py` adds material ramps (superalloy, carbide, polymer,
+silicone...) and plain shapes in sprite pixels to shapelib, and `walls.py`, `conduits.py`, `logistics.py`, `power.py` and
+`drills.py` have one function per block. `look.py OUT.png 4 walls superalloy-wall v:titanium-wall` shows sprites side by side
+(`v:` is vanilla's, `o:` the mod's current one), `export.py --apply` writes them into the source, and `scene.py` with
+`gallery.py` records all of them working in the game.
+
+- A block that turns (`rotate = true`) turns its light with it, so light routing blocks the same from every side.
+- Conduits keep vanilla's channel and flow lines, so they join every other conduit; only the walls round them change.
+- A battery's `-power` layer is a white mask. `DrawPower` tints it from `emptyLightColor` to `fullLightColor`.
+- A 32 px block has room for one sign of what it does. Anything smaller than 3 px turns into noise.
+
+## Upgrade modules, support blocks and terrain
+
+| Scripts in `art/drafts` | Draw |
+|---|---|
+| `augments/modules.py`, `augments/couplers.py` | The upgrade modules and the couplers that hold them |
+| `building/support.py` | The support blocks, up to the World Engine and the Titan Manufacturing Complex |
+| `ground/tide.py`, `ironhold.py`, `hive.py` | The planets' floors, walls and props, with `gl.py` for the shapes |
+
+Each folder has an `export.py --apply`. `ground/sheet.py OUT.png hive` shows a planet's floors tiled and its walls as a
+cliff, which is the only way to judge them. `last/stage.py` and `last/gallery.py` record all of it in the game.
+
+- A vanilla floor is one flat tone with a lighter one over about a fifth of it, in soft blobs without outlines.
+- A pattern that crosses the tile's edge (cracks, veins, coral) must cross it at the same place in every variant. Keep the
+  part near the edge the same and vary only the middle.
+- Bright spots repeat most visibly. Give the variants different numbers of them, or they line up in rows.
+- A wall is lit on its top and right like a block, with a wavy inner edge. What it is made of goes in the middle.
 
 ## Worked example: the cores
 

@@ -2,16 +2,19 @@ package eclipse.ui;
 
 import arc.*;
 import arc.func.*;
+import arc.math.*;
 import arc.scene.*;
 import arc.scene.ui.*;
 import arc.scene.ui.layout.*;
 import arc.struct.*;
 import arc.util.*;
 import eclipse.content.augments.*;
+import eclipse.qol.common.*;
 import mindustry.*;
 import mindustry.ctype.*;
 import mindustry.gen.*;
 import mindustry.type.*;
+import mindustry.ui.*;
 import mindustry.world.*;
 import mindustry.world.blocks.environment.*;
 
@@ -27,7 +30,7 @@ public class WikiUI{
         Seq<String> parts = GuideChapters.splitCode(text);
         for(int i = 0; i < parts.size; i++){
             if(i % 2 == 1){
-                t.add(code(parts.get(i))).left().padBottom(10f).row();
+                wide(t, code(parts.get(i), width), width).padBottom(10f).row();
             }else{
                 paragraphs(t, parts.get(i), width);
             }
@@ -35,18 +38,23 @@ public class WikiUI{
     }
 
     /** A logic program: tapping it copies it, ready for the processor editor's Edit, Load from Clipboard. */
-    static Button code(String program){
+    static Button code(String program, float width){
         Button b = new Button(new Button.ButtonStyle(){{
             up = box(well, steel, 2f, 10f);
             over = box(raised, frameHover, 2f, 10f);
             down = box(raised, accentFrame, 2f, 10f);
         }});
         b.left().top();
-        b.add(program).color(cyan).left().top().growX();
-        b.table(c -> {
-            c.image(Icon.copySmall).size(16f).color(subtle).padRight(4f);
-            c.add(Core.bundle.get("eclipse-wiki.copy")).color(subtle).with(EclipseFonts.crisp(0.8f));
-        }).top().right().padLeft(24f);
+        Cell<Label> text = b.add(program).color(cyan).left().top().growX();
+        Table copy = new Table();
+        copy.add(new SizedIcon(Icon.copy)).size(16f).color(subtle).padRight(4f);
+        copy.add(Core.bundle.get("eclipse-wiki.copy")).color(subtle).with(EclipseFonts.crisp(0.8f));
+        if(text.get().getPrefWidth() + copy.getPrefWidth() + Scl.scl(50f) > Scl.scl(width)){
+            b.row();
+            b.add(copy).left().padTop(6f);
+        }else{
+            b.add(copy).top().right().padLeft(24f);
+        }
         b.clicked(() -> {
             Core.app.setClipboardText(program);
             Vars.ui.showInfoFade(Core.bundle.get("copied"));
@@ -134,6 +142,29 @@ public class WikiUI{
         return kind(c, false);
     }
 
+    /** A row of links laid out in columns: as many as the width has room for, at most this many. */
+    static Table columns(Table row, float width, int most){
+        Seq<Element> all = new Seq<>(row.getChildren());
+        float widest = 1f;
+        for(Element e : all) widest = Math.max(widest, e.getPrefWidth() + Scl.scl(4f));
+        int cols = Mathf.clamp((int)(Scl.scl(width) / widest), 1, most);
+        Table grid = new Table().left();
+        for(int i = 0; i < all.size; i++){
+            Cell<?> old = row.getCell(all.get(i));
+            grid.add(all.get(i)).set(old).left();
+            if(i % cols == cols - 1) grid.row();
+        }
+        return grid;
+    }
+
+    /** Adds something that may be wider than the page: it then scrolls sideways, where FitDialog would shrink the whole wiki. */
+    static Cell<?> wide(Table page, Element content, float width){
+        if(content.getPrefWidth() <= Scl.scl(width)) return page.add(content).left();
+        ScrollPane pane = new ScrollPane(content, Styles.smallPane);
+        pane.setScrollingDisabledY(true);
+        return page.add(pane).width(width).left();
+    }
+
     /** One input or output: icon, "2 Nickel" and its rate per second underneath. */
     static void chip(Table t, UnlockableContent c, String amount, String perSecond, Cons<UnlockableContent> open){
         Button b = t.button(bt -> {
@@ -150,32 +181,42 @@ public class WikiUI{
 
     /**
      * A recipe as a card: inputs, an arrow with the craft time, outputs, then tags (tier, heat...) and optional buttons.
-     * Amounts are per craft; liquids per second.
+     * Amounts are per craft; liquids per second. Too wide for the page (a phone held upright), the parts stand under each other.
      */
     public static Table recipeCard(Seq<ItemStack> in, Seq<LiquidStack> liqIn, Seq<ItemStack> out, Seq<LiquidStack> liqOut, float seconds,
                                    Cons<Table> tags, @Nullable Cons<Table> buttons, Cons<UnlockableContent> open, float width){
         Table card = new Table(card());
         card.left();
         int per = width > 900f ? 3 : 2;
-        Table ins = new Table().left(), outs = new Table().left();
-        int n = 0;
-        for(ItemStack s : in){ chip(ins, s.item, s.amount + " ", rate(s.amount / seconds), open); if(++n % per == 0) ins.row(); }
-        for(LiquidStack s : liqIn){ chip(ins, s.liquid, "", rate(s.amount * 60f), open); if(++n % per == 0) ins.row(); }
-        n = 0;
-        for(ItemStack s : out){ chip(outs, s.item, s.amount + " ", rate(s.amount / seconds), open); if(++n % 2 == 0) outs.row(); }
-        for(LiquidStack s : liqOut){ chip(outs, s.liquid, "", rate(s.amount * 60f), open); if(++n % 2 == 0) outs.row(); }
+        Table inRow = new Table(), outRow = new Table();
+        for(ItemStack s : in) chip(inRow, s.item, s.amount + " ", rate(s.amount / seconds), open);
+        for(LiquidStack s : liqIn) chip(inRow, s.liquid, "", rate(s.amount * 60f), open);
+        for(ItemStack s : out) chip(outRow, s.item, s.amount + " ", rate(s.amount / seconds), open);
+        for(LiquidStack s : liqOut) chip(outRow, s.liquid, "", rate(s.amount * 60f), open);
+        float room = width - 30f;
+        Table ins = columns(inRow, room, per), outs = columns(outRow, room, 2);
+        boolean stacked = ins.getPrefWidth() + outs.getPrefWidth() + Scl.scl(80f) > Scl.scl(room);
         card.add(ins).left();
+        if(stacked) card.row();
         card.table(a -> {
-            a.add("→").color(subtle).with(EclipseFonts.crisp(1.4f)).row();
+            a.add(new SizedIcon(stacked ? Icon.down : Icon.right)).size(18f).color(subtle).padBottom(stacked ? 0f : 4f).padRight(stacked ? 8f : 0f);
+            if(!stacked) a.row();
             a.add(Strings.autoFixed(seconds, 2) + " s").color(subtle).with(EclipseFonts.crisp(0.8f));
-        }).pad(0f, 10f, 0f, 10f);
+        }).left().pad(stacked ? 4f : 0f, 10f, stacked ? 4f : 0f, 10f);
+        if(stacked) card.row();
         card.add(outs).left().growX();
         card.row();
         card.table(bottom -> {
             bottom.left();
-            bottom.table(tags).left().growX();
-            if(buttons != null) bottom.table(buttons).right().padLeft(8f);
-        }).colspan(3).growX().padTop(4f);
+            bottom.table(t -> {
+                t.left();
+                tags.get(t);
+            }).left().growX();
+            if(buttons == null) return;
+            if(stacked) bottom.row();
+            Cell<Table> b = bottom.table(buttons);
+            if(stacked) b.left().padTop(6f); else b.right().padLeft(8f);
+        }).colspan(stacked ? 1 : 3).growX().padTop(4f);
         return card;
     }
 

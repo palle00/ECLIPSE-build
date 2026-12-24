@@ -1,6 +1,5 @@
 package eclipse.content.machines.chipfabricator;
 
-import arc.graphics.*;
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
 import eclipse.content.machines.siliconrefinery.*;
@@ -40,9 +39,8 @@ public class ChipFabricator extends Machine{
             recipe(3, 90f, with(highPuritySilicon, 1, transistor, 2, polyethylene, 1), with(microchip, 1));
             recipe(3, 90f, with(highPuritySilicon, 1, transistor, 2, polyethylene, 1, gold, 1), with(microchip, 2)).named(gold);
             craftEffect = Fx.pulverizeSmall;
-            //a wafer of sixteen dies every two crafts: 45 frames x 4 ticks
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 45; interval = 4f; sine = false; }},
-                new DrawGlowRegion(){{ color = Color.valueOf("6dff9a"); }});
+            //one wafer exposed, spun and cut: 90 frames x 2 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 90; interval = 2f; sine = false; }});
         }};
     }
 

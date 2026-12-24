@@ -41,8 +41,9 @@ public class AirSeparationUnit extends Machine{
             consumePower(3f);
             outputLiquids = LiquidStack.with(Liquids.nitrogen, 8f / 60f, oxygen, 2f / 60f, argon, 0.5f / 60f);
             liquidOutputDirections = new int[]{1, 3, 0};
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 32; interval = 2f; sine = false; }},
-                Animations.spin("-fan", 10f, -5.25f, 0f), new DrawLiquidOutputs());
+            //every dome fills and blows off once: 72 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 72; interval = 3f; sine = false; }},
+                new DrawLiquidOutputs());
         }};
     }
 

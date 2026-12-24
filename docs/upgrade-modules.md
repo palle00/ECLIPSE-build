@@ -36,6 +36,7 @@ flowchart LR
 | `Augmentation` | Combines every coupler's modules into one set of effects per machine. |
 | `ModuleAssembler` | The blocks that make modules (Basic and Advanced Module Assembler, Aetherite Module Forge...). |
 | `ModuleRecycler` | Takes modules apart again. |
+| `DrawModuleWork` | The drawer of both: shows the chosen module taking shape on the machine, in step with the craft. |
 | `AugmentContent` | The compatibility sets (`Fit`s) and the `module(...)` helper. |
 
 ## A module family
@@ -84,7 +85,8 @@ public class ProductionAccelerator extends ModuleFamily{
 }
 ```
 
-- Each tier's sprite is named after it: `production-accelerator-1.png` to `-5.png`.
+- Each tier's sprite is named after it: `production-accelerator-1.png` to `-5.png`. The case has the category's colour and
+  one gold pin per tier. `art/drafts/augments/modules.py` draws them all.
 - Tier I usually comes after the Basic Module Assembler in research, and tier II after the Advanced one.
 - Modules are researched in the tech tree, not unlocked by producing them like other items (the assemblers only offer
   unlocked modules). The research cost comes from the module's recipe, the way a block's comes from its build cost.
@@ -190,6 +192,11 @@ Each kind of bonus also has a cap:
 | **Power savings** | Refunded into the machine's grid. |
 | **Yield, saving, recycling** | Applied when the machine finishes a production cycle, detected from its progress counter. |
 | **`onlyCategory`** | Limits a coupler to one category (the Chemical Augmentation Interface). |
+| **`wells`**, **`moduleSize`** | Where the coupler shows the modules it holds, in sprite pixels from its middle (y down), and how large. Each needs an open well in the coupler's sprite. |
+
+`<coupler>-light.png` is a white mask of one well's collar, centred on the sprite. The coupler draws it round every
+module in the colour of the module's category: bright while the module works, dim while it doesn't, red on a conflict.
+`<coupler>-connector.png` is the plug on the right edge, turned towards the target.
 
 Vanilla cores refuse modules (`CoreRules.patchVanillaCores()`): they are machine parts, not building materials. Cores
 from other mods are left alone.

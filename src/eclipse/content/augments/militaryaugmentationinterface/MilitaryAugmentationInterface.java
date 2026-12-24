@@ -34,6 +34,8 @@ public class MilitaryAugmentationInterface extends BlockDefinition{
             requirements(Category.effect, with(Items.titanium, 40, Items.silicon, 30, microchip, 5, gold, 6, precisionComponent, 5, circuitBoard, 4));
             health = 260;
             slots = 3;
+            wells = new float[][]{{0f, -6.5f}, {-6.5f, 6.5f}, {6.5f, 6.5f}};
+            moduleSize = 12.5f;
             onlyCategory = ModuleCategory.military;
         }};
     }

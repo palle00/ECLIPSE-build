@@ -1,6 +1,5 @@
 package eclipse.content.machines.algaephotobioreactor;
 
-import arc.graphics.*;
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
 import eclipse.content.machines.biomasscultivator.*;
@@ -44,8 +43,8 @@ public class AlgaePhotobioreactor extends Machine{
             consumePower(1f);
             outputItem = new ItemStack(biomass, 3);
             outputLiquid = new LiquidStack(oxygen, 3f / 60f);
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 30; interval = 3f; sine = false; }},
-                new DrawGlowRegion(){{ color = Color.valueOf("6fae4a"); }});
+            //once round the pond: 80 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 80; interval = 3f; sine = false; }});
         }};
     }
 

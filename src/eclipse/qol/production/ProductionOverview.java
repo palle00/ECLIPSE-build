@@ -50,6 +50,18 @@ class ProductionOverview{
                 Core.bundle.get(filling.any() ? "eclipse-production.tile.full.sub" : "eclipse-production.tile.full.none"));
         }).growX().padBottom(14f).row();
 
+        if(QolWidgets.narrow()){
+            //one under the other: side by side they are cut off on a phone held upright
+            Table column = new Table().top().left();
+            column.table(this::attention).growX().row();
+            column.table(r -> {
+                r.top().left();
+                shortages(r, shortages);
+                fillingUp(r, filling, core);
+            }).growX();
+            dialog.right.pane(Styles.smallPane, column).grow().get().setScrollingDisabledX(true);
+            return;
+        }
         dialog.right.table(cols -> {
             cols.top().left();
             cols.table(this::attention).grow().top().padRight(16f);
@@ -81,8 +93,8 @@ class ProductionOverview{
                 r.image(s.block.uiIcon).size(36f).padRight(10f);
                 r.table(txt -> {
                     txt.left().defaults().left();
-                    txt.add("×" + s.count + "  " + s.block.localizedName).row();
-                    txt.add(s.status.text()).color(StallOverlay.color(s.status.kind)).with(QolFonts.crisp(0.85f));
+                    txt.add("×" + s.count + "  " + s.block.localizedName).wrap().growX().row();
+                    txt.add(s.status.text()).color(StallOverlay.color(s.status.kind)).with(QolFonts.crisp(0.85f)).wrap().growX();
                 }).growX();
                 if(s.status.content != null) r.image(s.status.content.uiIcon).size(26f).padRight(10f);
                 if(pages != null && pages.has(s.block)) r.button(narrow ? "" : "@eclipse-production.why", Icon.book, Styles.flatt,
@@ -100,13 +112,17 @@ class ProductionOverview{
             }).growX().padBottom(4f).row();
         }
         if(stalls.size > 14) rows.add(Core.bundle.format("eclipse-production.attention.more", stalls.size - 14)).color(subtle).left().row();
-        t.pane(Styles.smallPane, rows).grow().top().get().setScrollingDisabledX(true);
+        if(narrow){
+            t.add(rows).growX().row(); //the whole tab scrolls
+        }else{
+            t.pane(Styles.smallPane, rows).grow().top().get().setScrollingDisabledX(true);
+        }
     }
 
     void shortages(Table t, Seq<UnlockableContent> shortages){
         QolWidgets.header(t, Core.bundle.get("eclipse-production.short"));
         if(shortages.isEmpty()){
-            t.add(Core.bundle.get("eclipse-production.short.none")).color(subtle).left().padBottom(6f).row();
+            t.add(Core.bundle.get("eclipse-production.short.none")).color(subtle).wrap().growX().padBottom(6f).row();
             return;
         }
         int n = 0;
@@ -122,7 +138,7 @@ class ProductionOverview{
         if(core == null) return;
         QolWidgets.header(t, Core.bundle.get("eclipse-production.filling"));
         if(filling.isEmpty()){
-            t.add(Core.bundle.get("eclipse-production.filling.none")).color(subtle).left().row();
+            t.add(Core.bundle.get("eclipse-production.filling.none")).color(subtle).wrap().growX().row();
             return;
         }
         int n = 0;

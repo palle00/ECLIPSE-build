@@ -16,6 +16,7 @@ import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.superalloy.Superalloy.*;
 import static eclipse.content.materials.tungsten.Tungsten.*;
+import static eclipse.content.turrets.PartMotion.*;
 import static mindustry.type.ItemStack.*;
 
 public class Piledriver extends BlockDefinition{
@@ -33,7 +34,10 @@ public class Piledriver extends BlockDefinition{
     @Override
     public Block create(){
         return piledriver = new ItemTurret("piledriver"){{
-            drawer = new DrawTurret(){{ parts.add(new RegionPart("-ram"){{ progress = PartProgress.recoil; moveY = -3f; }}); }};
+            drawer = new DrawTurret(){{
+                //hauled back while it reloads, slammed forward by the shot
+                parts.add(new RegionPart("-ram"){{ outline = false; y = -7f; progress = reloading(0f, 0.9f); moveY = 5.6f; }});
+            }};
             requirements(Category.turret, with(Items.titanium, 160, Items.graphite, 120, tungstenPlate, 40, tungstenCarbide, 60, superalloyFrame, 6, piston, 4));
             size = 3;
             health = 2400;

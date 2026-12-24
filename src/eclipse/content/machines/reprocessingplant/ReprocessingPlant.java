@@ -44,8 +44,8 @@ public class ReprocessingPlant extends Machine{
             consumePower(2f);
             outputItem = new ItemStack(Items.thorium, 2);
             outputLiquid = new LiquidStack(acidicWaste, 3f / 60f);
-            //the arm lays in one rod per craft and the shear chops it: 40 frames x 3 ticks
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 40; interval = 3f; sine = false; }});
+            //one fuel rod chopped up: 84 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 84; interval = 3f; sine = false; }});
         }};
     }
 

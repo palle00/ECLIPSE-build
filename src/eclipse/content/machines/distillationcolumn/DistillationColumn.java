@@ -40,9 +40,9 @@ public class DistillationColumn extends Machine{
             autoSelect = true;
             recipe(1, 60f, ItemStack.empty, with(sulfur, 1, petroleumCoke, 1)).liquidsIn(Liquids.oil, 12f / 60f)
                 .liquidsOut(naphtha, 6f / 60f, methane, 4f / 60f, diesel, 3f / 60f, hydrogenSulfide, 3f / 60f).sides(1, 3, 0, 2).vented(hydrogenSulfide);
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 16; interval = 2f; sine = false; }},
-                Animations.spin("-fan", 8f, 6.75f, 6.75f), Animations.spin("-fan", 8f, 6.75f, -6.75f),
-                new DrawGlowRegion(){{ color = EclipsePal.heatGlow; }}, new DrawRecipeOutputs());
+            //the fractions run round twice: 60 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 60; interval = 3f; sine = false; }},
+                new DrawRecipeOutputs());
         }};
     }
 

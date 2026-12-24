@@ -72,8 +72,9 @@ public class PlatinumRefinery extends Machine{
             recipe(3, 120f, with(spentPlatinum, 4), ItemStack.empty).liquidsIn(aquaRegia, 4f / 60f)
                 .liquidsOut(chloroplatinicAcid, 4f / 60f, nitrogenDioxide, 2f / 60f).sides(1, 3).named(spentPlatinum);
             craftEffect = Fx.smeltsmoke;
-            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawRecipeTint("-product"),
-                new DrawFrames(){{ frames = 40; interval = 3f; sine = false; }});
+            //one button of metal: 90 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawWork(90, 3f),
+                new DrawFrames(){{ frames = 90; interval = 3f; sine = false; }});
         }};
     }
 
