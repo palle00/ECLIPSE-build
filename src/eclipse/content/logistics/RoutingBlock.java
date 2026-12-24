@@ -10,6 +10,7 @@ import arc.scene.ui.layout.*;
 import arc.struct.*;
 import arc.util.*;
 import arc.util.io.*;
+import eclipse.qol.common.*;
 import eclipse.ui.*;
 import mindustry.gen.*;
 import mindustry.graphics.*;
@@ -252,14 +253,32 @@ public abstract class RoutingBlock extends Block{
      * whole grid is taller than a phone screen. An item is checked while {@code checked} says so.
      */
     public static void itemToggles(Table t, Boolf<Item> checked, Cons<Item> pick){
-        Table grid = new Table();
-        int i = 0;
-        for(Item item : content.items()){
-            if(item.isHidden()) continue;
-            grid.button(b -> b.image(item.uiIcon).size(24f), Styles.clearTogglei, () -> pick.get(item)).size(36f).checked(b -> checked.get(item));
-            if(++i % 6 == 0) grid.row();
-        }
-        t.pane(Styles.smallPane, grid).maxHeight(36f * 6f).get().setScrollingDisabledX(true);
+        Table grid = new Table().top().left();
+        String[] query = {""};
+        Runnable fill = () -> {
+            grid.clear();
+            int i = 0;
+            for(Item item : content.items()){
+                if(item.isHidden() || !item.localizedName.toLowerCase().contains(query[0])) continue;
+                grid.button(b -> b.image(item.uiIcon).size(24f), Styles.clearTogglei, () -> pick.get(item)).size(36f)
+                    .checked(b -> checked.get(item)).tooltip(item.localizedName);
+                if(++i % 6 == 0) grid.row();
+            }
+            if(i == 0) grid.add("@none.found").pad(8f);
+        };
+        fill.run();
+        ScrollPane pane = new ScrollPane(grid, Styles.smallPane);
+        pane.setScrollingDisabledX(true);
+        QolWidgets.releaseScroll(pane);
+        t.table(s -> {
+            s.add(new SizedIcon(Icon.zoom)).size(18f).padLeft(8f).padRight(8f);
+            s.field("", text -> {
+                query[0] = text.trim().toLowerCase();
+                fill.run();
+                QolWidgets.clampScroll(pane);
+            }).growX().get().setMessageText("@players.search");
+        }).growX().padBottom(4f).row();
+        t.add(pane).minWidth(36f * 6f).growX().height(36f * 6f);
     }
 
     /** A direction picker row: one toggle button per allowed relative side. */

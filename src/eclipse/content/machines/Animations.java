@@ -110,6 +110,44 @@ public class Animations{
     }
 
     /**
+     * The piece a recipe machine is working on: layers "&lt;block&gt;-work0" to "...&lt;frames - 1&gt;" in grays, drawn in
+     * the colour of what the current recipe makes. Goes under a DrawFrames with the same frames and interval, whose
+     * moving parts then work on it. Nothing while no recipe is selected.
+     */
+    public static class DrawWork extends DrawBlock{
+        public int frames;
+        public float interval;
+        /** Where the layer's middle lies, in world units from the block's: it may cover only a part of the block. */
+        public float x, y;
+        public TextureRegion[] regions;
+
+        public DrawWork(int frames, float interval){
+            this.frames = frames;
+            this.interval = interval;
+        }
+
+        @Override
+        public void load(Block block){
+            regions = new TextureRegion[frames];
+            for(int i = 0; i < frames; i++) regions[i] = Core.atlas != null ? Core.atlas.find(block.name + "-work" + i) : null;
+        }
+
+        @Override
+        public void draw(Building build){
+            Color c = recipeColor(build);
+            if(c == null) return;
+            Draw.color(c);
+            Draw.rect(regions[(int)(build.totalProgress() / interval) % frames], build.x + x, build.y + y);
+            Draw.color();
+        }
+
+        @Override
+        public TextureRegion[] icons(Block block){
+            return new TextureRegion[0];
+        }
+    }
+
+    /**
      * Draws "&lt;block&gt;-press": a press plate seen from above. Over the last 30% of each production cycle it goes
      * down and comes back up; going down, it looks a little smaller and darker (further from the camera).
      * Does nothing for blocks that have no press sprite.
@@ -159,14 +197,10 @@ public class Animations{
      * Draws "&lt;block&gt;&lt;suffix&gt;", a full-size layer, moving back and forth while the machine works: it swings
      * by {@code swing} degrees about a pivot, and/or slides by {@code slideX, slideY}. Pivot and slide are in world
      * units from the block centre (y up). One back-and-forth takes {@code period} ticks of production progress.
-     * With {@code oneWay} it only shows on the way from +swing/+slide to -swing/-slide, like a part an arm carries
-     * in, and stays out of the build-menu icon. With {@code byCraft} it moves once from -swing/-slide to
-     * +swing/+slide during each craft instead, in step with {@link DrawStages}.
      */
     public static class DrawMove extends DrawBlock{
         public String suffix;
         public float pivotX, pivotY, swing, slideX, slideY, period = 90f, phase;
-        public boolean oneWay, byCraft;
         public TextureRegion region;
 
         public DrawMove(String suffix){
@@ -182,44 +216,56 @@ public class Animations{
         public void draw(Building build){
             if(region == null) return;
             float a = build.totalProgress() * Mathf.PI2 / period + phase;
-            if(oneWay && Mathf.cos(a) >= 0f) return;
-            float s = byCraft ? build.progress() * 2f - 1f : Mathf.sin(a);
+            float s = Mathf.sin(a);
             float w = region.width * region.scl(), h = region.height * region.scl();
             Draw.rect(region, build.x + slideX * s, build.y + slideY * s, w, h, w / 2f + pivotX, h / 2f + pivotY, swing * s);
         }
 
         @Override
         public TextureRegion[] icons(Block block){
-            return region == null || oneWay ? new TextureRegion[0] : new TextureRegion[]{region};
+            return region == null ? new TextureRegion[0] : new TextureRegion[]{region};
         }
     }
 
     /**
-     * Draws full-size layers "&lt;block&gt;&lt;suffix&gt;0" to "...&lt;count - 1&gt;" one after another as a craft
-     * goes on: layer k shows from progress (k + 0.5) / count until the craft ends, like parts placed on a board.
+     * Loops the full-size layers "&lt;block&gt;&lt;suffix&gt;0" to "...&lt;frames - 1&gt;", fading in and out with the
+     * machine's warmup: what is only there while it runs, like a flame, a plasma jet or a reactor's plasma. The layers
+     * can be bigger than the block ({@code layer} then lifts them over its neighbours). With a {@code lightRadius} they
+     * also light up the dark.
      */
-    public static class DrawStages extends DrawBlock{
+    public static class DrawWarmFrames extends DrawBlock{
         public String suffix;
-        public int count;
+        public int frames;
+        public float interval, layer = -1f, lightRadius;
+        public Color lightColor = Color.white;
         public TextureRegion[] regions;
 
-        public DrawStages(String suffix, int count){
+        public DrawWarmFrames(String suffix, int frames, float interval){
             this.suffix = suffix;
-            this.count = count;
+            this.frames = frames;
+            this.interval = interval;
         }
 
         @Override
         public void load(Block block){
-            regions = new TextureRegion[count];
-            for(int i = 0; i < count; i++) regions[i] = Core.atlas != null ? Core.atlas.find(block.name + suffix + i) : null;
+            regions = new TextureRegion[frames];
+            for(int i = 0; i < frames; i++) regions[i] = Core.atlas != null ? Core.atlas.find(block.name + suffix + i) : null;
         }
 
         @Override
         public void draw(Building build){
-            float p = build.progress();
-            for(int i = 0; i < count && p >= (i + 0.5f) / count; i++){
-                if(regions[i] != null && regions[i].found()) Draw.rect(regions[i], build.x, build.y);
-            }
+            if(build.warmup() <= 0.01f) return;
+            float z = Draw.z();
+            if(layer > 0f) Draw.z(layer);
+            Draw.alpha(Mathf.clamp(build.warmup()));
+            Draw.rect(regions[(int)(build.totalProgress() / interval) % frames], build.x, build.y);
+            Draw.color();
+            Draw.z(z);
+        }
+
+        @Override
+        public void drawLight(Building build){
+            if(lightRadius > 0f) Drawf.light(build.x, build.y, (lightRadius + Mathf.absin(5f, lightRadius * 0.05f)) * build.warmup(), lightColor, 0.8f * build.warmup());
         }
 
         @Override

@@ -27,10 +27,13 @@ public class AdvancedBoringMachine extends Machine{
             The larger [accent]Boring Machine[], with a row of saw discs driven by superconducting motors. It digs routes up to 60 tiles long and 2, 4, 6 or 8 wide. It is placed, linked and set the same way, and both machines of a pair have to be advanced ones.
 
             [accent]Blasting[]
-            Each tile takes 2 seconds, 1.5 ANFO, half a Blast Compound, 30 cryofluid and 7,000 power units. While they blast, a pair needs 3,500 power and 15 cryofluid a second.
+            Each tile takes 1.5 ANFO and half a Blast Compound. While they blast, a pair uses 3,500 power and 15 cryofluid a second.
+
+            [accent]Load[]
+            It slows down under load like the smaller machine, but carries more: a single tile in a row is blasted in 1 second, each of 4 in 1.6 seconds and each of 8 in 2.5.
 
             [accent]Dissolving[]
-            The same liquids suit the same rock, and a tile still takes 20 of the liquid and leaves 20 waste. It takes 3 seconds a tile for acid-soluble and carbonaceous rock, half that for soluble rock, 1.5 times as long for silicate and 2.5 times as long for hard rock, with 3,500 power units a tile.
+            The same liquids suit the same rock, and a tile still takes 20 of the liquid and leaves 20 waste. Acid-soluble and carbonaceous rock takes 1.5 to 3.75 seconds a tile, depending on the load, soluble rock half as long, silicate rock 1.5 times and hard rock 2.5 times as long.
 
             [accent]Wear[]
             0.6% a tile when blasting, 0.3% when dissolving. A long, wide route needs a service on the way: keep [accent]Surge Alloy[] on the belts, or an [accent]Emergency Repair Dispatch Bay[] near.

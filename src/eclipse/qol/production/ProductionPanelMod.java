@@ -24,7 +24,7 @@ public class ProductionPanelMod extends Mod{
         Events.on(ClientLoadEvent.class, e -> Standalone.install("Production Panel", () -> {
             ProductionDialog.install();
             //phones have no O key: the pause menu opens the panel, and the panel turns the marks on and off
-            ui.paused.shown(() -> QolWidgets.addPauseButton(ui.paused.cont, new Table().button("@eclipse-production", Icon.production, ProductionDialog::open).get()));
+            ui.paused.shown(() -> QolWidgets.addPauseButton(ui.paused.cont, QolWidgets.pauseButton("@eclipse-production", Icon.production, ProductionDialog::open)));
         }));
     }
 }

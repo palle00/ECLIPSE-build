@@ -1,6 +1,5 @@
 package eclipse.content.machines.circuitassembler;
 
-import arc.graphics.*;
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
 import eclipse.content.machines.chipfabricator.*;
@@ -54,10 +53,8 @@ public class CircuitAssembler extends Machine{
             recipe(3, 60f, with(copperFoil, 2, polyethylene, 1, resistor, 2, capacitor, 1, transistor, 1), with(circuitBoard, 2))
                 .liquidsIn(hydrochloricAcid, 2f / 60f).liquidsOut(acidicWaste, 1f / 60f);
             recipe(4, 90f, with(microchip, 1, circuitBoard, 2, electricMotor, 1, titaniumScrew, 2), with(controlUnit, 1));
-            drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(hydrochloricAcid, 3f),
-                new DrawBubbles(Color.valueOf("e8f0d0")){{ amount = 10; radius = 1.3f; spread = 6f; timeScl = 35f; }},
-                //each craft the head crosses the board once and the parts appear on their pads as it passes them
-                new DrawDefault(), new Animations.DrawStages("-part", 5), new Animations.DrawMove("-head"){{ slideX = 5f; byCraft = true; }});
+            //one board placed and soldered: 90 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 90; interval = 3f; sine = false; }});
         }};
     }
 

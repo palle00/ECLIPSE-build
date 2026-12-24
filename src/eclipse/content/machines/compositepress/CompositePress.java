@@ -1,6 +1,5 @@
 package eclipse.content.machines.compositepress;
 
-import arc.graphics.*;
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
 import eclipse.content.machines.carbonfiberfurnace.*;
@@ -39,9 +38,8 @@ public class CompositePress extends Machine{
             consumePower(1.5f);
             outputItem = new ItemStack(carbonComposite, 2);
             craftEffect = Fx.pulverizeMedium;
-            //one mould per two crafts: 45 frames x 4 ticks
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 45; interval = 4f; sine = false; }},
-                new DrawGlowRegion(){{ color = Color.valueOf("ff8a3d"); }});
+            //one panel laid, soaked and cooked: 72 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 72; interval = 3f; sine = false; }});
         }};
     }
 

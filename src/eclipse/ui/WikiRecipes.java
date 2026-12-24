@@ -3,12 +3,14 @@ package eclipse.ui;
 import arc.*;
 import arc.graphics.*;
 import arc.graphics.g2d.*;
+import arc.math.*;
 import arc.scene.style.*;
 import arc.scene.ui.*;
 import arc.scene.ui.layout.*;
 import arc.struct.*;
 import arc.util.*;
 import eclipse.content.machines.*;
+import eclipse.qol.common.*;
 import eclipse.qol.production.*;
 import eclipse.systems.*;
 import mindustry.gen.*;
@@ -79,8 +81,8 @@ class WikiRecipes{
                 buildIndex = Math.max(0, examplesOf(rc).indexOf(l -> l.recipe == r));
                 buildStep = 0;
                 wiki.open(rc, "build", true);
-            }).height(30f).padRight(4f);
-            if(chainItem != null) bt.button("@eclipse-wiki.chain-button", chipStyle(), () -> wiki.open(chainItem, "chain", true)).height(30f);
+            }).height(30f).padRight(4f).with(QolWidgets::oneLine);
+            if(chainItem != null) bt.button("@eclipse-wiki.chain-button", chipStyle(), () -> wiki.open(chainItem, "chain", true)).height(30f).with(QolWidgets::oneLine);
         }, wiki::open, w);
     }
 
@@ -116,9 +118,9 @@ class WikiRecipes{
                 row.add(diagram).top().left();
                 row.add(side).width(254f).top().padLeft(14f);
             }).left().row();
-            wiki.page.add(caption).width(diagram.getPrefWidth() + 268f).left().padTop(6f).row();
+            wiki.page.add(caption).width(diagram.getPrefWidth() / Scl.scl(1f) + 268f).left().padTop(6f).row();
         }else{
-            wiki.page.add(diagram).left().row();
+            WikiUI.wide(wiki.page, diagram, w).row();
             wiki.page.add(caption).growX().padTop(6f).row();
             wiki.page.add(side).growX().padTop(6f).row();
         }
@@ -128,7 +130,7 @@ class WikiRecipes{
     void recipeChips(Block b, RecipeCrafter rc, Seq<BuildLayout> ex){
         wiki.page.table(chips -> {
             chips.left();
-            int n = 0;
+            int n = 0, cols = chipColumns();
             for(Recipe r : rc.recipes){
                 int first = ex.indexOf(l -> l.recipe == r);
                 if(first < 0) continue;
@@ -138,40 +140,51 @@ class WikiRecipes{
                     wiki.open(b, "build", false);
                 }).size(44f).checked(x -> ex.get(buildIndex).recipe == r).get();
                 WikiUI.hover(bt, r.output());
-                if(++n % 14 == 0) chips.row();
+                if(++n % cols == 0) chips.row();
             }
         }).left().padBottom(4f).row();
     }
 
-    /** This recipe's examples (minimal or full line), the Rates and Steps toggles, and Build this. */
+    /** How many 44-wide icon buttons go on a line of the page. */
+    int chipColumns(){
+        return Mathf.clamp((int)(wiki.pageWidth() / 44f), 1, 14);
+    }
+
+    /** This recipe's examples (minimal or full line), then the Rates and Steps toggles and Build this: on the same line if they fit. */
     void exampleButtons(Block b, Seq<BuildLayout> ex, BuildLayout lay, float w){
-        Cell<Table> kindsCell = wiki.page.table(kinds -> {
-            kinds.left();
-            for(int i = 0; i < ex.size; i++){
-                BuildLayout l = ex.get(i);
-                if(l.recipe != lay.recipe) continue;
-                int index = i;
-                kinds.button(l.title, chipStyle(), () -> {
-                    buildIndex = index;
-                    buildStep = 0;
-                    wiki.open(b, "build", false);
-                }).checked(x -> buildIndex == index).height(34f).padRight(6f);
-            }
-            kinds.add().growX();
-            kinds.button("@eclipse-build.rates", chipStyle(), () -> {
-                buildRates = !buildRates;
-                if(diagram != null) diagram.rates = buildRates;
-            }).checked(x -> buildRates).height(34f).padRight(6f);
-            kinds.button("@eclipse-build.steps", chipStyle(), () -> {
-                buildStep = buildStep == 0 ? 1 : 0;
-                if(diagram != null) diagram.step = buildStep;
-                fillCaption(lay);
-            }).checked(x -> buildStep > 0).height(34f).padRight(6f);
-            Cell<TextButton> bt = kinds.button("@eclipse-build.build", Icon.copy, Styles.flatt, this::buildThis).disabled(x -> !state.isGame()).height(34f);
-            if(!mobile) bt.tooltip("@eclipse-build.build-key");
-        });
-        //never narrower than its buttons (small screens): the page then needs more room and FitDialog shrinks the wiki to fit
-        kindsCell.width(Math.max(w, kindsCell.get().getPrefWidth() / Scl.scl(1f))).left().padBottom(6f).row();
+        Table kinds = new Table(), tools = new Table();
+        for(int i = 0; i < ex.size; i++){
+            BuildLayout l = ex.get(i);
+            if(l.recipe != lay.recipe) continue;
+            int index = i;
+            kinds.button(l.title, chipStyle(), () -> {
+                buildIndex = index;
+                buildStep = 0;
+                wiki.open(b, "build", false);
+            }).checked(x -> buildIndex == index).height(34f).padRight(6f).with(QolWidgets::oneLine);
+        }
+        tools.button("@eclipse-build.rates", chipStyle(), () -> {
+            buildRates = !buildRates;
+            if(diagram != null) diagram.rates = buildRates;
+        }).checked(x -> buildRates).height(34f).padRight(6f).with(QolWidgets::oneLine);
+        tools.button("@eclipse-build.steps", chipStyle(), () -> {
+            buildStep = buildStep == 0 ? 1 : 0;
+            if(diagram != null) diagram.step = buildStep;
+            fillCaption(lay);
+        }).checked(x -> buildStep > 0).height(34f).padRight(6f).with(QolWidgets::oneLine);
+        Cell<TextButton> bt = tools.button("@eclipse-build.build", Icon.copy, Styles.flatt, this::buildThis).disabled(x -> !state.isGame()).height(34f).with(QolWidgets::iconText);
+        if(!mobile) bt.tooltip("@eclipse-build.build-key");
+
+        if(kinds.getPrefWidth() + tools.getPrefWidth() <= Scl.scl(w)){
+            wiki.page.table(row -> {
+                row.add(kinds).left();
+                row.add().growX();
+                row.add(tools).right();
+            }).width(w).left().padBottom(6f).row();
+        }else{
+            wiki.page.add(WikiUI.columns(kinds, w, ex.size)).left().padBottom(6f).row();
+            wiki.page.add(tools).left().padBottom(6f).row();
+        }
     }
 
     /** Beside the picture: the blocks it takes, and what the line does. */
@@ -191,13 +204,14 @@ class WikiRecipes{
         return side;
     }
 
-    /** A line of the side panel: an optional icon, a name, and its value on the right. */
+    /** A line of the side panel: an optional icon, a name, and its value on the right (a long one, "0.66/s Hot Superalloy", wraps). */
     static void sideRow(Table box, @Nullable TextureRegion icon, String name, Color nameColor, String value){
         box.table(r -> {
             r.left();
             if(icon != null) r.image(icon).size(22f).padRight(6f);
-            r.add(name).color(nameColor).with(EclipseFonts.crisp(0.85f)).left().growX();
-            r.add(value).color(cyan).with(EclipseFonts.crisp(0.85f)).right().padLeft(8f);
+            Cell<Label> n = r.add(name).color(nameColor).with(EclipseFonts.crisp(0.85f)).left();
+            Cell<Label> v = r.add(value).color(cyan).with(EclipseFonts.crisp(0.85f)).right().padLeft(8f);
+            if(icon != null) n.growX(); else v.wrap().growX().labelAlign(Align.right);
         }).growX().row();
     }
 

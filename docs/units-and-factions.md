@@ -83,7 +83,7 @@ Swarm's `EggSpawnAbility` and `ExoskeletonAbility`, the Tide's `DiveAbility`, `L
 | Sprite | Use |
 |---|---|
 | `<name>.png` | The unit. Required. |
-| `<name>-cell.png` | The team-colour cell, as vanilla. |
+| `<name>-cell.png` | The team-colour cell, as vanilla. A weapon's `<weapon>-cell.png` does the same for a gun. |
 | `<name>-glow.png` | Accent lights (eye slits, vents, glowing sacs), pulsed slowly in their own colours by `UnitPolish`. |
 | `<name>-leg.png`, `-joint.png`, `-base.png`, `-leg-base.png`, `-foot.png` | Legged units, as vanilla. |
 | `<name>-rotor.png` | Rotor drones: two pairs of rotors spin over the pods. |
@@ -166,10 +166,13 @@ flowchart TD
   are unchanged.
 - **Deep water.** A ground group from every spawn point would drown at a spawn on deep water, so on such maps each one
   is pinned to the land spawns. Submarine groups are pinned to the water spawns; a map without one gets no submarines.
+- **Submarines on the Tide's world** (`subWorldGroups()`) come only from spawn points `SeaRoute` finds they can attack the core
+  from. About a quarter of its sectors have none. A sector is won once no enemy is left, so a submarine stuck in a pond
+  would make it unwinnable.
 
 The wave lists are built with `group(type, begin, end, spacing, amount, scaling, shieldScaling, max)` and
 `boss(type, begin, spacing, shieldScaling, max)`. Change a faction's waves in `swarmWaves()`, `dominionWaves()`,
-`tideWaves()`, `subWaves()`, and the `*WorldWaves()` versions for their own planets.
+`tideWaves()`, `subGroups()`, and the `*WorldWaves()` and `subWorldGroups()` versions for their own planets.
 
 > [!NOTE]
 > Wave numbers in the wave lists are 0-based: `begin = 1` is the second wave.

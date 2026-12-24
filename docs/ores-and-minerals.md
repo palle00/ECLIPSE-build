@@ -53,7 +53,7 @@ src/eclipse/content/materials/zinc/
 ├── zinc.png                   the metal
 ├── zincblende.png             the mineral
 └── environment/
-    ├── ore-zinc1.png           ore overlays (art/drafts/ores.py, then --shadow)
+    ├── ore-zinc1.png           ore overlays (art/drafts/materials/ores.py)
     ├── ore-zinc2.png
     └── ore-zinc3.png
 ```

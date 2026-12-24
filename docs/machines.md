@@ -311,17 +311,26 @@ venting) is in `RecipeBuild.blocked` and `processShort`, and the catalyst and pr
 | `<name>-rotator.png` | Turns around the block's centre with production progress (`rotorSpeed` slows it). |
 | `<name>-press.png` | A press plate seen from above: goes down and back up over the last 30% of every cycle. |
 
-For other moving parts, give the block a drawer that names them:
+Nearly every machine goes further and acts out its job in frames: `new DrawFrames(){{ frames = 60; interval = 3f;
+sine = false; }}` loops `<name>-frame0.png` to `-frame59.png` with production progress. Everything that moves is in the
+frames, never in the main sprite. Empty margins may be trimmed off the frames, the same amount on opposite sides, but
+not off `-frame0.png`: it is part of the build menu's icon and needs the block's full size. For more, give the block a
+drawer that names it:
 
+- `new Animations.DrawWork(frames, interval)`: the workpiece of a machine with recipes. `<name>-work0.png` and on are
+  painted in light grays and take the colour of what the recipe makes. Put it under a `DrawFrames` with the same frames
+  and interval; `x` and `y` shift it if it covers only a part of the block.
 - `Animations.spin(suffix, speed, x, y)`: a small part (a fan, a spool) spinning at an offset from the centre.
 - `new Animations.DrawMove(suffix)`: a full-size layer that swings about a pivot and/or slides back and forth while the
   machine works (`pivotX`, `pivotY`, `swing`, `slideX`, `slideY`, `period`).
+- `new Animations.DrawWarmFrames(suffix, frames, interval)`: looping frames that fade in and out with the machine, for
+  what is only there while it runs (a flame, a jet, a plasma). `layer` lifts them over the neighbouring blocks.
 
-The moving parts of three machines:
+The layers of two machines, each with one of its frames:
 
-| Blast Furnace | `-rotator` | Gear Press | `-press` | Lathe | `-carriage` (`DrawMove`) |
+| Gear Press | `-work` | `-frame` | Steam Cracker | `-work` | `-frame` |
 |:-:|:-:|:-:|:-:|:-:|:-:|
-| <img src="../src/eclipse/content/machines/blastfurnace/blast-furnace.png" width="96" alt=""> | <img src="../src/eclipse/content/machines/blastfurnace/blast-furnace-rotator.png" width="96" alt=""> | <img src="../src/eclipse/content/machines/gearpress/gear-press.png" width="64" alt=""> | <img src="../src/eclipse/content/machines/gearpress/gear-press-press.png" width="64" alt=""> | <img src="../src/eclipse/content/machines/lathe/lathe.png" width="64" alt=""> | <img src="../src/eclipse/content/machines/lathe/lathe-carriage.png" width="64" alt=""> |
+| <img src="../src/eclipse/content/machines/gearpress/gear-press.png" width="64" alt=""> | <img src="../src/eclipse/content/machines/gearpress/gear-press-work10.png" width="64" alt=""> | <img src="../src/eclipse/content/machines/gearpress/gear-press-frame10.png" width="64" alt=""> | <img src="../src/eclipse/content/machines/steamcracker/steam-cracker.png" width="96" alt=""> | <img src="../src/eclipse/content/machines/steamcracker/steam-cracker-work10.png" width="86" alt=""> | <img src="../src/eclipse/content/machines/steamcracker/steam-cracker-frame10.png" width="96" alt=""> |
 
 See [Sprites and sounds](sprites-and-sounds.md) for every sprite name.
 

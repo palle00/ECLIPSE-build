@@ -41,8 +41,8 @@ public class IndustrialHeater extends Machine{
             consumeLiquid(oxygen, 1.25f / 60f).boost(); //87.5 with oxygen: still below it
             outputLiquid = new LiquidStack(flueGas, 10f / 60f);
             ignoreLiquidFullness = true;
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 8; interval = 4f; sine = false; }},
-                new DrawGlowRegion("-flame"){{ color = EclipsePal.heatGlow; alpha = 0.9f; glowScale = 2f; glowIntensity = 0.5f; }},
+            //the flames flare up once round the burner: 48 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 48; interval = 3f; sine = false; }},
                 new DrawHeatOutput());
         }};
     }

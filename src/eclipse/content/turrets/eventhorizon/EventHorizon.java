@@ -13,6 +13,7 @@ import mindustry.world.draw.*;
 
 import static eclipse.content.materials.aetherite.Aetherite.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
+import static eclipse.content.turrets.PartMotion.*;
 import static mindustry.type.ItemStack.*;
 
 public class EventHorizon extends BlockDefinition{
@@ -38,10 +39,18 @@ public class EventHorizon extends BlockDefinition{
             shootY = 14f;
             heatColor = Color.valueOf("c88fff");
             drawer = new DrawTurret(){{
-                parts.add(new RegionPart("-claw"){{
-                    mirror = true; progress = PartProgress.warmup; moveX = 3f; moveRot = -10f;
-                    heatColor = Color.valueOf("c88fff");
+                //the hole grows in its well until it is thrown
+                parts.add(new RegionPart("-disc"){{
+                    outline = false;
+                    y = -0.5f;
+                    clampProgress = false;
+                    progress = PartProgress.time;
+                    moveRot = -3.2f;
+                    growProgress = reloading(0f, 0.92f);
+                    growX = growY = -1f;
                 }});
+                parts.add(new RegionPart("-hole"){{ outline = false; y = -0.5f; growProgress = reloading(0f, 0.92f); growX = growY = -1f; }});
+                parts.add(new RegionPart("-claw"){{ mirror = true; x = 9.4f; y = 0.6f; progress = opening(); moveX = 1.8f; moveRot = -13f; }});
             }};
             recoil = 3f;
             shake = 4f;

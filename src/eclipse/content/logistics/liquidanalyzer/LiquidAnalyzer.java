@@ -95,7 +95,7 @@ public class LiquidAnalyzer extends Block{
             super.draw();
             if(last != null && rate() > 0f){
                 Draw.color(last.color);
-                Fill.square(x, y, 1.25f);
+                Fill.circle(x, y, 1.4f);
                 Draw.color();
             }
         }

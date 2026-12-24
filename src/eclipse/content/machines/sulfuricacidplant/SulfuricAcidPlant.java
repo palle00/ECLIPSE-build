@@ -1,6 +1,5 @@
 package eclipse.content.machines.sulfuricacidplant;
 
-import arc.graphics.*;
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
 import eclipse.content.machines.compositepress.*;
@@ -51,9 +50,9 @@ public class SulfuricAcidPlant extends Machine{
             recipe(1, 60f, with(sulfur, 1), ItemStack.empty).liquidsIn(oxygen, 3f / 60f).liquidsOut(sulfurDioxide, 3f / 60f).heatOut(0.9f);
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(spentSulfuricAcid, 6f / 60f, methane, 2f / 60f)
                 .liquidsOut(sulfurDioxide, 6f / 60f, flueGas, 4f / 60f).sides(1, 3).vented(flueGas).named(spentSulfuricAcid);
-            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawRecipeTint("-pool"),
-                new DrawFrames(){{ frames = 8; interval = 4f; sine = false; }},
-                new DrawGlowRegion("-flame"){{ color = Color.valueOf("7a8cff"); alpha = 0.9f; glowScale = 2f; glowIntensity = 0.5f; }}, new DrawHeatOutput());
+            //one lump of sulfur burned: 48 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawWork(48, 3f),
+                new DrawFrames(){{ frames = 48; interval = 3f; sine = false; }}, new DrawHeatOutput());
         }};
     }
 

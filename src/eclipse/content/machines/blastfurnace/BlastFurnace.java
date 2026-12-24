@@ -1,6 +1,5 @@
 package eclipse.content.machines.blastfurnace;
 
-import arc.graphics.*;
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
 import eclipse.content.machines.industrialheater.*;
@@ -89,8 +88,9 @@ public class BlastFurnace extends Machine{
                 .heat(10f).named(titaniumDioxide).milestone("refinery");
             recipe(3, 60f, with(berylliumHydroxide, 1, magnesium, 1), with(Items.beryllium, 2)).heat(6f).milestone("refinery");
             craftEffect = Fx.smeltsmoke;
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 32; interval = 3f; sine = false; }},
-                new DrawGlowRegion(){{ color = Color.valueOf("ffb46b"); }}, new DrawHeatInput());
+            //one charge blown and cast in the product's colour: 72 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawWork(72, 3f){{ x = 4f; y = -9f; }},
+                new DrawFrames(){{ frames = 72; interval = 3f; sine = false; }}, new DrawHeatInput());
         }};
     }
 

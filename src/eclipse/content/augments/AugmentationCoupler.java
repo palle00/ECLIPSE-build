@@ -44,6 +44,10 @@ public class AugmentationCoupler extends Block{
 
     /** How many modules this coupler holds. */
     public int slots = 1;
+    /** Where the modules sit: the middle of each slot's well, in sprite pixels from the block's middle, y down. */
+    public float[][] wells = {{0f, 0f}};
+    /** How big a module is drawn in its well, in sprite pixels. */
+    public float moduleSize = 20f;
     /** Recycled scrap waiting to be output. */
     public int scrapCapacity = 10;
     /** If set, only modules of this category fit (e.g. the Chemical Augmentation Interface). */
@@ -219,11 +223,6 @@ public class AugmentationCoupler extends Block{
 
         public boolean isCoolant(Liquid l){
             return l != null && l.coolant && !l.gas && l.temperature <= 0.5f && l.flammability < 0.1f;
-        }
-
-        public @Nullable AugmentModule module(){
-            Seq<AugmentModule> m = modules();
-            return m.isEmpty() ? null : m.first();
         }
 
         public boolean hasConflict(){
@@ -635,19 +634,23 @@ public class AugmentationCoupler extends Block{
             if(target != null){
                 Draw.rect(connectorRegion, x, y, relativeTo(target) * 90f);
             }
-            AugmentModule m = module();
-            if(m != null){
-                boolean active = !workingModules().isEmpty();
-                Color color = overheated || hasConflict() ? Pal.remove : m.category.color;
-                Draw.color(color, active ? 1f : 0.35f);
+            boolean fault = overheated || hasConflict();
+            Seq<AugmentModule> held = modules(), running = workingModules();
+            for(int i = 0; i < Math.min(held.size, wells.length); i++){
+                AugmentModule m = held.get(i);
+                float wx = x + wells[i][0] / 4f, wy = y - wells[i][1] / 4f;
+                Draw.rect(m.fullIcon, wx, wy, moduleSize / 4f, moduleSize / 4f);
+                //the well's collar lights up in the module's colour, dimly while it does nothing
+                Draw.color(fault ? Pal.remove : m.category.color, running.contains(m) ? 1f : 0.35f);
                 Draw.blend(Blending.additive);
-                Draw.rect(lightRegion, x, y);
+                Draw.rect(lightRegion, wx, wy);
                 Draw.blend();
-                if(active && target != null && Augmentation.isLead(this, target)){
-                    Draw.z(Layer.blockOver);
-                    Lines.stroke(1f, Tmp.c1.set(color).a(0.25f + Mathf.absin(Time.time, 8f, 0.2f)));
-                    Lines.square(target.x, target.y, target.block.size * tilesize / 2f + 0.5f);
-                }
+                Draw.color();
+            }
+            if(running.any() && target != null && Augmentation.isLead(this, target)){
+                Draw.z(Layer.blockOver);
+                Lines.stroke(1f, Tmp.c1.set(fault ? Pal.remove : held.first().category.color).a(0.25f + Mathf.absin(Time.time, 8f, 0.2f)));
+                Lines.square(target.x, target.y, target.block.size * tilesize / 2f + 0.5f);
                 Draw.reset();
             }
         }

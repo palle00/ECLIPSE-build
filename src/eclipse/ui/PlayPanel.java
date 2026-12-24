@@ -9,6 +9,7 @@ import arc.scene.ui.layout.*;
 import arc.struct.*;
 import arc.util.*;
 import arc.util.noise.*;
+import eclipse.qol.common.*;
 import eclipse.qol.production.*;
 import mindustry.content.*;
 import mindustry.game.Saves.*;
@@ -85,7 +86,7 @@ class PlayPanel{
             h.add(title.toUpperCase()).with(EclipseFonts.crisp(1.3f)).color(accent);
             h.add().growX();
             h.add(Core.bundle.get("eclipse-menu.panel.esc")).with(EclipseFonts.crisp(0.7f)).color(muted).padRight(14f);
-            h.button(Icon.cancel, Styles.cleari, EclipseMenu::close).size(40f);
+            h.button(b -> b.add(new SizedIcon(Icon.cancel)).size(20f), Styles.cleari, EclipseMenu::close).size(40f);
         }).width(width).padBottom(14f).row();
     }
 
@@ -100,7 +101,7 @@ class PlayPanel{
             h.table(chamfer(iconFill, steel, 5f), i -> i.add(new SizedIcon(icon)).size(20f).color(accent)).size(36f).padRight(12f);
             h.table(tx -> {
                 tx.left().defaults().left();
-                tx.add(title.toUpperCase());
+                tx.add(title.toUpperCase()).with(EclipseFonts.crisp(1f));
                 if(sub != null) tx.row().add(sub).with(EclipseFonts.crisp(0.7f)).color(muted).wrap().width(inner - 48f);
             }).growX();
         }).width(inner).row();
@@ -249,7 +250,7 @@ class PlayPanel{
         if(sub != null) c.add(sub).with(EclipseFonts.crisp(0.75f)).color(light).wrap().width(inner).padTop(12f).row();
         c.add(Core.bundle.get(noteKey)).with(EclipseFonts.crisp(0.75f)).color(light).wrap().width(inner).padTop(8f).row();
         c.add().growY().row();
-        c.add(action(null, Core.bundle.get(goKey) + " >", () -> run(b), panelNav)).height(40f);
+        c.add(action(null, Core.bundle.get(goKey) + " >", () -> run(b), panelNav)).height(40f).padTop(8f);
         return c;
     }
 

@@ -1,6 +1,7 @@
 package eclipse.content.turrets.thunderhead;
 
 import arc.graphics.*;
+import arc.util.*;
 import eclipse.content.turrets.*;
 import eclipse.content.turrets.sonar.*;
 import eclipse.defs.*;
@@ -18,6 +19,7 @@ import static eclipse.content.materials.cobalt.Cobalt.*;
 import static eclipse.content.materials.electronics.Electronics.*;
 import static eclipse.content.materials.lead.Lead.*;
 import static eclipse.content.materials.superalloy.Superalloy.*;
+import static eclipse.content.turrets.PartMotion.*;
 import static mindustry.type.ItemStack.*;
 
 public class Thunderhead extends BlockDefinition{
@@ -34,7 +36,18 @@ public class Thunderhead extends BlockDefinition{
     @Override
     public Block create(){
         return thunderhead = new PowerTurret("thunderhead"){{
-            drawer = new DrawTurret(){{ parts.add(new RegionPart("-prong"){{ mirror = true; progress = PartProgress.warmup; moveX = 1.5f; moveRot = -6f; }}); }};
+            drawer = new DrawTurret(){{
+                parts.add(new RegionPart("-prong"){{ mirror = true; under = true; x = 5.3f; y = 1.2f; progress = opening(); moveX = 2.2f; moveRot = -14f; }});
+                //three shapes of lightning between the prongs, one after the other
+                for(int i = 0; i < 3; i++){
+                    int shape = i;
+                    parts.add(new RegionPart("-arc" + i){{
+                        drawRegion = false;
+                        heatColor = EclipsePal.electric;
+                        heatProgress = p -> (int)(Time.time / 4f) % 3 == shape ? p.warmup * (0.55f + 0.45f * p.heat) : 0f;
+                    }});
+                }
+            }};
             requirements(Category.turret, with(Items.titanium, 120, Items.surgeAlloy, 40, leadAcidCell, 12, microchip, 10, superalloyFrame, 4, alnicoMagnet, 8));
             size = 3;
             health = 1800;
@@ -43,6 +56,7 @@ public class Thunderhead extends BlockDefinition{
             targetGround = false;
             rotateSpeed = 4f;
             shootY = 10f;
+            heatColor = EclipsePal.electric;
             shootSound = Sounds.shootArc;
             consumePower(5f);
             shootType = new ChainBulletType(9f, 260f){{

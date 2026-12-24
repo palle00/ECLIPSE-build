@@ -57,8 +57,9 @@ public class FlotationCell extends Machine{
             recipe(1, 120f, with(ilmenite, 4), with(Items.titanium, 5)).liquidsIn(Liquids.water, 12f / 120f).liquidsOut(wastewater, 12f / 120f);
             recipe(1, 120f, with(monazite, 4), with(Items.thorium, 5)).liquidsIn(Liquids.water, 12f / 120f).liquidsOut(wastewater, 12f / 120f);
             recipe(1, 120f, with(beryl, 4), with(Items.beryllium, 5)).liquidsIn(Liquids.water, 12f / 120f).liquidsOut(wastewater, 12f / 120f);
-            drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(Liquids.water, 3f),
-                new DrawFrames(){{ frames = 4; interval = 5f; sine = false; }}, new DrawDefault(), new DrawRegion("-top"));
+            //one turn of the paddles: 48 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawWork(48, 3f),
+                new DrawFrames(){{ frames = 48; interval = 3f; sine = false; }});
         }};
     }
 

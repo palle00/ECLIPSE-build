@@ -38,8 +38,10 @@ public class AetheriteModuleForge extends Machine{
             minTier = maxTier = 5;
             itemCapacity = 80;
             consumePower(6f);
-            drawer = new DrawMulti(new DrawDefault(), new DrawGlowRegion("-crystal"){{ color = Color.valueOf("7fe0ff"); alpha = 0.85f; glowScale = 5f; }},
-                Animations.spin("-ring", 2f, 0f, 7.5f));
+            //every loop the six crystals charge and fire once, then the turntable moves on
+            drawer = new DrawMulti(new DrawDefault(),
+                new DrawModuleWork.Forged(75, 49f, 49f){{ strike = 44f / 75f; hot = Color.valueOf("b8f2ff"); }},
+                new DrawGlowRegion(){{ color = Color.valueOf("7fe0ff"); }});
         }};
     }
 

@@ -7,6 +7,7 @@ import arc.scene.style.*;
 import arc.scene.ui.*;
 import arc.scene.ui.layout.*;
 import arc.struct.*;
+import eclipse.qol.common.*;
 import eclipse.qol.production.*;
 import mindustry.ctype.*;
 import mindustry.gen.*;
@@ -101,7 +102,7 @@ class WikiBrowse{
                 }
             }
             c.button(Core.bundle.get("eclipse-wiki.browse.start.open"), Icon.book, crossLink(),
-                () -> wiki.open("start", at >= 0 ? "c" + at : null, true)).height(40f).padTop(8f);
+                () -> wiki.open("start", at >= 0 ? "c" + at : null, true)).height(40f).padTop(8f).with(QolWidgets::iconText);
         }).width(w).padBottom(10f).row();
     }
 
@@ -126,7 +127,7 @@ class WikiBrowse{
         for(Object t : targets){
             grid.button(b -> {
                 b.left().margin(0f, 8f, 0f, 8f);
-                b.image(icon(t)).size(26f).padRight(10f);
+                b.add(new SizedIcon(icon(t))).size(26f).padRight(10f);
                 b.add(name(t)).color(light).left().ellipsis(true).width(cell - 60f);
             }, tileStyle, () -> wiki.open(t, null, true)).size(cell, 44f).pad(2f);
             if(++n % cols == 0) grid.row();
@@ -151,10 +152,7 @@ class WikiBrowse{
                     t.add(Core.bundle.get(s.key)).color(Color.white).ellipsis(true).width(tile - 80f).row();
                     t.add(String.valueOf(entries.size)).color(dim).with(EclipseFonts.crisp(0.8f));
                 }).growX();
-            }, tileStyle, () -> {
-                wiki.openGroups.add(s.key);
-                wiki.sidebar.buildList();
-            }).size(tile, 64f).pad(3f);
+            }, tileStyle, () -> wiki.sidebar.openGroup(s.key)).size(tile, 64f).pad(3f);
             if(++n % cols == 0) grid.row();
         }
         p.add(grid).left().padBottom(6f).row();

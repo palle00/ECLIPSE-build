@@ -17,6 +17,7 @@ import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.nitrogenchemistry.NitrogenChemistry.*;
 import static eclipse.content.materials.superalloy.Superalloy.*;
 import static eclipse.content.materials.tungsten.Tungsten.*;
+import static eclipse.content.turrets.PartMotion.*;
 import static eclipse.content.turrets.TurretBullets.*;
 import static mindustry.type.ItemStack.*;
 
@@ -49,7 +50,23 @@ public class BombardDefinition extends BlockDefinition{
             shake = 6f;
             shootY = 18f;
             drawer = new DrawTurret(){{
-                parts.add(new RegionPart("-tube"){{ progress = PartProgress.recoil; moveY = -3.5f; }});
+                //a shell comes up on the tray and is rammed into the open breech
+                parts.add(new RegionPart("-shell"){{
+                    outline = false;
+                    y = -1.7f;
+                    progress = reloading(0.3f, 0.58f);
+                    moveY = -7.5f;
+                    growProgress = reloading(0.66f, 0.8f);
+                    growX = growY = -1f;
+                }});
+                parts.add(new RegionPart("-tube"){{ progress = reloading(0.62f, 1f); moveY = -4.6f; }});
+                parts.add(new RegionPart("-breech"){{
+                    mirror = true;
+                    outline = false;
+                    y = -0.6f;
+                    progress = reloading(0.12f, 0.28f).add(reloading(0.74f, 0.86f).mul(-1f));
+                    moveX = 3.4f;
+                }});
             }};
             inaccuracy = 2f;
             velocityRnd = 0.05f;

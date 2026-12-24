@@ -32,9 +32,10 @@ public class Swarm extends UnitLine{
     /** A freshly laid egg (the Behemoth's Mites): it can't move or attack and takes double damage until it hatches. */
     public static StatusEffect incubating;
 
+    static final Color chitinOutline = Color.valueOf("23261f");
     static final Color acid = Color.valueOf("8f8a3a");
-    static final Color eggRim = Color.valueOf("8a7a4a"), eggShell = Color.valueOf("e8d8a0"),
-        eggShine = Color.valueOf("fff2c4"), eggSpots = Color.valueOf("a6b464");
+    static final Color eggRim = chitinOutline, eggShell = Color.valueOf("79cf38"),
+        eggShine = Color.valueOf("c4ff6e"), eggSpots = Color.valueOf("437f26");
 
     public Swarm(){
         unit("mite", "Mite", "Swarm. Small self-repairing biological machine that spits acid at close range. Comes in large numbers.", """
@@ -72,6 +73,19 @@ public class Swarm extends UnitLine{
         return new UnitType[]{mite, wasp, spitter, brood, behemoth, scrabba};
     }
 
+    static void drawEgg(float x, float y, float r){
+        Draw.color(eggRim);
+        Fill.circle(x, y, r + 1f);
+        Draw.color(eggShell);
+        Fill.circle(x, y, r);
+        Draw.color(eggShine);
+        Fill.circle(x - r * 0.3f, y + r * 0.3f, r * 0.35f);
+        Draw.color(eggSpots, 0.5f + Mathf.absin(Time.time, 6f, 0.4f));
+        Fill.circle(x + r * 0.35f, y - r * 0.2f, r * 0.18f);
+        Fill.circle(x - r * 0.2f, y - r * 0.4f, r * 0.13f);
+        Draw.reset();
+    }
+
     /** Chitin a dead Swarm unit leaves: about one per 8 units of size. */
     static int chitinOf(Unit unit){
         return Math.max(1, Mathf.round(unit.hitSize / 8f));
@@ -102,17 +116,7 @@ public class Swarm extends UnitLine{
             public void draw(Unit unit){
                 float z = Draw.z();
                 Draw.z(Layer.groundUnit + 1f);
-                float r = unit.hitSize * 0.85f;
-                Draw.color(eggRim);
-                Fill.circle(unit.x, unit.y, r + 1f);
-                Draw.color(eggShell);
-                Fill.circle(unit.x, unit.y, r);
-                Draw.color(eggShine);
-                Fill.circle(unit.x - r * 0.3f, unit.y + r * 0.3f, r * 0.35f);
-                Draw.color(eggSpots, 0.5f + Mathf.absin(Time.time, 6f, 0.4f));
-                Fill.circle(unit.x + r * 0.35f, unit.y - r * 0.2f, r * 0.18f);
-                Fill.circle(unit.x - r * 0.2f, unit.y - r * 0.4f, r * 0.13f);
-                Draw.reset();
+                drawEgg(unit.x, unit.y, unit.hitSize * 0.85f);
                 Draw.z(z);
             }
         };
@@ -141,6 +145,7 @@ public class Swarm extends UnitLine{
             t.health = 140f;
             t.speed = 3.2f;
             t.hitSize = 9f;
+            t.engineSize = 0f; //it flies on its wings
             t.accel = 0.12f;
             t.drag = 0.05f;
             t.abilities.add(regen(0.15f), new ExoskeletonAbility(50f, 0.15f));
@@ -297,6 +302,7 @@ public class Swarm extends UnitLine{
             legLength = legLen;
             legBaseOffset = legBase;
             shieldColor = ExoskeletonAbility.chitin; //the exoskeleton's hit flash
+            outlineColor = chitinOutline;
         }};
         setup.get(t);
         return t;
@@ -308,6 +314,7 @@ public class Swarm extends UnitLine{
             flying = true;
             circleTarget = true;
             shieldColor = ExoskeletonAbility.chitin;
+            outlineColor = chitinOutline;
         }};
         setup.get(t);
         return t;

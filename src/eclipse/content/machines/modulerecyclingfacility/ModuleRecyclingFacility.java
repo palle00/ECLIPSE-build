@@ -33,7 +33,10 @@ public class ModuleRecyclingFacility extends Machine{
         return moduleRecycler = new ModuleRecycler("module-recycling-facility"){{
             requirements(Category.crafting, with(Items.copper, 60, Items.lead, 60, Items.silicon, 40, Items.graphite, 30, copperGear, 20, titaniumGear, 10));
             size = 2;
-            drawer = new DrawMulti(new DrawDefault(), Animations.spin("-saw", 12f, -2.5f, 2.5f), new DrawGlowRegion(){{ color = Color.valueOf("8ae4ff"); }});
+            //the module rides into the drum once per craft
+            drawer = new DrawMulti(new DrawDefault(),
+                new DrawModuleWork.Shredded(75, 33f, 17f){{ start = 0.12f; endY = 49f; nip = 35f; }},
+                new DrawGlowRegion(){{ color = Color.valueOf("ffc870"); }});
             health = 320;
             consumePower(1f);
         }};

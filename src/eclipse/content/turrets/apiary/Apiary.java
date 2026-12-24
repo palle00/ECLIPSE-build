@@ -15,6 +15,7 @@ import mindustry.world.meta.*;
 
 import static eclipse.content.materials.electronics.Electronics.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
+import static eclipse.content.turrets.PartMotion.*;
 import static mindustry.type.ItemStack.*;
 
 public class Apiary extends BlockDefinition{
@@ -31,7 +32,15 @@ public class Apiary extends BlockDefinition{
     @Override
     public Block create(){
         return apiary = new LimitedTurret("apiary"){{
-            drawer = new DrawTurret(){{ parts.add(new RegionPart("-bay"){{ mirror = true; progress = PartProgress.warmup; moveX = 2f; }}); }};
+            drawer = new DrawTurret(){{
+                //the next drone comes up on the pad while the turret reloads
+                parts.add(new RegionPart("-drone"){{
+                    outline = false;
+                    growProgress = reloading(0.05f, 0.8f).mul(0.6f).add(gone(0.8f).mul(0.4f));
+                    growX = growY = -1f;
+                }});
+                parts.add(new RegionPart("-bay"){{ mirror = true; outline = false; progress = opening(); moveX = 4.2f; }});
+            }};
             requirements(Category.turret, with(Items.titanium, 100, Items.silicon, 150, Items.plastanium, 60, microchip, 20, industrialBearing, 6, precisionComponent, 6));
             size = 3;
             health = 1700;

@@ -13,6 +13,7 @@ Small helpers ECLIPSE adds to the game. Keys can be rebound in [accent]Settings 
 
 [accent]Information[]
 - [accent]Machine status[]: every ECLIPSE machine says why it stopped in its status bar ("Brine has nowhere to go", "No heat (needs 10)", a missing input or catalyst).
+- [accent]Product icon[]: point at a machine, or tap it on a phone, to see what it makes drawn on it. [accent]Settings > ECLIPSE[] can show it on every machine all the time.
 - [accent]Liquid output arrows[]: machines with several liquid outputs show a coloured arrow at each output side while you place them and while you hover them.
 - [accent]Heat preview[]: while placing a heater, the block in front of it is outlined with the heat it would get and what it needs.
 - [accent]Ratio hint[]: while placing a machine next to one that feeds it (or that it feeds), how many suppliers keep one consumer running.

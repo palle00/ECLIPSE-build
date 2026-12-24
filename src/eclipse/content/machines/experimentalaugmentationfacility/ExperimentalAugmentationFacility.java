@@ -32,9 +32,10 @@ public class ExperimentalAugmentationFacility extends Machine{
     @Override
     public Block create(){
         return experimentalFacility = new ModuleAssembler("experimental-augmentation-facility"){{
-            drawer = new DrawMulti(new DrawDefault(), new DrawGlowRegion(){{ color = Color.valueOf("c88fff"); }},
-                new Animations.DrawMove("-arm-l"){{ pivotX = -9.5f; pivotY = 9.5f; swing = 12f; period = 90f; }},
-                new Animations.DrawMove("-arm-r"){{ pivotX = 9.5f; pivotY = 9.5f; swing = -12f; period = 90f; }});
+            //every loop the arm brings a core, then a sheet of phase fabric, and the towers strike after each
+            drawer = new DrawMulti(new DrawDefault(), Animations.spin("-ring-a", 1.2f, 0f, 2f), Animations.spin("-ring-b", -2f, 0f, 2f),
+                new DrawModuleWork.Growing(100, 65f, 56f){{ loopTime = 600f; steps = new float[]{0.31f, 0.81f}; edge = Color.valueOf("e8d8ff"); }},
+                new DrawGlowRegion(){{ color = Color.valueOf("c88fff"); }});
             requirements(Category.crafting, with(Items.titanium, 120, Items.phaseFabric, 40, microchip, 60, surgeSuperalloy, 30, superalloyFrame, 20, precisionComponent, 20));
             size = 4;
             health = 1200;

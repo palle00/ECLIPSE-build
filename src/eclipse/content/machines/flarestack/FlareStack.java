@@ -6,6 +6,7 @@ import eclipse.content.machines.absorptiontower.*;
 import eclipse.setup.*;
 import mindustry.content.*;
 import mindustry.ctype.*;
+import mindustry.graphics.*;
 import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
@@ -43,8 +44,9 @@ public class FlareStack extends Machine{
             recipe(1, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(ethylene, 12f / 60f).liquidsOut(flueGas, 18f / 60f).vented().named(ethylene).discharge();
             recipe(1, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(propylene, 12f / 60f).liquidsOut(flueGas, 24f / 60f).vented().named(propylene).discharge();
             recipe(1, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(hydrogenSulfide, 12f / 60f).liquidsOut(sulfurDioxide, 12f / 60f).vented(sulfurDioxide).named(hydrogenSulfide).discharge();
-            drawer = new DrawMulti(new DrawDefault(),
-                new DrawGlowRegion("-flame"){{ color = EclipsePal.heatGlow; alpha = 0.95f; glowScale = 3f; glowIntensity = 0.6f; }});
+            clipSize = 32f; //the flame reaches over the neighbours
+            drawer = new DrawMulti(new DrawDefault(), new DrawGlowRegion(){{ color = EclipsePal.heatGlow; }},
+                new Animations.DrawWarmFrames("-flame", 24, 3f){{ layer = Layer.blockOver; lightRadius = 40f; lightColor = EclipsePal.heatGlow; }});
         }};
     }
 

@@ -2,6 +2,7 @@ package eclipse.qol.production;
 
 import arc.*;
 import arc.graphics.*;
+import arc.input.*;
 import arc.math.*;
 import arc.scene.ui.*;
 import arc.scene.ui.layout.*;
@@ -47,6 +48,7 @@ public class ProductionChains{
     void chainView(){
         stale = false;
         UnlockableContent c = dialog.selected;
+        if(c != null && dialog.chainRate <= 0f) dialog.chainRate = Math.max(Math.max(dialog.used(c), dialog.made(c)), 1f);
         pickerRow(c);
         if(picking || c == null) picker();
         if(c == null) return;
@@ -55,7 +57,6 @@ public class ProductionChains{
             return;
         }
         remember(c);
-        if(dialog.chainRate <= 0f) dialog.chainRate = Math.max(Math.max(dialog.used(c), dialog.made(c)), 1f);
         RecipeTree.Step root = RecipeTree.plan((Item)c, dialog.chainRate);
         totals(root);
 
@@ -68,8 +69,9 @@ public class ProductionChains{
         dialog.right.table(flow -> flow(flow, c, root)).grow();
     }
 
-    /** "Chain for [material ▾] at [rate] /s", and the wiki page. */
+    /** "Chain for [material ▾] at [rate] /s", and the wiki page; on a narrow screen the rate has a line of its own. */
     void pickerRow(@Nullable UnlockableContent c){
+        boolean rate = c != null && hasChain(c), narrow = QolWidgets.narrow();
         dialog.right.table(row -> {
             row.left();
             row.add(Core.bundle.get("eclipse-production.chains.for")).color(subtle).padRight(10f);
@@ -77,27 +79,31 @@ public class ProductionChains{
                 b.left();
                 if(c != null) b.image(c.uiIcon).size(28f).padRight(8f);
                 b.add(c == null ? Core.bundle.get("eclipse-production.chains.pick") : c.localizedName).color(Color.white).padRight(10f);
-                b.image(Icon.downOpen).size(14f).color(subtle);
+                b.add(new SizedIcon(Icon.downOpen)).size(14f).color(subtle);
             }, pickStyle, () -> {
                 picking = !picking;
                 pickQuery = "";
                 dialog.refreshData();
             }).height(46f).padRight(12f);
-            if(c != null && hasChain(c)){
-                row.add(Core.bundle.get("eclipse-wiki.tree.rate") + " ").color(subtle);
-                row.field(Strings.autoFixed(dialog.chainRate, 2), TextField.TextFieldFilter.floatsOnly, text -> {
-                    float v = Strings.parseFloat(text, -1f);
-                    if(v > 0f && v <= 10000f){
-                        dialog.chainRate = v;
-                        stale = true;
-                    }
-                }).width(90f);
-                row.add(" /s").padRight(6f);
-                row.button(Icon.refresh, Styles.cleari, dialog::refreshData).size(40f);
-            }
+            if(rate && !narrow) rateField(row);
             row.add().growX();
             if(c != null && pages != null && pages.has(c)) row.button("@eclipse-production.wiki", Icon.book, Styles.flatt, () -> pages.open(c)).height(44f).with(QolWidgets::iconText);
         }).growX().padBottom(8f).row();
+        if(rate && narrow) dialog.right.table(this::rateField).left().padBottom(8f).row();
+    }
+
+    /** The target rate: Enter or the button plans the chain for it. */
+    void rateField(Table row){
+        row.add(Core.bundle.get("eclipse-wiki.tree.rate") + " ").color(subtle);
+        row.field(Strings.autoFixed(dialog.chainRate, 2), TextField.TextFieldFilter.floatsOnly, text -> {
+            float v = Strings.parseFloat(text, -1f);
+            if(v > 0f && v <= 10000f){
+                dialog.chainRate = v;
+                stale = true;
+            }
+        }).width(90f).get().keyDown(KeyCode.enter, dialog::refreshData);
+        row.add(" /s").padRight(6f);
+        row.button(b -> b.add(new SizedIcon(Icon.refresh)).size(20f), Styles.cleari, dialog::refreshData).size(40f);
     }
 
     /** The materials to pick from: a search box, then what runs short, what was looked at lately, and all of them. */
@@ -223,7 +229,7 @@ public class ProductionChains{
                 }).growX().minWidth(0f);
                 r.table(s -> {
                     s.right();
-                    s.image(ok ? Icon.ok : Icon.cancel).size(16f).color(ok ? good : bad).padRight(6f);
+                    s.add(new SizedIcon(ok ? Icon.ok : Icon.cancel)).size(16f).color(ok ? good : bad).padRight(6f);
                     s.add(Core.bundle.format("eclipse-production.chains.built", have, need)).color(ok ? good : bad);
                     if(!ok) s.row().add(Core.bundle.format("eclipse-production.chains.missing", need - have)).color(subtle).with(QolFonts.crisp(0.8f)).colspan(2).right();
                 }).right().padLeft(8f);
@@ -277,14 +283,14 @@ public class ProductionChains{
         }
         QolWidgets.header(dialog.right, Core.bundle.get("eclipse-production.chains.used-in"));
         Table grid = new Table().top().left();
-        int n = 0;
+        int cols = Mathf.clamp((int)((Core.graphics.getWidth() / Scl.scl(1f) - 40f) / 216f), 1, 3), n = 0;
         for(UnlockableContent p : products){
             grid.button(b -> {
                 b.left();
                 b.image(p.uiIcon).size(28f).padLeft(8f).padRight(8f);
                 b.add(p.localizedName).left().ellipsis(true).width(150f);
             }, dialog.rowEven, () -> dialog.select(p, Tab.chains)).size(210f, 44f).pad(3f);
-            if(++n % 3 == 0) grid.row();
+            if(++n % cols == 0) grid.row();
         }
         dialog.right.pane(Styles.smallPane, grid).grow().top();
     }

@@ -44,7 +44,8 @@ public class MethaneTurbine extends Machine{
             outputLiquid = new LiquidStack(flueGas, 12f / 60f);
             generateEffect = Fx.generatespark;
             effectChance = 0.05f;
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 8; interval = 2f; sine = false; }},
+            //three turns of the wheel: 48 frames x 2 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 48; interval = 2f; sine = false; }},
                 new DrawGlowRegion(){{ color = Color.valueOf("ff9a4a"); }});
         }};
     }

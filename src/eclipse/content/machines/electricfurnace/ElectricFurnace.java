@@ -1,6 +1,5 @@
 package eclipse.content.machines.electricfurnace;
 
-import arc.graphics.*;
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
 import eclipse.content.machines.blastfurnace.*;
@@ -89,9 +88,9 @@ public class ElectricFurnace extends Machine{
             recipe(3, 60f, with(thoriumNitrate, 1, Items.graphite, 1), with(Items.thorium, 4)).liquidsOut(nitrogenDioxide, 12f / 60f, oxygen, 3f / 60f)
                 .sides(1, 3).vented(nitrogenDioxide, oxygen).named(thoriumNitrate).milestone("refinery");
             craftEffect = Fx.smeltsmoke;
-            //the crane serves one furnace per craft: 96 frames x 5 ticks is four crafts of 120
-            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawRecipeTint("-product"),
-                new DrawFrames(){{ frames = 96; interval = 5f; sine = false; }}, new DrawGlowRegion(){{ color = Color.valueOf("ff6a3d"); }});
+            //one charge melted and cast in the product's colour: 78 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawWork(78, 3f){{ x = 4.75f; y = -9f; }},
+                new DrawFrames(){{ frames = 78; interval = 3f; sine = false; }});
         }};
     }
 

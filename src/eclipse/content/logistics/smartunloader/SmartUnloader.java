@@ -1,5 +1,6 @@
 package eclipse.content.logistics.smartunloader;
 
+import arc.graphics.g2d.*;
 import arc.scene.ui.layout.*;
 import arc.struct.*;
 import arc.util.*;
@@ -102,6 +103,18 @@ public class SmartUnloader extends Block{
                 return true;
             }
             return false;
+        }
+
+        /** The chosen items' colours in the three sockets, as the vanilla unloader shows its item. */
+        @Override
+        public void draw(){
+            super.draw();
+            Seq<Item> chosen = selected.orderedItems();
+            for(int i = 0; i < chosen.size; i++){
+                Draw.color(chosen.get(i).color);
+                Fill.circle(x + (i == 0 ? 0f : i == 1 ? -1f : 1f), y + (i == 0 ? 0.95f : -0.75f), 0.75f);
+            }
+            Draw.color();
         }
 
         @Override

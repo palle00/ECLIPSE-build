@@ -31,6 +31,8 @@ public class AdvancedCoupler extends BlockDefinition{
             requirements(Category.effect, with(Items.titanium, 20, Items.silicon, 20, aluminium, 10, microchip, 5, precisionComponent, 2, circuitBoard, 2));
             health = 180;
             slots = 2;
+            wells = new float[][]{{-6.5f, 0f}, {6.5f, 0f}};
+            moduleSize = 12.5f;
         }};
     }
 

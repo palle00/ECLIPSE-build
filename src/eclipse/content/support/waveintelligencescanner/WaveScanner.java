@@ -105,7 +105,7 @@ public class WaveScanner extends Block{
         @Override
         public void draw(){
             super.draw();
-            if(dishRegion.found()) Drawf.spinSprite(dishRegion, x - 2f, y, dishAngle);
+            if(dishRegion.found()) Drawf.spinSprite(dishRegion, x, y, dishAngle);
         }
 
         @Override

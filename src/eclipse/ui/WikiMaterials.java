@@ -44,15 +44,15 @@ class WikiMaterials{
         }
         if(mat instanceof Item i && !(i instanceof AugmentModule) && !RecipeTree.raw(i) && RecipeTree.sourceOf(i) != null) howToGet(i, w);
         //where to get it: ores that drop it, then every recipe that makes it, as cards
-        Table ores = new Table().left();
+        Table ores = new Table();
         for(Block b : content.blocks()) if(b instanceof OreBlock o && o.itemDrop == mat) wiki.link(ores, o, null);
         boolean header = false;
         if(ores.hasChildren()){
             EclipseWidgets.header(wiki.page, Core.bundle.get("eclipse-wiki.where"));
             header = true;
-            wiki.page.add(ores).left().row();
+            wiki.page.add(WikiUI.columns(ores, w, 3)).left().row();
         }
-        Table vanilla = new Table().left();
+        Table vanilla = new Table();
         for(Block b : content.blocks()){
             if(!b.isVisible() || !MaterialUse.makes(b, mat)) continue;
             if(!header){
@@ -71,7 +71,7 @@ class WikiMaterials{
                 vanilla.add(new Table(){{ wiki.link(this, b, null); }}).left();
             }
         }
-        if(vanilla.hasChildren()) wiki.page.add(vanilla).left().row();
+        if(vanilla.hasChildren()) wiki.page.add(WikiUI.columns(vanilla, w, 3)).left().row();
         if(mat instanceof Item i && i.name.startsWith("eclipse-hot-")){
             wiki.page.add(EclipseWidgets.callout(3, Core.bundle.get("eclipse-wiki.hot.title"), Core.bundle.get("eclipse-wiki.hot.text"), w)).width(w).left().padTop(6f).row();
         }
@@ -113,7 +113,7 @@ class WikiMaterials{
                 }).width(90f);
                 top.add(Core.bundle.get("eclipse-wiki.how.per-second")).padLeft(6f);
                 top.add().growX();
-                top.button("@eclipse-wiki.how.full", chipStyle(), () -> wiki.open(item, "chain", true)).height(34f).padLeft(8f);
+                top.button("@eclipse-wiki.how.full", chipStyle(), () -> wiki.open(item, "chain", true)).height(34f).padLeft(8f).with(QolWidgets::oneLine);
             }).growX().row();
             calc.add(takes).color(subtle).growX().padTop(6f);
         }).width(w).left().padTop(6f).padBottom(8f).row();
@@ -192,9 +192,9 @@ class WikiMaterials{
         String count = "×" + Mathf.ceil(s.machines - 0.0001f) + (r != null ? "  " + Core.bundle.format("eclipse-wiki.tag.tier", RecipeCrafter.roman(r.tier)) : "");
         t.table(l -> {
             l.left();
-            l.image(down ? Icon.downOpen : Icon.rightOpen).size(16f).color(subtle).padRight(down ? 8f : 0f);
+            l.add(new SizedIcon(down ? Icon.downOpen : Icon.rightOpen)).size(16f).color(subtle).padRight(down ? 8f : 0f);
             if(!down) l.row();
-            l.button(b.localizedName, Styles.flatt, () -> wiki.open(b)).height(32f);
+            l.button(b.localizedName, Styles.flatt, () -> wiki.open(b)).height(32f).with(QolWidgets::oneLine);
             if(!down) l.row();
             l.add(count).color(dim).with(EclipseFonts.crisp(0.8f)).padLeft(down ? 6f : 0f);
         }).pad(down ? 4f : 0f, down ? 24f : 6f, down ? 4f : 0f, 6f).left();
@@ -212,12 +212,12 @@ class WikiMaterials{
     void usesPage(UnlockableContent mat){
         if(mat instanceof Item i){
             Table builds = new Table().left();
-            int n = 0;
+            int n = 0, cols = wiki.recipes.chipColumns();
             for(Block b : content.blocks()){
                 if(b.requirements != null && b.isVisible() && MaterialUse.contains(b.requirements, i)){
                     ImageButton bt = builds.button(new TextureRegionDrawable(b.uiIcon), Styles.clearNonei, 32f, () -> wiki.open(b)).size(44f).get();
                     WikiUI.hover(bt, b);
-                    if(++n % 14 == 0) builds.row();
+                    if(++n % cols == 0) builds.row();
                 }
             }
             if(builds.hasChildren()){
@@ -241,34 +241,25 @@ class WikiMaterials{
         }
         boolean recipes = seen.any();
         //everything else: other machine inputs, ammunition, module recipes, unit costs
-        Table usedBy = new Table().left();
-        int n = 0;
+        Table usedBy = new Table();
         for(Block b : content.blocks()){
-            if(MaterialUse.uses(b, mat) && seen.add(b)){
-                wiki.link(usedBy, b, null);
-                if(++n % 3 == 0) usedBy.row();
-            }
+            if(MaterialUse.uses(b, mat) && seen.add(b)) wiki.link(usedBy, b, null);
             if(b instanceof UnitFactory f) for(UnitFactory.UnitPlan p : f.plans){
-                if(mat instanceof Item i && MaterialUse.contains(p.requirements, i) && seen.add(p.unit)){
-                    wiki.link(usedBy, p.unit, null);
-                    if(++n % 3 == 0) usedBy.row();
-                }
+                if(mat instanceof Item i && MaterialUse.contains(p.requirements, i) && seen.add(p.unit)) wiki.link(usedBy, p.unit, null);
             }
         }
         for(Item item : content.items()){
-            if(item instanceof AugmentModule m && mat instanceof Item i && MaterialUse.contains(m.recipe, i) && seen.add(m)){
-                wiki.link(usedBy, m, null);
-                if(++n % 3 == 0) usedBy.row();
-            }
+            if(item instanceof AugmentModule m && mat instanceof Item i && MaterialUse.contains(m.recipe, i) && seen.add(m)) wiki.link(usedBy, m, null);
         }
         if(usedBy.hasChildren()){
             EclipseWidgets.header(wiki.page, Core.bundle.get(recipes ? "eclipse-wiki.uses.other" : "eclipse-wiki.used-by"));
-            wiki.page.add(usedBy).left().row();
+            wiki.page.add(WikiUI.columns(usedBy, wiki.pageWidth(), 3)).left().row();
         }
     }
 
     /** The production calculator: the chain for a target rate (typed in), drawn as a flow, then raw totals, machines and power. */
     void chainPage(Item item){
+        Table chain = new Table();
         wiki.page.table(r -> {
             r.left();
             r.add(Core.bundle.get("eclipse-wiki.tree.rate") + " ").padRight(4f);
@@ -276,39 +267,39 @@ class WikiMaterials{
                 float v = Strings.parseFloat(text, -1f);
                 if(v <= 0f || v > 10000f) return;
                 wiki.treeRate = v;
-                Core.app.post(() -> wiki.open(item, "chain", false));
+                chain(chain, item); //not the whole page: that would take the field away while typing
             }).width(110f);
             r.add(" /s");
         }).left().padBottom(6f).row();
+        wiki.page.add(chain).left().row();
+        chain(chain, item);
+    }
+
+    /** The chain at the rate asked for, with its totals. */
+    void chain(Table t, Item item){
+        t.clear();
+        t.left().defaults().left();
+        float w = wiki.textWidth();
         RecipeTree.Step root = RecipeTree.plan(item, wiki.treeRate);
         ChainGraph graph = new ChainGraph(root, wiki::open);
         ScrollPane pane = new ScrollPane(graph, Styles.smallPane);
         pane.setScrollingDisabledY(true);
-        wiki.page.add(pane).width(wiki.textWidth()).left().row();
+        t.add(pane).width(w).row();
 
-        Table host = new Table().left();
-        host.left().defaults().left();
-        EclipseWidgets.header(host, Core.bundle.get("eclipse-wiki.tree.raw"));
-        Table raw = new Table().left();
+        EclipseWidgets.header(t, Core.bundle.get("eclipse-wiki.tree.raw"));
+        Table raw = new Table();
         ObjectFloatMap<UnlockableContent> totals = RecipeTree.totals(root);
         Seq<UnlockableContent> keys = totals.keys().toSeq().sort(Structs.comparingFloat(c -> -totals.get(c, 0f)));
-        int n = 0;
-        for(UnlockableContent c : keys){
-            wiki.link(raw, c, Numbers.rate(totals.get(c, 0f)));
-            if(++n % 3 == 0) raw.row();
-        }
-        host.add(raw).left().row();
-        EclipseWidgets.header(host, Core.bundle.get("eclipse-wiki.tree.machines"));
-        Table machines = new Table().left();
+        for(UnlockableContent c : keys) wiki.link(raw, c, Numbers.rate(totals.get(c, 0f)));
+        t.add(WikiUI.columns(raw, w, 3)).row();
+        EclipseWidgets.header(t, Core.bundle.get("eclipse-wiki.tree.machines"));
+        Table machines = new Table();
         ObjectFloatMap<Block> counts = RecipeTree.machines(root);
-        n = 0;
         for(Block b : counts.keys().toSeq().sort(Structs.comparingFloat(x -> -counts.get(x, 0f)))){
             wiki.link(machines, b, "×" + Strings.autoFixed(counts.get(b, 0f), 2));
-            if(++n % 3 == 0) machines.row();
         }
-        host.add(machines).left().row();
-        EclipseWidgets.chainSummary(host, root);
-        host.add("[lightgray]" + Core.bundle.get("eclipse-wiki.tree.hint")).wrap().width(wiki.textWidth()).left().padTop(6f).padBottom(8f).row();
-        wiki.page.add(host).left().row();
+        t.add(WikiUI.columns(machines, w, 3)).row();
+        EclipseWidgets.chainSummary(t, root);
+        t.add("[lightgray]" + Core.bundle.get("eclipse-wiki.tree.hint")).wrap().width(w).padTop(6f).padBottom(8f).row();
     }
 }

@@ -44,8 +44,8 @@ public class LithiumExtractor extends Machine{
             consumePower(1f);
             outputItem = new ItemStack(lithium, 1);
             craftEffect = Fx.pulverizeSmall;
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 24; interval = 4f; sine = false; }},
-                new DrawGlowRegion(){{ color = lithium.color; alpha = 0.45f; }}, Animations.spin("-stirrer", 5f, -3f, 3f));
+            //one batch, stirred and pressed: 72 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 72; interval = 3f; sine = false; }});
         }};
     }
 

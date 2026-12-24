@@ -121,8 +121,9 @@ public class ChemicalReactorDefinition extends Machine{
             recipe(2, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(Liquids.ozone, 2f / 60f).liquidsOut(oxygen, 3f / 60f).erekir();
             recipe(3, 60f, ItemStack.empty, ItemStack.empty).liquidsIn(Liquids.arkycite, 8f / 60f)
                 .liquidsOut(naphtha, 4f / 60f, methane, 3f / 60f).sides(1, 3);
-            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawRecipeTint("-contents"),
-                new DrawFrames(){{ frames = 16; interval = 4f; sine = false; }});
+            //one batch, from the two reagents to the drain: 60 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawWork(60, 3f),
+                new DrawFrames(){{ frames = 60; interval = 3f; sine = false; }});
         }};
     }
 

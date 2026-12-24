@@ -7,6 +7,7 @@ import mindustry.content.*;
 import mindustry.ctype.*;
 import mindustry.type.*;
 import mindustry.world.*;
+import mindustry.world.draw.*;
 
 import static mindustry.type.ItemStack.*;
 
@@ -17,7 +18,6 @@ public class StampMill extends Machine{
         name = "Stamp Mill";
         description = "Pounds minerals into their metal, one for one (chalcocite into copper, galena into lead...). Free, needs no power, and takes minerals straight out of a core it touches: the first machine of every game.";
         kind = Kind.grind;
-        rotorSpeed = 1.5f;
         wiki = """
             Drills mine minerals, not metal: chalcocite from copper ore, galena from lead ore, and so on for every ore. The Stamp Mill pounds any of them into its metal, one metal per ore, with no power. A few poor minerals give less and some only chemistry refines: each mineral's page says what crushing gives it. It takes whatever arrives, so one mill can serve several kinds of drills on the same belt.
 
@@ -34,6 +34,9 @@ public class StampMill extends Machine{
             requirements(Category.crafting, ItemStack.empty);
             feedsFromCore = true;
             size = 2;
+            //each stamp drops once per turn of the camshaft: 48 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawWork(48, 3f),
+                new DrawFrames(){{ frames = 48; interval = 3f; sine = false; }});
             health = 160;
             powered = false;
             autoSelect = true;

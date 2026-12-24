@@ -1,5 +1,6 @@
 package eclipse.content.machines.plasmatorch;
 
+import arc.graphics.*;
 import arc.struct.*;
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
@@ -8,6 +9,7 @@ import mindustry.content.*;
 import mindustry.ctype.*;
 import mindustry.type.*;
 import mindustry.world.*;
+import mindustry.world.draw.*;
 
 import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.electronics.Electronics.*;
@@ -42,6 +44,9 @@ public class PlasmaTorch extends Machine{
             itemCapacity = 20;
             liquidCapacity = 40f;
             autoSelect = true;
+            //one turn of the tub: 80 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 80; interval = 3f; sine = false; }},
+                new Animations.DrawWarmFrames("-jet", 6, 3f){{ lightRadius = 45f; lightColor = Color.valueOf("8ad8ff"); }});
             //one recipe per waste and spent catalyst, from every mod: made when the block initializes
             generate = self -> {
                 Seq<UnlockableContent> wastes = Chemistry.wastes.toSeq().sort(c -> c.id + (c instanceof Liquid ? 10000 : 0));

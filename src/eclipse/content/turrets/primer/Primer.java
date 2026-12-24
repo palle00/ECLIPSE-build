@@ -40,7 +40,12 @@ public class Primer extends BlockDefinition{
     public Block create(){
         //Supernova, part 1: its marks set off the Stardust Launcher's clouds
         return primer = new PowerTurret("primer"){{
-            drawer = new DrawTurret(){{ parts.add(new RegionPart("-barrel"){{ progress = PartProgress.recoil; moveY = -2f; }}); }};
+            drawer = new DrawTurret(){{
+                //the charge climbs the fuse until it is ready
+                parts.add(new RegionPart("-fuse"){{ outline = false; y = -2.5f; growProgress = PartProgress.reload; growY = -1f; }});
+                parts.add(new RegionPart("-ring"){{ outline = false; progress = PartProgress.recoil; moveY = -4f; }});
+                parts.add(new RegionPart("-hood"){{ outline = false; }});
+            }};
             requirements(Category.turret, with(Items.silicon, 150, Items.titanium, 120, Items.plastanium, 50, reinforcedGlass, 20, microchip, 10, precisionComponent, 4));
             size = 3;
             health = 1800;

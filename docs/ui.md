@@ -138,8 +138,9 @@ To add one:
 4. If changing it must change content (machine sound volume, the status bar), do that in `EclipseSettings.apply()`,
    which runs at startup and whenever a setting changes.
 
-The settings appear on the ECLIPSE tab of the ECLIPSE settings screen (from the pause menu) and as an ECLIPSE section in
-the game's own settings (from the main menu, and on phones). `EclipseSettings.announce()` (Wave announcements) decides
+On desktop the settings appear on the ECLIPSE tab of the ECLIPSE settings screen, which the main menu and the pause menu
+open in place of the game's: its other tabs hold the game's own settings and those other mods added to the game's menu.
+On phones they are an ECLIPSE section in the game's own settings. `EclipseSettings.announce()` (Wave announcements) decides
 whether systems show info toasts such as "The Tide joins the waves: amphibious boats every 5th wave." and the start of
 an eclipse.
 
@@ -172,8 +173,8 @@ They are only registered on desktop; on phones the fields stay `null`. Show a ke
 | `EclipseStyles` | Every colour the screens use, and the frames and button styles built from them. UI code imports it statically (`import static eclipse.ui.EclipseStyles.*;`). |
 | `EclipseWidgets` | Widgets the Codex and the production panel share: tags, headings, callouts, a chain's summary line. |
 | `Numbers` | How numbers are written, so a rate reads the same in the Codex, the build examples and the production panel. |
-| `QolStyles`, `QolWidgets`, `QolFonts` | In `qol/common`: the part of the look the QOL mods share with ECLIPSE. `EclipseStyles` and `EclipseWidgets` extend the first two, so ECLIPSE's screens keep importing those; `QolFonts.provider` is `EclipseFonts.provider`, so the shared screens use the sharp text too. |
-| `SizedIcon` | An icon drawn at exactly its cell's size. The game's icons are font glyphs that draw at the font's size whatever size they are given. |
+| `QolStyles`, `QolWidgets`, `QolFonts`, `SizedIcon` | In `qol/common`: the part of the look the QOL mods share with ECLIPSE. `EclipseStyles` and `EclipseWidgets` extend the first two, so ECLIPSE's screens keep importing those; `QolFonts.provider` is `EclipseFonts.provider`, so the shared screens use the sharp text too. |
+| `SizedIcon` | An icon drawn at exactly its cell's size. The game's icons are font glyphs that draw at the font's size whatever size they are given, so small ones need it. A button with an icon and words gets it from `QolWidgets.iconText`. |
 | `EclipseArt` | The eclipse itself, shared by the main menu, the loading screen and the deployment intro. |
 
 ## Hooking into the game's UI

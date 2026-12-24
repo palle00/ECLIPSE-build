@@ -47,7 +47,7 @@ class WikiOverview{
             String guide = fixGuide(k);
             if(guide != null) wiki.page.button(Core.bundle.format("eclipse-wiki.fix.guide",
                 WikiTexts.guide(guide).title), Icon.book, tileStyle(), () -> wiki.open(guide, null, true))
-                .height(40f).left().padBottom(8f).row();
+                .height(40f).left().padBottom(8f).with(QolWidgets::iconText).row();
         }
 
         //what the mineral registry knows (generated), above the authored text
@@ -70,9 +70,8 @@ class WikiOverview{
             wiki.link(t, c.techNode.parent.content, null);
             wiki.page.add(t).left().row();
         }
-        wiki.page.button("@eclipse-wiki.stats", Icon.info, tileStyle(), () -> ui.content.show(c)).minWidth(240f).height(44f).padTop(14f)
-            .left().get().getLabel().setWrap(false);
-        wiki.page.row();
+        wiki.page.button("@eclipse-wiki.stats", Icon.info, tileStyle(), () -> ui.content.show(c)).height(44f).padTop(14f)
+            .left().with(QolWidgets::iconText).row();
     }
 
     static @Nullable String fixGuide(MachineStatus.Kind k){
@@ -102,7 +101,7 @@ class WikiOverview{
             EclipseWidgets.header(wiki.page, Core.bundle.get("eclipse-wiki.main-recipe"));
             wiki.page.add(wiki.recipes.recipeCard(rc, rc.recipes.first(), true, cw)).width(cw).left().row();
             if(rc.recipes.size > 1) wiki.page.button(Core.bundle.format("eclipse-wiki.more-recipes", rc.recipes.size - 1), Icon.right,
-                tileStyle(), () -> wiki.open(b, "recipes", true)).height(40f).left().padTop(4f).row();
+                tileStyle(), () -> wiki.open(b, "recipes", true)).height(40f).left().padTop(4f).with(QolWidgets::iconText).row();
             return;
         }
         MachineIO job = MachineIO.of(b, null);
@@ -113,16 +112,16 @@ class WikiOverview{
                 if(job.heat > 0f) EclipseWidgets.tag(t, Core.bundle.format("eclipse-wiki.tag.heat", Strings.autoFixed(job.heat, 1)), heat);
                 if(job.catalyst != null) EclipseWidgets.tag(t, Core.bundle.format("eclipse-wiki.tag.catalyst", job.catalyst.localizedName, job.catalystCrafts), subtle);
             }, wiki.recipes.examplesOf(b).any() ? bt -> bt.button("@eclipse-wiki.see-built", chipStyle(), () -> wiki.open(b, "build", true))
-                .height(30f) : null, wiki::open, w)).width(w).left().row();
+                .height(30f).with(QolWidgets::oneLine) : null, wiki::open, w)).width(w).left().row();
         }else{
             facts(b);
         }
-        Table ammo = new Table().left();
+        Table ammo = new Table();
         if(b instanceof ItemTurret it) for(Item i : it.ammoTypes.keys()) wiki.link(ammo, i, null);
         if(b instanceof LiquidTurret lt) for(Liquid l : lt.ammoTypes.keys()) wiki.link(ammo, l, null);
         if(ammo.hasChildren()){
             EclipseWidgets.header(wiki.page, Core.bundle.get("eclipse-wiki.ammo"));
-            wiki.page.add(ammo).left().row();
+            wiki.page.add(WikiUI.columns(ammo, w, 3)).left().row();
         }
     }
 
@@ -138,9 +137,13 @@ class WikiOverview{
             }else if(cons instanceof ConsumeLiquids cls){
                 for(LiquidStack s : cls.liquids) wiki.link(needs, s.liquid, Numbers.rate(s.amount * 60f));
             }else if(cons instanceof ConsumeItemFilter f){
-                for(Item i : content.items().select(f.filter)) wiki.link(needs, i, null);
+                Table any = new Table();
+                for(Item i : content.items().select(f.filter)) wiki.link(any, i, null);
+                needs.add(WikiUI.columns(any, wiki.textWidth(), 4)).left();
             }else if(cons instanceof ConsumeLiquidFilter f){
-                for(Liquid l : content.liquids().select(f.filter)) wiki.link(needs, l, null);
+                Table any = new Table();
+                for(Liquid l : content.liquids().select(f.filter)) wiki.link(any, l, null);
+                needs.add(WikiUI.columns(any, wiki.textWidth(), 4)).left();
             }else{
                 continue;
             }
@@ -174,7 +177,7 @@ class WikiOverview{
     void unitOverview(UnitType u, float w){
         wiki.page.add("[lightgray]" + Core.bundle.format("eclipse-wiki.unit-stats", (int)u.health, Strings.autoFixed(u.armor, 1),
             Strings.autoFixed(u.speed * 60f / tilesize, 1),
-            Core.bundle.get(u.flying ? "eclipse-wiki.air" : u.naval ? "eclipse-wiki.naval" : "eclipse-wiki.ground"))).left().padTop(4f).row();
+            Core.bundle.get(u.flying ? "eclipse-wiki.air" : u.naval ? "eclipse-wiki.naval" : "eclipse-wiki.ground"))).wrap().width(w).left().padTop(4f).row();
 
         Seq<String> when = GuideChapters.schedule(u);
         if(when.any()){
@@ -217,7 +220,7 @@ class WikiOverview{
                 built.table(row -> {
                     row.left();
                     wiki.link(row, up[0], null);
-                    row.add(" → ").padRight(4f);
+                    row.add(new SizedIcon(Icon.right)).size(16f).color(subtle).pad(0f, 6f, 0f, 6f);
                     wiki.link(row, b, null);
                 }).left().row();
             }
@@ -252,8 +255,10 @@ class WikiOverview{
     }
 
     void logicRow(Table t, String code, String key){
+        float w = wiki.textWidth();
         t.add("[#8fd8ff]" + code).left().padRight(12f);
-        t.add("[lightgray]" + Core.bundle.get(key)).wrap().width(Math.max(wiki.textWidth() - 360f, 200f)).left().row();
+        if(wiki.narrow) t.row();
+        t.add("[lightgray]" + Core.bundle.get(key)).wrap().width(wiki.narrow ? w : Math.max(w - 360f, 200f)).left().padBottom(wiki.narrow ? 8f : 2f).row();
     }
 
     /** The logic guide's generated part: what each status code means, and every block a processor can read. */
@@ -262,17 +267,15 @@ class WikiOverview{
         Table codes = new Table().left();
         for(MachineStatus.Kind k : MachineStatus.Kind.values()){
             codes.add("[#8fd8ff]" + k.ordinal()).left().padRight(12f);
-            codes.add("[lightgray]" + Core.bundle.get("eclipse-logic.status." + k.name())).left().row();
+            codes.add("[lightgray]" + Core.bundle.get("eclipse-logic.status." + k.name())).wrap().width(wiki.textWidth() - 50f).left().row();
         }
         wiki.page.add(codes).left().row();
         EclipseWidgets.header(wiki.page, Core.bundle.get("eclipse-wiki.logic.blocks"));
-        Table blocks = new Table().left();
-        int n = 0;
+        Table blocks = new Table();
         for(Block b : content.blocks()){
             if(!EclipseWiki.hasPage(b) || !b.isVisible() || EclipseLogic.fields(b).isEmpty()) continue;
             wiki.link(blocks, b, null);
-            if(++n % 3 == 0) blocks.row();
         }
-        wiki.page.add(blocks).left().padBottom(8f).row();
+        wiki.page.add(WikiUI.columns(blocks, wiki.pageWidth(), 3)).left().padBottom(8f).row();
     }
 }

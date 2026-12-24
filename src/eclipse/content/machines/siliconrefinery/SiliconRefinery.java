@@ -1,6 +1,5 @@
 package eclipse.content.machines.siliconrefinery;
 
-import arc.graphics.*;
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
 import mindustry.content.*;
@@ -42,9 +41,8 @@ public class SiliconRefinery extends Machine{
             consumePower(1.5f);
             outputItem = new ItemStack(highPuritySilicon, 1);
             craftEffect = Fx.smeltsmoke;
-            //the rods grow and are swapped every two crafts: 40 frames x 3 ticks
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 40; interval = 3f; sine = false; }},
-                new DrawGlowRegion(){{ color = Color.valueOf("ffb070"); }});
+            //one set of rods grown and changed: 72 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 72; interval = 3f; sine = false; }});
         }};
     }
 

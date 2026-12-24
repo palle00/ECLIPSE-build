@@ -159,7 +159,8 @@ support falls in again.
 | **Cave-in** | A support above 100%, or more than 12 connected tiles without one, falls after 45 seconds. Tiles within 8 of a cutter are held until a minute after the job. |
 | **Outcrops** | A formation of at most 60 tiles, counting what was dug from it, never weighs anything |
 | **Width** | Always even, so that a route is centred on its 2x2 machines |
-| **Dissolving** | A pair is set to one reagent. In each row the rock it can't dissolve is blasted first, then the rest is dissolved. A tile takes the same power and reagent however long it takes. |
+| **Dissolving** | A pair is set to one reagent. In each row the rock it can't dissolve is blasted first, then the rest is dissolved. A tile takes the same reagent however long it takes. |
+| **Load** | A tile takes 0.5x its time when it is the only one the cutter works on, rising to 1.25x when it has a full width of them (`BoringMachineBlock.strain`). Power and coolant run at the same rate, so a heavy row costs more of both. |
 | **Wear** | Every tile wears both machines. From 60% they work at 75% speed, at 100% they stop. Surge alloy takes 10% away; the repair bay renews whatever implements `RepairDispatchBay.Wearing`. |
 | **Darkness** | 65% from 3 tiles inside. Illuminators light 8 tiles and supports 2, neither through rock; cutters light 4 |
 

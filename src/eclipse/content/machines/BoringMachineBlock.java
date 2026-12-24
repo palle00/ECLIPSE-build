@@ -49,16 +49,18 @@ public class BoringMachineBlock extends AnimatedBlock{
 
     /** From this much wear on a machine works at {@link #wornSpeed}; at 1 it stops. */
     public static final float worn = 0.6f, wornSpeed = 0.75f;
+    /** How long each tile takes when the cutter has only one at the rock, and when it has as many as fit: under load it is slower. */
+    public static final float lightLoad = 0.5f, fullLoad = 1.25f;
     /** Wear that one surge alloy takes away. */
     public static final float wearPerService = 0.1f;
 
     /** Tiles between the machines, the width of a route (even, so that it is centred on them), and the rows of rock it needs at least. */
     public int maxLength = 30, maxWidth = 4, minRock = 3;
-    /** Ticks a pair needs to blast a tile, and to dissolve one of ordinary rock. */
+    /** Ticks a pair needs to blast a tile, and to dissolve one of ordinary rock, before the {@link #strain}. */
     public float blastTime = 300f, dissolveTime = 480f;
-    /** What a pair uses for each tile it blasts. */
+    /** What a pair uses in {@link #blastTime}: power and coolant run at the same rate whatever the load. */
     public float blastPower = 3000f, blastCoolant = 15f;
-    /** What a pair uses for each tile it dissolves; it leaves as much waste as it takes of the reagent. */
+    /** What a pair uses in {@link #dissolveTime}, and the reagent for each tile whatever the load; it leaves as much waste. */
     public float dissolvePower = 1500f, dissolveReagent = 20f;
     /** Wear on both machines for each tile. */
     public float blastWear = 0.004f, dissolveWear = 0.002f;
@@ -158,6 +160,16 @@ public class BoringMachineBlock extends AnimatedBlock{
         wingFrontRegions = discs ? new TextureRegion[]{Core.atlas.find(name + "-wing-front")} : frames("-wing-front", 8);
     }
 
+    /** How much longer or shorter than normal each tile takes when the cutter works on this many at once. */
+    float strain(int tiles){
+        return Mathf.lerp(lightLoad, fullLoad, (tiles - 1f) / (maxWidth - 1f));
+    }
+
+    /** The seconds a tile takes, from the lightest load to the full one. */
+    String seconds(float ticks){
+        return Core.bundle.format("eclipse-boring.seconds", Strings.autoFixed(ticks * lightLoad / 60f, 1), Strings.autoFixed(ticks * fullLoad / 60f, 1));
+    }
+
     TextureRegion[] frames(String part, int count){
         TextureRegion[] frames = new TextureRegion[count];
         for(int i = 0; i < count; i++) frames[i] = Core.atlas.find(name + part + i);
@@ -170,7 +182,7 @@ public class BoringMachineBlock extends AnimatedBlock{
         stats.timePeriod = blastTime * tilesPerCharge * 2f;
         super.setStats();
         stats.add(routeStat, Core.bundle.format("stat.eclipse-boring-route-value", maxLength, maxWidth));
-        stats.add(timeStat, blastTime / 60f, StatUnit.seconds);
+        stats.add(timeStat, seconds(blastTime));
         stats.add(dissolveStat, table -> {
             table.row();
             for(RockType type : RockType.values()){
@@ -179,7 +191,7 @@ public class BoringMachineBlock extends AnimatedBlock{
                     t.table(head -> {
                         head.image().color(type.color).size(16f).padRight(8f);
                         head.add(type.localized()).padRight(10f);
-                        head.add(Core.bundle.format("eclipse-boring.seconds", Strings.autoFixed(dissolveTime * type.time / 60f, 1))).color(Color.lightGray);
+                        head.add(seconds(dissolveTime * type.time)).color(Color.lightGray);
                     }).row();
                     t.table(liquids -> {
                         for(Liquid liquid : type.dissolvedBy) liquids.add(StatValues.displayLiquid(liquid, dissolveReagent, false)).padRight(10f);
@@ -229,11 +241,11 @@ public class BoringMachineBlock extends AnimatedBlock{
         }
     }
 
-    /** The chosen reagent, only while dissolving. Rock that dissolves slowly takes it slowly: a tile always needs the same. */
+    /** The chosen reagent, only while dissolving. The longer a tile takes, the slower it is used: a tile always needs the same. */
     class Reagent extends ConsumeLiquidFilter{
         Reagent(){
             super(liquid -> Structs.contains(RockType.reagents, liquid), dissolveReagent / dissolveTime / 2f);
-            multiplier = build -> ((BoringBuild)build).softened() == null ? 1f : 1f / ((BoringBuild)build).softened().time;
+            multiplier = build -> ((BoringBuild)build).reagentUse();
         }
 
         @Override
@@ -315,6 +327,8 @@ public class BoringMachineBlock extends AnimatedBlock{
         /** Tiles of rock by {@link RockType}, and how many of them the chosen reagent dissolves. */
         final int[] types = new int[RockType.values().length];
         final int dissolved;
+        /** The tiles to blast and to dissolve, each counted by the {@link #strain} it is dug under: what sets the time, power and coolant. */
+        float blastLoad, dissolveLoad;
         /** Rows with rock in them, counting what was dug already. */
         int rows;
         final boolean outcrop;
@@ -324,15 +338,21 @@ public class BoringMachineBlock extends AnimatedBlock{
         Survey(BoringBuild b, int length){
             for(int row = 0; row < length; row++){
                 boolean any = false;
+                int hard = 0, soft = 0;
                 for(int lane = -b.width / 2; lane < b.width / 2; lane++){
                     int pos = b.at(row, lane);
                     any |= rockOnce(pos);
                     Tile tile = world.tile(pos);
                     if(!TunnelExcavation.isRock(tile)) continue;
                     (TunnelExcavation.isProtected(tile, b.team) ? kept : rock).add(pos);
-                    types[RockType.of(tile.block()).ordinal()]++;
+                    RockType type = RockType.of(tile.block());
+                    types[type.ordinal()]++;
+                    if(type == b.softened()) soft++;
+                    else hard++;
                 }
                 if(any) rows++;
+                blastLoad += hard * strain(hard);
+                dissolveLoad += soft * strain(soft);
             }
             dissolved = b.softened() == null ? 0 : types[b.softened().ordinal()];
             outcrop = TunnelExcavation.isOutcrop(rock);
@@ -536,6 +556,11 @@ public class BoringMachineBlock extends AnimatedBlock{
             return dissolving ? dissolvePower / dissolveTime / softened().time / 2f : blastPower / blastTime / 2f;
         }
 
+        /** Share of the normal rate at which reagent is used, and waste made. */
+        float reagentUse(){
+            return softened() == null || face.isEmpty() ? 1f : 1f / softened().time / strain(face.size);
+        }
+
         @Override
         public float wear(){
             return wear;
@@ -598,7 +623,7 @@ public class BoringMachineBlock extends AnimatedBlock{
             }
             dissolving = face.isEmpty() && !dissolve.isEmpty();
             if(dissolving) face.addAll(dissolve);
-            work = face.size * (dissolving ? dissolveTime * soft.time : blastTime);
+            work = face.size * strain(face.size) * (dissolving ? dissolveTime * soft.time : blastTime);
             if(before != -1 && (row != before || dissolving != dissolved)) progress = 0f;
         }
 
@@ -642,7 +667,7 @@ public class BoringMachineBlock extends AnimatedBlock{
                         charge += tilesPerCharge;
                     }
                     working = efficiency > 0f && other.efficiency > 0f && charge >= needs && other.charge >= other.needs;
-                    if(working && dissolving) handleLiquid(this, softened().waste, Math.min(dissolveReagent / dissolveTime / softened().time / 2f * edelta(), liquidCapacity - liquids.get(softened().waste)));
+                    if(working && dissolving) handleLiquid(this, softened().waste, Math.min(dissolveReagent / dissolveTime * reagentUse() / 2f * edelta(), liquidCapacity - liquids.get(softened().waste)));
                     if(working && mine) dig(Math.min(edelta(), other.edelta()) * (lastRow ? 1f : 0.5f));
                 }
             }
@@ -762,17 +787,17 @@ public class BoringMachineBlock extends AnimatedBlock{
             }).padTop(4f).row();
             t.add(method == 0 ? Core.bundle.get("eclipse-boring.blast") : Core.bundle.format(blasted > 0 ? "eclipse-boring.dissolve-part" : "eclipse-boring.dissolve", reagent().localizedName)).wrap().row();
 
-            float blastTicks = blasted * blastTime, dissolveTicks = s.dissolved == 0 ? 0f : s.dissolved * dissolveTime * softened().time;
+            float blastTicks = s.blastLoad * blastTime, dissolveTicks = s.dissolved == 0 ? 0f : s.dissolveLoad * dissolveTime * softened().time;
             t.add(Core.bundle.format("eclipse-boring.route", tiles, UI.formatTime(blastTicks + dissolveTicks))).padTop(6f).row();
             t.table(cost -> {
                 cost.left();
                 if(blasted > 0){
                     for(ItemStack stack : explosives.items) amount(cost, stack.item.uiIcon, Mathf.ceil(blasted / (float)tilesPerCharge) * stack.amount);
-                    amount(cost, Liquids.cryofluid.uiIcon, Mathf.round(blasted * blastCoolant));
+                    amount(cost, Liquids.cryofluid.uiIcon, Mathf.round(s.blastLoad * blastCoolant));
                 }
                 if(s.dissolved > 0) amount(cost, reagent().uiIcon, Mathf.round(s.dissolved * dissolveReagent));
                 cost.image(Icon.powerSmall).size(24f).padRight(4f).color(Pal.power);
-                cost.add(UI.formatAmount((long)(blasted * blastPower + s.dissolved * dissolvePower)));
+                cost.add(UI.formatAmount((long)(s.blastLoad * blastPower + s.dissolveLoad * dissolvePower)));
             }).row();
             if(s.dissolved > 0) t.table(waste -> {
                 waste.left().add("@eclipse-boring.waste").color(Color.lightGray).padRight(6f);

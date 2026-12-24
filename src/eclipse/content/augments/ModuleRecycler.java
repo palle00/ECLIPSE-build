@@ -44,12 +44,23 @@ public class ModuleRecycler extends AnimatedBlock{
         addBar("progress", (RecyclerBuild e) -> new Bar("bar.progress", Pal.ammo, () -> e.progress));
     }
 
-    public class RecyclerBuild extends AnimatedBuild{
+    public class RecyclerBuild extends AnimatedBuild implements ModuleWork{
         public float progress;
 
+        @Override
         public @Nullable AugmentModule module(){
             for(AugmentModule m : AugmentModule.all()) if(items.has(m)) return m;
             return null;
+        }
+
+        @Override
+        public float craftTime(){
+            return craftTime;
+        }
+
+        @Override
+        public float progress(){
+            return progress;
         }
 
         /** Room for everything a dismantled module returns. */

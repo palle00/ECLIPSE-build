@@ -1,6 +1,7 @@
 package eclipse.content.turrets.sickle;
 
 import arc.graphics.*;
+import arc.util.*;
 import eclipse.content.turrets.*;
 import eclipse.content.turrets.rivet.*;
 import eclipse.defs.*;
@@ -16,6 +17,7 @@ import mindustry.world.draw.*;
 import static eclipse.content.materials.EclipseItems.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.titanium.Titanium.*;
+import static eclipse.content.turrets.PartMotion.*;
 import static mindustry.type.ItemStack.*;
 
 public class Sickle extends BlockDefinition{
@@ -32,7 +34,20 @@ public class Sickle extends BlockDefinition{
     @Override
     public Block create(){
         return sickle = new ItemTurret("sickle"){{
-            drawer = new DrawTurret(){{ parts.add(new RegionPart("-barrels"){{ progress = PartProgress.recoil; moveY = -1.5f; }}); }};
+            drawer = new DrawTurret(){{
+                //the blade is away until it is caught again
+                parts.add(new RegionPart("-blade"){{
+                    outline = false;
+                    y = 1.5f;
+                    clampProgress = false;
+                    progress = p -> p.warmup > 0.02f ? Time.time : 0f;
+                    moveRot = 11f;
+                    moves.add(new PartMove(reloading(0f, 0.36f), 0f, 4f, 0f));
+                    growProgress = gone(0.36f);
+                    growX = growY = -1f;
+                }});
+                parts.add(new RegionPart("-arm"){{ outline = false; progress = PartProgress.recoil; moveY = -2.5f; }});
+            }};
             requirements(Category.turret, with(Items.titanium, 70, Items.lead, 50, Items.graphite, 40, titaniumGear, 8, industrialBearing, 4));
             size = 2;
             health = 900;

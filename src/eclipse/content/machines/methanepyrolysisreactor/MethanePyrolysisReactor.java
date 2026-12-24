@@ -43,9 +43,9 @@ public class MethanePyrolysisReactor extends Machine{
             outputItem = new ItemStack(Items.graphite, 2);
             outputLiquid = new LiquidStack(Liquids.hydrogen, 8f / 60f);
             craftEffect = Fx.smeltsmoke;
-            //the crust goes over the weir every two crafts: 40 frames x 3 ticks
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 40; interval = 3f; sine = false; }},
-                new DrawGlowRegion(){{ color = EclipsePal.heatGlow; }}, new DrawHeatInput());
+            //one crust grown and swept off: 72 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 72; interval = 3f; sine = false; }},
+                new DrawHeatInput());
         }};
     }
 

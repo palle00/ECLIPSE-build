@@ -42,15 +42,17 @@ public class FactionWaves{
         Planet planet = state.rules.planet;
         if(planet != TidePlanet.tide && planet != HivePlanet.hive && planet != IronholdPlanet.ironhold) return false;
         Seq<SpawnGroup> base = planet == TidePlanet.tide ? tideWorldWaves() : planet == HivePlanet.hive ? swarmWorldWaves() : dominionWorldWaves();
-        Seq<SpawnGroup> own = planet == TidePlanet.tide ? new Seq<>(base).addAll(subWaves()) : base;
+        Seq<SpawnGroup> own = planet == TidePlanet.tide ? new Seq<>(base).addAll(subWorldWaves()) : base;
         ObjectSet<UnitType> ownTypes = new ObjectSet<>(), baseTypes = new ObjectSet<>();
         base.each(g -> baseTypes.add(g.type));
         own.each(g -> ownTypes.add(g.type));
         String worldTag = planet == TidePlanet.tide ? "tide-world" : planet == HivePlanet.hive ? "swarm-world" : "dominion-world";
         //already only this faction (and tagged): leave it, so a saved wave list keeps its exact groups
-        //(an older save missing a unit type added since, like Scrabba or the Lamprey, gets the current list)
+        //(an older save missing a unit type added since, like Scrabba or the Lamprey, gets the current list, and so does
+        //a Tide save whose submarines have the spawn points of another map: up to 1.2.7 they never came)
         if(worldTag.equals(state.rules.tags.get(tag)) && !state.rules.spawns.contains(g -> !ownTypes.contains(g.type))
-            && !baseTypes.toSeq().contains(t -> !state.rules.spawns.contains(g -> g.type == t))) return true;
+            && !baseTypes.toSeq().contains(t -> !state.rules.spawns.contains(g -> g.type == t))
+            && (planet != TidePlanet.tide || samePins(own, state.rules.spawns) && samePins(state.rules.spawns, own))) return true;
         //one list serves every sector: near the start sector everything after the opening group comes later (15 waves
         //there, none on the far side), so the start sector doesn't meet a T5 boss by wave 25-30
         int delay = worldDelay();
@@ -80,7 +82,7 @@ public class FactionWaves{
     public static void apply(){
         if(net.client() || state.rules.editor || !state.rules.waves || !neutralWaves()) return;
         //the game lists a map's spawn points only after WorldLoadEndEvent: until then they are the last map's
-        if(onSerpuloSector()) spawner.reset();
+        spawner.reset();
         if(!applyFactionWorld()) addFactions();
         keepOffDeepWater();
     }
@@ -333,6 +335,33 @@ public class FactionWaves{
             }
         }
         return s;
+    }
+
+    /**
+     * The submarines on the Tide's own world, only from spawn points they can attack the base from: a sector is won once no
+     * enemy is left, and one stuck in a pond, where nothing can hit it, would keep it from ever being won.
+     */
+    static Seq<SpawnGroup> subWorldWaves(){
+        Seq<SpawnGroup> s = new Seq<>();
+        SeaRoute route = new SeaRoute(world.tiles, state.rules.defaultTeam);
+        for(Tile spawn : spawner.getSpawns()){
+            for(SpawnGroup g : subWorldGroups()){
+                if(!route.reaches(spawn, g.type.maxRange)) continue;
+                g.spawn = spawn.pos();
+                s.add(g);
+            }
+        }
+        return s;
+    }
+
+    /** The submarine groups one spawn point on the Tide's own world gets (not yet pinned to it): sooner and more often than elsewhere. */
+    public static Seq<SpawnGroup> subWorldGroups(){
+        return Seq.with(group(Tide.lurker, 5, -1, 3, 1, 2.5f, 0f, 6), group(Tide.barracuda, 12, -1, 4, 1, 3f, 5f, 4), boss(Tide.abyss, 59, 25, 40f, 1));
+    }
+
+    /** Whether each group of the first list that is pinned to a spawn point has its like in the second. */
+    static boolean samePins(Seq<SpawnGroup> groups, Seq<SpawnGroup> in){
+        return groups.allMatch(g -> g.spawn == -1 || in.contains(o -> o.type == g.type && o.spawn == g.spawn));
     }
 
     /** The submarine groups one water spawn point gets (not yet pinned to it); also what the wiki's unit pages read. */

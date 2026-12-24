@@ -42,8 +42,8 @@ public class AnaerobicDigester extends Machine{
             consumeItems(with(industrialSludge, 2, biomass, 1));
             outputItem = new ItemStack(fertilizer, 1);
             outputLiquid = new LiquidStack(methane, 4f / 60f);
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 40; interval = 3f; sine = false; }},
-                new DrawGlowRegion(){{ color = methane.color; }});
+            //the dome fills and sinks once: 80 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 80; interval = 3f; sine = false; }});
         }};
     }
 

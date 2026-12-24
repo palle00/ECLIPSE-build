@@ -87,7 +87,7 @@ Waves also bring the [accent]Swarm[] (every 2nd wave), the [accent]Dominion[] (e
 !check eclipse-lattice-drill Build a Lattice Drill|Mines a whole ore patch through one building.
 
 ## Good to know
-- Most ECLIPSE machines are [accent]universal[]: one Gear Press makes every gear, one Assembler every part. Tap a machine to pick its recipe; the [accent]?[] in the recipe menu opens its page here.
+- Most ECLIPSE machines are [accent]universal[]: one Gear Press makes every gear, one Assembler every part. Tap a machine to pick its recipe; the button under the recipe menu opens its page here.
 - Every recipe has a [accent]power tier[] (I 30/s, II 120/s, III 480/s, IV 1920/s, V 7680/s). Below full power the machine stops rather than slowing down. Overclocking speeds a machine up for much more power.
 - Every item page has a [accent]Chain[] tab: the whole chain down to raw materials, with how many machines it takes.
 - Press [accent]I[] (desktop) over any ECLIPSE block or unit to open its page here. Over a stopped machine it opens with why it stopped and how to fix it.

@@ -1,5 +1,6 @@
 package eclipse.content.turrets.acidmortar;
 
+import arc.math.*;
 import eclipse.content.turrets.*;
 import eclipse.defs.*;
 import mindustry.content.*;
@@ -33,7 +34,9 @@ public class AcidMortar extends BlockDefinition{
     @Override
     public Block create(){
         return acidMortar = new LiquidTurret("acid-mortar"){{
-            drawer = new DrawTurret(){{ parts.add(new RegionPart("-tube"){{ progress = PartProgress.recoil; moveY = -1.5f; }}); }};
+            drawer = new DrawTurret(){{
+                parts.add(new RegionPart("-tube"){{ progress = PartProgress.recoil.curve(Interp.smooth); moveY = -3.2f; }});
+            }};
             requirements(Category.turret, with(Items.titanium, 60, Items.metaglass, 40, Items.graphite, 40, polyethylene, 20, pressureCasing, 6, titaniumGear, 6));
             size = 2;
             health = 900;

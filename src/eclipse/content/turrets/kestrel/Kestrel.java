@@ -18,6 +18,7 @@ import static eclipse.content.materials.electronics.Electronics.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.nitrogenchemistry.NitrogenChemistry.*;
 import static eclipse.content.materials.titanium.Titanium.*;
+import static eclipse.content.turrets.PartMotion.*;
 import static eclipse.content.turrets.TurretBullets.*;
 import static mindustry.type.ItemStack.*;
 
@@ -35,7 +36,11 @@ public class Kestrel extends BlockDefinition{
     @Override
     public Block create(){
         return kestrel = new ItemTurret("kestrel"){{
-            drawer = new DrawTurret(){{ parts.add(new RegionPart("-barrel"){{ progress = PartProgress.recoil; moveY = -1.5f; }}); }};
+            drawer = new DrawTurret(){{
+                //the next missile slides out of the magazine
+                parts.add(new RegionPart("-missile"){{ under = true; progress = reloading(0f, 0.6f); moveY = -7f; }});
+                parts.add(new RegionPart("-radar"){{ outline = false; y = -3.5f; clampProgress = false; progress = PartProgress.time; moveRot = 2.5f; }});
+            }};
             requirements(Category.turret, with(Items.titanium, 50, Items.silicon, 70, aluminium, 60, microchip, 6, titaniumGear, 6, precisionComponent, 2));
             size = 2;
             health = 900;

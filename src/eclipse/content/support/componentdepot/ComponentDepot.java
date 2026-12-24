@@ -44,6 +44,11 @@ public class ComponentDepot extends StorageBlock{
     }
 
     @Override
+    protected TextureRegion[] icons(){
+        return new TextureRegion[]{region, hubRegion};
+    }
+
+    @Override
     public void setStats(){
         super.setStats();
         stats.add(reserveStat, Core.bundle.format("stat.eclipse-core-reserve-value", coreReserve));

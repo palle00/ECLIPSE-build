@@ -15,6 +15,7 @@ import mindustry.world.draw.*;
 import static eclipse.content.materials.copper.Copper.*;
 import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.nitrogenchemistry.NitrogenChemistry.*;
+import static eclipse.content.turrets.PartMotion.*;
 import static eclipse.content.turrets.TurretBullets.*;
 import static mindustry.type.ItemStack.*;
 
@@ -32,7 +33,16 @@ public class Minelayer extends BlockDefinition{
     @Override
     public Block create(){
         return minelayer = new ItemTurret("minelayer"){{
-            drawer = new DrawTurret(){{ parts.add(new RegionPart("-hatch"){{ progress = PartProgress.recoil; moveY = -2f; }}); }};
+            drawer = new DrawTurret(){{
+                parts.add(new RegionPart("-mine"){{ outline = false; progress = reloading(0f, 0.6f); moveY = -6.5f; }});
+                parts.add(new RegionPart("-pusher"){{
+                    outline = false;
+                    progress = reloading(0f, 0.6f);
+                    moveY = -5f;
+                    moves.add(new PartMove(reloading(0.6f, 0.9f), 0f, 8.5f, 0f));
+                }});
+                parts.add(new RegionPart("-hood"){{ outline = false; }});
+            }};
             requirements(Category.turret, with(Items.copper, 80, Items.graphite, 50, Items.titanium, 40, copperGear, 10, industrialBearing, 4));
             size = 2;
             health = 800;

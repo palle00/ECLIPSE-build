@@ -33,6 +33,7 @@ public class AugmentationHub extends BlockDefinition{
             size = 2;
             health = 500;
             slots = 4;
+            wells = new float[][]{{-13f, -13f}, {13f, -13f}, {-13f, 13f}, {13f, 13f}};
         }};
     }
 

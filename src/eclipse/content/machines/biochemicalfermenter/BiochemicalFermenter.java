@@ -1,6 +1,5 @@
 package eclipse.content.machines.biochemicalfermenter;
 
-import arc.graphics.*;
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
 import eclipse.content.machines.enzymeextractor.*;
@@ -53,9 +52,9 @@ public class BiochemicalFermenter extends Machine{
             consumePower(0.5f);
             outputLiquids = LiquidStack.with(biofuel, 6f / 60f, carbonDioxide, 2f / 60f);
             liquidOutputDirections = new int[]{1, 3};
-            //one batch per two crafts: 45 frames x 4 ticks
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 45; interval = 4f; sine = false; }},
-                new DrawLiquidOutputs(), new DrawGlowRegion(){{ color = Color.valueOf("e86fd0"); }});
+            //one brew, from the mash to the drain: 90 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 90; interval = 3f; sine = false; }},
+                new DrawLiquidOutputs());
         }};
     }
 

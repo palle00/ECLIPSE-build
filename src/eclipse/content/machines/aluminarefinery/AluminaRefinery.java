@@ -24,7 +24,6 @@ public class AluminaRefinery extends Machine{
         name = "Alumina Refinery";
         description = "Digests bauxite in hot sodium hydroxide and precipitates alumina (the Bayer process). The residue leaves as red mud, which must be taken away. Requires heat.";
         kind = Kind.furnace;
-        rotorSpeed = 4f;
         wiki = """
             Digests bauxite in hot sodium hydroxide and precipitates alumina, the Bayer process every real aluminium plant starts with. It needs heat. The residue comes out as red mud: belt it away (an incinerator will do) or the refinery stops; the Electric Furnace can smelt the titanium out of it.
             """;
@@ -46,7 +45,8 @@ public class AluminaRefinery extends Machine{
             consumePower(0.5f);
             outputItems = with(alumina, 2, redMud, 1);
             craftEffect = Fx.pulverizeSmall;
-            drawer = new DrawMulti(new DrawFrames(){{ frames = 16; interval = 3f; sine = false; }}, new DrawDefault(),
+            //one batch, from red ore to white alumina: 72 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 72; interval = 3f; sine = false; }},
                 new DrawHeatInput());
         }};
     }

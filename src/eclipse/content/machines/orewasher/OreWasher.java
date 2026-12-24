@@ -51,8 +51,8 @@ public class OreWasher extends Machine{
             consumeItem(crushedOre, 1);
             consumeLiquid(Liquids.water, 6f / 60f);
             consumePower(0.6f);
-            drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidTile(Liquids.water, 2f), new DrawDefault(),
-                new DrawFrames(){{ frames = 4; interval = 4f; sine = false; }});
+            //one turn of the drum: 48 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 48; interval = 3f; sine = false; }});
         }};
     }
 

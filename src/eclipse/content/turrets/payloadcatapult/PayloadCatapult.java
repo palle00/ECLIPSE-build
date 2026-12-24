@@ -6,6 +6,7 @@ import eclipse.defs.*;
 import mindustry.content.*;
 import mindustry.ctype.*;
 import mindustry.entities.part.*;
+import mindustry.entities.part.DrawPart.*;
 import mindustry.gen.*;
 import mindustry.type.*;
 import mindustry.world.*;
@@ -13,6 +14,7 @@ import mindustry.world.draw.*;
 
 import static eclipse.content.materials.machineparts.MachineParts.*;
 import static eclipse.content.materials.superalloy.Superalloy.*;
+import static eclipse.content.turrets.PartMotion.*;
 import static mindustry.type.ItemStack.*;
 
 public class PayloadCatapult extends BlockDefinition{
@@ -48,7 +50,11 @@ public class PayloadCatapult extends BlockDefinition{
             shake = 7f;
             shootY = 12f;
             drawer = new DrawTurret(){{
-                parts.add(new RegionPart("-arm"){{ progress = PartProgress.recoil; moveY = 5f; }});
+                //the sled shoots forward with the block, then the winch hauls it back
+                PartProgress back = reloading(0f, 0.94f), haul = p -> p.reload > 0.94f ? (1f - p.reload) / 0.06f : back.get(p);
+                parts.add(new RegionPart("-sled"){{ outline = false; progress = haul; moveY = 5.4f; }});
+                parts.add(new RegionPart("-winch"){{ outline = false; }});
+                parts.add(new RegionPart("-wheel"){{ mirror = true; outline = false; x = 11.6f; y = -16f; progress = haul; moveRot = 400f; }});
             }};
             shootSound = Sounds.shootArtillerySapBig;
             shootEffect = Fx.shootBig2;

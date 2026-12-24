@@ -800,9 +800,10 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine, 
             recipeMenu(body);
             table.add(body).growX();
             table.row();
-            table.table(Styles.black6, t -> {
+            table.table(t -> {
+                t.left().margin(4f, 8f, 4f, 8f);
                 if(autoSelect){
-                    t.add("[lightgray]" + Core.bundle.get("eclipse-recipe.auto")).colspan(overclockSpeed.length + 1).left().wrap().width(240f).row();
+                    t.add("[lightgray]" + Core.bundle.get("eclipse-recipe.auto")).colspan(overclockSpeed.length + 1).left().wrap().width(330f).row();
                 }
                 if(!powered) return;
                 t.add(Core.bundle.get("eclipse-recipe.overclock")).padRight(6f);
@@ -818,7 +819,7 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine, 
             table.row();
             //the wiki: this machine's recipes, or the chosen recipe's build example
             table.button(Core.bundle.get("eclipse-recipe.wiki"), Icon.book, Styles.flatt,
-                () -> EclipseWiki.openAt(RecipeCrafter.this, fixed != null ? "build" : "recipes", fixed)).growX().height(40f);
+                () -> EclipseWiki.openAt(RecipeCrafter.this, fixed != null ? "build" : "recipes", fixed)).growX().height(40f).with(QolWidgets::iconText);
         }
 
         /**
@@ -828,7 +829,7 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine, 
         void recipeMenu(Table body){
             body.clear();
             if(picking){
-                Table grid = new Table();
+                Table grid = new Table().left();
                 int n = 0;
                 for(Recipe r : recipes.select(Recipe::available)){
                     ImageButton button = grid.button(Tex.whiteui, Styles.clearNoneTogglei, 32f, () -> {
@@ -839,14 +840,15 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine, 
                     button.getStyle().imageUp = new TextureRegionDrawable(r.output().uiIcon);
                     button.update(() -> button.setChecked(fixed == r));
                     button.addListener(new Tooltip(t -> t.background(Styles.black8).margin(8f).add(recipeLine(r))));
-                    if(++n % 4 == 0) grid.row();
+                    if(++n % 7 == 0) grid.row();
                 }
-                body.table(Styles.black6, t -> t.pane(Styles.smallPane, grid).maxHeight(46f * 5f)).left().row();
+                if(n == 0) grid.add("[lightgray]" + Core.bundle.get("eclipse-recipe.none")).wrap().width(260f).pad(8f);
+                body.pane(Styles.smallPane, grid).maxHeight(46f * 5f).left().with(QolWidgets::releaseScroll).row();
                 if(fixed != null){
                     body.button(Core.bundle.get("eclipse-recipe.cancel"), Icon.cancel, Styles.flatt, () -> {
                         picking = false;
                         recipeMenu(body);
-                    }).growX().height(40f).row();
+                    }).growX().height(40f).with(QolWidgets::iconText).row();
                 }
             }else{
                 //the chosen recipe in full (touch screens have no hover); a recipe changed from elsewhere shows too
@@ -858,17 +860,17 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine, 
                         resize(body);
                     }
                 });
-                body.table(Styles.black6, t -> t.add(chosen).left().pad(4f)).growX().row();
+                body.add(chosen).left().pad(6f, 8f, 6f, 8f).row();
                 body.table(t -> {
                     t.button(Core.bundle.get("eclipse-recipe.change"), Icon.refresh, Styles.flatt, () -> {
                         picking = true;
                         recipeMenu(body);
-                    }).growX().height(40f);
+                    }).growX().height(40f).with(QolWidgets::iconText);
                     t.button(Core.bundle.get("eclipse-recipe.clear"), Icon.cancel, Styles.flatt, () -> {
                         configure(configOf(null, level));
                         picking = true;
                         recipeMenu(body);
-                    }).growX().height(40f);
+                    }).growX().height(40f).with(QolWidgets::iconText);
                 }).growX().row();
             }
             resize(body);
@@ -933,6 +935,17 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine, 
         @Override
         public void draw(){
             super.draw();
+            if(EclipseSettings.productIcon.on()) drawProduct();
+        }
+
+        /** The game calls this for the block under the mouse, or the one tapped last on a touch screen. */
+        @Override
+        public void drawSelect(){
+            super.drawSelect();
+            if(!EclipseSettings.productIcon.on()) drawProduct();
+        }
+
+        void drawProduct(){
             if(recipe != null) Draw.rect(recipe.output().fullIcon, x, y, 4f + size * 2f, 4f + size * 2f);
         }
 

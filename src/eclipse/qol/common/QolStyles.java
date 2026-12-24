@@ -269,10 +269,18 @@ public class QolStyles{
             font = Fonts.def;
             fontColor = subtle;
             checkedFontColor = accent;
-            up = box(Color.clear, frameDim, 2f, 4f);
-            over = box(raised, frameHover, 2f, 4f);
-            checked = box(goldWell, accent, 2f, 4f);
+            up = chip(Color.clear, frameDim);
+            over = chip(raised, frameHover);
+            checked = chip(goldWell, accent);
             down = checked;
         }};
+    }
+
+    /** A chip's frame: room beside its words, little above and below them. */
+    static Drawable chip(Color fill, Color frame){
+        Drawable d = box(fill, frame, 2f, 4f);
+        d.setLeftWidth(Scl.scl(9f));
+        d.setRightWidth(Scl.scl(9f));
+        return d;
     }
 }

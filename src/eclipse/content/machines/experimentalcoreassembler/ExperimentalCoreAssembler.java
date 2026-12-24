@@ -42,8 +42,9 @@ public class ExperimentalCoreAssembler extends Machine{
             consumePower(4f);
             outputItem = new ItemStack(experimentalCore, 1);
             craftEffect = Fx.smeltsmoke;
-            drawer = new DrawMulti(new DrawDefault(), new DrawGlowRegion(){{ color = Color.valueOf("c88fff"); }},
-                new DrawPulseShape(false){{ color = Color.valueOf("c88fff"); radiusScl = 0.35f; stroke = 1.2f; }});
+            //the rams press one core per craft: 60 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 60; interval = 3f; sine = false; }},
+                new DrawGlowRegion(){{ color = Color.valueOf("c88fff"); }});
         }};
     }
 

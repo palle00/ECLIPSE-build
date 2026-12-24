@@ -34,7 +34,7 @@ public class FlowBattery extends BlockDefinition{
             health = 700;
             consumePowerBuffered(120000f);
             baseExplosiveness = 2f;
-            drawer = new DrawMulti(new DrawDefault(), Animations.spin("-pump", 4f, -7f, -4.5f), Animations.spin("-pump", 4f, 7f, -4.5f), new DrawPower());
+            drawer = new DrawMulti(new DrawDefault(), Animations.spin("-pump", 4f, -6.75f, -7.5f), Animations.spin("-pump", 4f, 6.75f, -7.5f), new DrawPower());
         }};
     }
 

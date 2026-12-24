@@ -40,7 +40,7 @@ public class StallOverlay{
         if(!mobile) key = KeyBind.add("eclipse_stall_overlay", KeyCode.k, category);
         Events.run(Trigger.update, () -> {
             if(!state.isGame()) return;
-            if(key != null && Core.input.keyTap(key) && !(Core.scene.getKeyboardFocus() instanceof TextField)){
+            if(key != null && Core.input.keyTap(key) && !ui.controls.isShown() && !(Core.scene.getKeyboardFocus() instanceof TextField)){
                 shown = !shown;
                 ui.showInfoToast(Core.bundle.get(shown ? "eclipse-stall.on" : "eclipse-stall.off"), 2f);
             }

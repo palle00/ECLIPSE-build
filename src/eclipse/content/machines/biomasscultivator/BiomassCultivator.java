@@ -46,7 +46,8 @@ public class BiomassCultivator extends Machine{
             consumeLiquid(purifiedWater, 6f / 60f);
             consumePower(0.6f);
             outputItem = new ItemStack(biomass, 3);
-            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 40; interval = 3f; sine = false; }},
+            //one round of the arm: 80 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 80; interval = 3f; sine = false; }},
                 new DrawGlowRegion("-lights"){{ color = Color.valueOf("f0c8ff"); alpha = 0.9f; glowScale = 12f; glowIntensity = 0.3f; }});
         }};
     }

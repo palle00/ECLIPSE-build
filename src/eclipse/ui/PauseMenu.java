@@ -301,7 +301,7 @@ public class PauseMenu{
 
     /** Puts the wiki button where "Save & Quit" (or "Quit") was, and moves that button to a new row right below. */
     static void addWikiButton(Table cont){
-        QolWidgets.addPauseButton(cont, new Table().button("@eclipse-wiki", Icon.book, () -> EclipseWiki.instance.show()).get());
+        QolWidgets.addPauseButton(cont, QolWidgets.pauseButton("@eclipse-wiki", Icon.book, () -> EclipseWiki.instance.show()));
         ui.paused.titleTable.visible = true;
     }
 }

@@ -79,7 +79,8 @@ public class ProductionDialog extends BaseDialog{
     @Nullable Tab lastTab;
     @Nullable UnlockableContent lastSelected;
 
-    final Table tabsBar = new Table(), body = new Table(), list = new Table(), right = new Table();
+    @Nullable ScrollPane listPane;
+    final Table bar, tabsBar = new Table(), body = new Table(), list = new Table(), right = new Table();
     final ObjectMap<UnlockableContent, Filter> categories = new ObjectMap<>();
     Button.ButtonStyle rowEven, rowOdd;
     final ProductionPower powerTab = new ProductionPower(this);
@@ -91,7 +92,8 @@ public class ProductionDialog extends BaseDialog{
         if(headless || mobile) return;
         key = KeyBind.add("eclipse_production", KeyCode.o, category);
         Events.run(Trigger.update, () -> {
-            if(instance == null || !state.isGame() || !Core.input.keyTap(key) || Core.scene.getKeyboardFocus() instanceof TextField) return;
+            //the key being rebound in Controls would open the panel over that screen
+            if(instance == null || !state.isGame() || !Core.input.keyTap(key) || ui.controls.isShown() || Core.scene.getKeyboardFocus() instanceof TextField) return;
             if(instance.isShown()){
                 instance.hide();
             }else{
@@ -119,15 +121,7 @@ public class ProductionDialog extends BaseDialog{
 
     public ProductionDialog(){
         super("@eclipse-production");
-        Table bar = QolWidgets.frame(this);
-        bar.add(Core.bundle.get("eclipse-production")).color(Color.white).padLeft(6f).padRight(14f);
-        boolean narrow = QolWidgets.narrow();
-        bar.label(() -> narrow ? "" : where()).color(dim).left().growX().minWidth(0f).ellipsis(true);
-        if(pages != null){
-            bar.button(narrow ? "" : Core.bundle.get("eclipse-wiki"), Icon.book, crossLink(), () -> pages.openHome())
-                .height(44f).padLeft(8f).with(QolWidgets::oneLine).get().getLabelCell().padLeft(narrow ? 0f : 6f);
-        }
-        QolWidgets.closeButton(bar, this::hide);
+        bar = QolWidgets.frame(this);
         FitDialog.install(this);
         rowEven = rowStyle(rowA);
         rowOdd = rowStyle(rowB);
@@ -135,13 +129,24 @@ public class ProductionDialog extends BaseDialog{
         cont.margin(0f);
         //the tabs scroll sideways when they don't fit (a phone held upright); a tall tab below can't squash them
         cont.table(edge(well, steel, 2f, 0), t -> t.pane(Styles.noBarPane, tabsBar).growX().minHeight(46f).padLeft(10f).get().setScrollingDisabledY(true)).growX().row();
-        cont.add(body).grow().pad(14f, narrow ? 10f : 18f, 14f, narrow ? 10f : 18f);
+        cont.add(body).grow().pad(14f);
         buildTabs();
         shown(() -> {
             categories.clear(); //raw or not depends on the map, which may have changed
+            buildBar();
+            rebuild();
+        });
+        //a phone turned round, a window made narrower: another layout
+        onResize(() -> {
+            buildBar();
             rebuild();
         });
         update(() -> {
+            //kicked, or the connection lost: nothing left to show, and it would stay open over the main menu
+            if(!state.isGame()){
+                hide(null);
+                return;
+            }
             if((refresh += Time.delta) < 60f) return;
             //don't rebuild under someone typing (search box, target rate): the field would lose focus
             if(Core.scene.getKeyboardFocus() instanceof TextField f && f.isDescendantOf(this)) return;
@@ -150,6 +155,19 @@ public class ProductionDialog extends BaseDialog{
             refresh = 0f;
             refreshData();
         });
+    }
+
+    /** The top bar: the title, where you are, the way to the mod's own pages and close. */
+    void buildBar(){
+        boolean narrow = QolWidgets.narrow();
+        bar.clear();
+        bar.add(Core.bundle.get("eclipse-production")).color(Color.white).padLeft(6f).padRight(14f);
+        bar.label(ProductionDialog::where).color(dim).left().growX().minWidth(0f).ellipsis(true);
+        if(pages != null){
+            bar.button(narrow ? "" : Core.bundle.get("eclipse-wiki"), Icon.book, crossLink(), () -> pages.openHome())
+                .height(44f).padLeft(8f).with(QolWidgets::iconText);
+        }
+        QolWidgets.closeButton(bar, this::hide);
     }
 
     /** The planet and the map or sector being played: "Serpulo · Frozen Forest". */
@@ -180,12 +198,17 @@ public class ProductionDialog extends BaseDialog{
 
     void rebuild(){
         body.clear();
+        right.setCullingArea(null); //a pane it was in leaves the area it showed, and draws nothing outside it
         if(selected == null && tab != Tab.chains){
             Seq<UnlockableContent> rows = rows();
             if(rows.any()) selected = rows.first();
         }
         if(tab != Tab.resources){
             body.add(right).grow();
+        }else if(QolWidgets.narrow()){
+            //side by side they are cut off on a phone held upright: the list above, the chosen material under it
+            body.table(card(), this::leftPanel).growX().height(Core.graphics.getHeight() / Scl.scl(1f) * 0.36f).padBottom(10f).row();
+            body.pane(Styles.smallPane, right).grow().get().setScrollingDisabledX(true);
         }else{
             //never narrower than the resources table's columns (small screens): FitDialog then shrinks the panel to fit
             float least = colName + 3f * colNum + colCore + 40f;
@@ -198,6 +221,10 @@ public class ProductionDialog extends BaseDialog{
     void select(UnlockableContent c, Tab to){
         selected = c;
         chainRate = -1f;
+        if(tab == to){
+            refreshData(); //the list keeps its place
+            return;
+        }
         tab = to;
         rebuild();
     }
@@ -253,12 +280,12 @@ public class ProductionDialog extends BaseDialog{
             b.top().left();
             b.table(h -> {
                 h.left();
-                h.image(icon).size(22f).color(color).padRight(8f);
+                h.add(new SizedIcon(icon)).size(20f).color(color).padRight(8f);
                 h.add(Core.bundle.get(titleKey)).color(subtle).left();
             }).left().row();
             b.add(value).color(color).with(QolFonts.crisp(1.6f)).left().padTop(4f).row();
             b.add(sub).color(subtle).with(QolFonts.crisp(0.8f)).left().wrap().growX().row();
-        }).growX().uniformX().minWidth(narrow ? 0f : 150f).pad(0f, 0f, narrow ? 10f : 0f, 10f).top().get();
+        }).growX().uniformX().minWidth(narrow ? 0f : 150f).pad(0f, 0f, narrow ? 10f : 0f, 10f).fillY().get();
         //two across on a phone held upright
         if(narrow && t.getChildren().size % 2 == 0) t.row();
         return tile;
@@ -275,7 +302,7 @@ public class ProductionDialog extends BaseDialog{
         t.top();
         t.table(top -> {
             top.left();
-            top.image(Icon.zoom).padRight(8f);
+            top.add(new SizedIcon(Icon.zoom)).size(20f).color(dim).padRight(8f);
             TextField field = top.field(search, s -> {
                 search = s.trim().toLowerCase();
                 fillList();
@@ -300,7 +327,8 @@ public class ProductionDialog extends BaseDialog{
             sortHeader(head, Sort.core, "eclipse-production.col.core", colCore);
         }).growX().padBottom(2f).row();
         t.image().color(steel).height(2f).growX().padBottom(4f).row();
-        t.pane(Styles.smallPane, list).grow().get().setScrollingDisabledX(true);
+        listPane = t.pane(Styles.smallPane, list).grow().get();
+        listPane.setScrollingDisabledX(true);
     }
 
     /** A sortable column title, at the start of its column like the values under it. */
@@ -349,7 +377,7 @@ public class ProductionDialog extends BaseDialog{
         list.top().left();
         Seq<UnlockableContent> rows = rows();
         if(rows.isEmpty()){
-            list.add("[lightgray]" + Core.bundle.get("eclipse-production.empty")).pad(10f);
+            list.add("[lightgray]" + Core.bundle.get("eclipse-production.empty")).wrap().growX().pad(10f);
             return;
         }
         Building core = player == null ? null : player.core();
@@ -375,6 +403,7 @@ public class ProductionDialog extends BaseDialog{
             row.clicked(() -> select(c, Tab.resources));
             list.add(row).growX().height(rowHeight).row();
         }
+        if(listPane != null) QolWidgets.clampScroll(listPane);
     }
 
     /** Icon, name, tags (category, hot), and buttons to its wiki page and its chain. */

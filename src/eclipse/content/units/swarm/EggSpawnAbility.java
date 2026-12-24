@@ -44,6 +44,14 @@ public class EggSpawnAbility extends UnitSpawnAbility{
         }
     }
 
+    /** The next egg swelling at the rear, in place of vanilla's construction effect. */
+    @Override
+    public void draw(Unit unit){
+        if(!Units.canCreate(unit.team, this.unit)) return;
+        float x = unit.x + Angles.trnsx(unit.rotation, spawnY, spawnX), y = unit.y + Angles.trnsy(unit.rotation, spawnY, spawnX);
+        Swarm.drawEgg(x, y, this.unit.hitSize * 0.5f * Mathf.clamp(timer / spawnTime));
+    }
+
     @Override
     public void addStats(Table t){
         super.addStats(t);

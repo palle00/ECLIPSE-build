@@ -100,7 +100,7 @@ class BoringMachineTest{
             assertEquals(4, m[1].width);
             m[0].configureAny(true);
             assertTrue(m[1].digging);
-            step(60 * 5 * 80 + 120);
+            step((int)(60 * 6.25f * 80) + 120);
             assertFalse(m[0].digging || m[1].digging, "still digging, rotation " + rotation);
             //looking east: as far below the machine's middle as above it
             IntSet dug = new IntSet();
@@ -131,11 +131,11 @@ class BoringMachineTest{
             fill(m);
         }
         assertEquals(0, rock() - (400 - 40), "40 tiles are gone");
-        assertEquals(200f, seconds, 3f, "5 seconds a tile");
+        assertEquals(150f, seconds, 3f, "3.75 seconds a tile, two at a time");
         assertEquals(40, anfoUsed);
         assertEquals(10, blastUsed);
-        assertEquals(600f, cryofluid, 15f);
-        assertEquals(10f, m[0].powerUse() * 2f, 0.001f, "3,000 power units a tile");
+        assertEquals(450f, cryofluid, 12f);
+        assertEquals(10f, m[0].powerUse() * 2f, 0.001f, "600 power a second");
         for(BoringBuild b : m) assertEquals(40 * 0.004f, b.wear, 0.0001f);
     }
 
@@ -164,11 +164,35 @@ class BoringMachineTest{
             }
         }
         assertEquals(400 - 160, rock());
-        assertEquals(320f, seconds, 5f, "2 seconds a tile");
+        assertEquals(400f, seconds, 5f, "2.5 seconds a tile, eight at a time");
         assertEquals(240, anfoUsed);
         assertEquals(80, blastUsed);
-        assertEquals(4800f, cryofluid, 80f);
+        assertEquals(6000f, cryofluid, 100f);
         assertEquals(7000f / 120f, m[0].powerUse() * 2f, 0.001f);
+    }
+
+    @Test
+    void theMoreRockAtOnceTheSlowerEachTileGoes(){
+        //the same 20 rows with 1, 2 and 4 tiles of rock in each, across the 4 lanes of the route
+        float[] seconds = {2.5f, 3.75f, 6.25f};
+        for(int i = 0; i < 3; i++){
+            int across = 1 << i;
+            world(60, 60);
+            cheat();
+            for(int x = 20; x < 40; x++) for(int y = 28; y < 28 + across; y++) world.tile(x, y).setBlock(Blocks.stoneWall);
+            BoringBuild[] m = pair(0, 4);
+            float expected = 20 * across * seconds[i];
+            assertEquals(expected, m[0].survey().blastLoad * boringMachineBlock().blastTime / 60f, 0.01f, "the menu's time, " + across + " at once");
+            m[0].configureAny(true);
+            step((int)(expected * 60) - 120);
+            assertTrue(m[0].digging, across + " at once: finished too soon");
+            step(240);
+            assertFalse(m[0].digging, across + " at once: still digging");
+        }
+    }
+
+    static BoringMachineBlock boringMachineBlock(){
+        return (BoringMachineBlock)boringMachine;
     }
 
     @Test
@@ -207,7 +231,7 @@ class BoringMachineTest{
         assertFalse(m[0].acceptLiquid(m[0], brine), "takes a liquid it has no use for");
         float[] took = dissolve(m, sodiumHydroxide, wastewater);
         assertEquals(360, rock());
-        assertEquals(480f, took[0], 5f, "12 seconds a tile");
+        assertEquals(360f, took[0], 5f, "9 seconds a tile");
         assertEquals(800f, took[1], 12f, "20 a tile");
         assertEquals(took[1], took[2], 1f, "as much waste as reagent");
         for(BoringBuild b : m) assertEquals(40 * 0.002f, b.wear, 0.0001f);
@@ -216,7 +240,7 @@ class BoringMachineTest{
         m = pair(boringMachine, 0, 2, Liquids.water);
         took = dissolve(m, Liquids.water, wastewater);
         assertEquals(360, rock());
-        assertEquals(160f, took[0], 4f, "4 seconds a tile");
+        assertEquals(120f, took[0], 4f, "3 seconds a tile");
         assertEquals(800f, took[1], 15f, "20 a tile, however fast it goes");
     }
 
@@ -268,7 +292,7 @@ class BoringMachineTest{
         assertEquals(400, rock());
         assertEquals(Core.bundle.format("eclipse-status.missing", anfo.localizedName), m[0].statusText());
         fill(m);
-        step(60 * 11);
+        step(60 * 7);
         assertTrue(world.tile(20, 30).solid() && world.tile(39, 30).solid(), "the snow goes last");
         assertFalse(world.tile(20, 29).solid() || world.tile(39, 29).solid());
         assertEquals(Core.bundle.get("eclipse-boring.dissolving"), m[0].statusText());
@@ -393,7 +417,8 @@ class BoringMachineTest{
         assertEquals(m[0], again.partner());
         assertTrue(again.digging);
         assertEquals(4, again.width);
-        step(60 * 5 * 80);
+        //500 seconds in all, 60 of them done; much later the middle, which has no supports, falls in again
+        step(60 * 450);
         assertEquals(400 - 80, rock());
     }
 

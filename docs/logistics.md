@@ -82,6 +82,10 @@ public abstract @Nullable Building route(@Nullable Building source, Item item, b
 > [!NOTE]
 > Like vanilla sorters these transfer instantly, so two of them can't feed each other directly; a belt goes between.
 
+Two blocks show their state on the sprite: the Batch Gate draws the items waiting in its tray and slides its doors
+(`batch-gate-door`, split into two halves) open while a batch leaves, and the Smart Unloader lights its three sockets in
+the chosen items' colours.
+
 ## Side configs
 
 A building set up side by side implements `RoutingBlock.SideConfig` (`apply(Point2)`, `reset()`). Call
@@ -145,7 +149,7 @@ The game sizes a menu only when it opens. If yours changes size while open (rows
 
 | Helper | Draws |
 |---|---|
-| `RoutingBlock.itemToggles(table, checked, pick)` | A toggle per item, six to a row, scrolling past six rows (there are far too many items for one screen) |
+| `RoutingBlock.itemToggles(table, checked, pick)` | A toggle per item, six to a row, with a search box and names on hover, scrolling past six rows (there are far too many items for one screen) |
 | `RoutingBlock.sideButtons(table, allowed, current, pick, allowHold)` | One toggle per allowed side, plus "hold" if asked |
 | `RoutingBlock.resetButton(table, build)` | A Reset button that clears the building's settings |
 | `ItemSelection.buildTable(...)` (the game's) | A single-item picker that already scrolls and has a search box |

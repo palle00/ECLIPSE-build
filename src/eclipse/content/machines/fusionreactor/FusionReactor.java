@@ -50,8 +50,11 @@ public class FusionReactor extends Machine{
             explosionDamage = 2500 * 5;
             ambientSound = Sounds.loopPulse;
             ambientSoundVolume = 0.08f;
-            drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawPlasma(){{ plasma1 = Color.valueOf("ff9ab6"); plasma2 = Color.valueOf("8fd0ff"); }}, new DrawDefault(),
-                new DrawGlowRegion(){{ color = Color.valueOf("8ae4ff"); alpha = 0.8f; glowScale = 10f; }});
+            //the plasma lies in the vessel under the coils; the frames are one round of the coils' pulse, the beams and a pellet
+            drawer = new DrawMulti(new DrawRegion("-bottom"),
+                new Animations.DrawWarmFrames("-plasma", 24, 3f){{ lightRadius = 110f; lightColor = Color.valueOf("ff9ab6"); }},
+                new DrawDefault(), new DrawFrames(){{ frames = 80; interval = 4f; sine = false; }},
+                new DrawGlowRegion(){{ color = Color.valueOf("ff9ad0"); alpha = 0.8f; glowScale = 10f; }});
         }};
     }
 

@@ -1,5 +1,6 @@
 package eclipse.content.power.aetheritecapacitor;
 
+import arc.graphics.*;
 import eclipse.content.power.flowbattery.*;
 import eclipse.content.power.lithiumbattery.*;
 import eclipse.defs.*;
@@ -34,7 +35,7 @@ public class AetheriteCapacitor extends BlockDefinition{
             health = 500;
             consumePowerBuffered(120000f);
             baseExplosiveness = 6f;
-            drawer = new DrawMulti(new DrawDefault(), new DrawPower());
+            drawer = new DrawMulti(new DrawDefault(), new DrawPower(){{ emptyLightColor = Color.valueOf("3b6f8c"); fullLightColor = Color.valueOf("a9f4ff"); }});
         }};
     }
 

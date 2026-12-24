@@ -6,6 +6,7 @@ import arc.scene.*;
 import arc.scene.ui.layout.*;
 import arc.util.*;
 import mindustry.gen.*;
+import mindustry.ui.*;
 
 import static mindustry.Vars.*;
 
@@ -24,6 +25,7 @@ public class BlockMenu{
             home = table.parent;
             lifted = table;
             ui.hudGroup.addChild(table);
+            table.background(Styles.black8); //darker than the game's menus: it may lie over the HUD
         }
         float edge = b.block.size * tilesize / 2f + 1f;
         Vec2 at = Core.input.mouseScreen(b.x, b.y - edge);

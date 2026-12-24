@@ -59,8 +59,9 @@ public class Crystallizer extends Machine{
             //the brine goes back to the Electrolyzer for sodium hydroxide and chlorine
             recipe(3, 60f, ItemStack.empty, with(tungstenTrioxide, 8)).liquidsIn(sodiumTungstateSolution, 24f / 60f, hydrochloricAcid, 48f / 60f).liquidsOut(brine, 48f / 60f);
             recipe(3, 60f, ItemStack.empty, with(molybdenumTrioxide, 8)).liquidsIn(sodiumMolybdateSolution, 24f / 60f, hydrochloricAcid, 48f / 60f).liquidsOut(brine, 48f / 60f);
-            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawRecipeTint("-pile"),
-                new DrawFrames(){{ frames = 16; interval = 4f; sine = false; }});
+            //one crop of crystals, scraped off: 60 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawWork(60, 3f),
+                new DrawFrames(){{ frames = 60; interval = 3f; sine = false; }});
         }};
     }
 

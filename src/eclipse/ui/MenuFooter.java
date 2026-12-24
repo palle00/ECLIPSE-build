@@ -29,7 +29,7 @@ class MenuFooter{
         news.margin(18f, 20f, 18f, 20f);
         news.defaults().left();
         news.add(Core.bundle.format("eclipse-menu.news.label", EclipseMod.version())).with(EclipseFonts.crisp(0.7f)).color(accent).row();
-        news.add(Core.bundle.get("eclipse-menu.news.title")).wrap().width(384f).padTop(6f).row();
+        news.add(Core.bundle.get("eclipse-menu.news.title")).with(EclipseFonts.crisp(1f)).wrap().width(384f).padTop(6f).row();
         for(int i = 1; Core.bundle.has("eclipse-menu.news." + i); i++){
             String line = Core.bundle.get("eclipse-menu.news." + i);
             news.table(li -> {

@@ -78,6 +78,7 @@ public class EclipseWiki extends BaseDialog{
     final Table list = new Table(), head = new Table(), tabBar = new Table(), page = new Table();
     final ObjectSet<String> openGroups = ObjectSet.with("eclipse-wiki.guides");
     ScrollPane pageScroll, listScroll;
+    Cell<ScrollPane> tabsCell;
     TextField search;
     /** The top bar, filled by {@link #topBar()}; on a narrow screen, the bar along the bottom ({@link #bottomNav()}). */
     final Table bar, bottomNav = new Table();
@@ -106,15 +107,17 @@ public class EclipseWiki extends BaseDialog{
         if(headless || mobile) return;
         entryKey = KeyBind.add("eclipse_wiki_entry", KeyCode.i, "eclipse");
         Events.run(EventType.Trigger.update, () -> {
-            if(instance == null || !Core.input.keyTap(entryKey) || Core.scene.getKeyboardFocus() instanceof TextField) return;
+            //the key being rebound in Controls would open the wiki over that screen
+            if(instance == null || !Core.input.keyTap(entryKey) || ui.controls.isShown() || Core.scene.getKeyboardFocus() instanceof TextField) return;
             if(instance.isShown()){
                 instance.hide();
                 return;
             }
             //a stopped machine under the cursor opens with why it stopped
             Building b = state.isGame() ? world.buildWorld(Core.input.mouseWorld().x, Core.input.mouseWorld().y) : null;
-            instance.stopped = null;
-            instance.stoppedBlock = null;
+            UnlockableContent c = hoveredContent();
+            instance.show();
+            //after show(), which opens the last page (or Browse) and forgets the reason
             if(b != null && hasPage(b.block)){
                 MachineStatus.Status s = MachineStatus.of(b);
                 if(s.problem()){
@@ -122,13 +125,11 @@ public class EclipseWiki extends BaseDialog{
                     instance.stoppedBlock = b.block;
                 }
             }
-            UnlockableContent c = hoveredContent();
-            instance.show();
             if(c != null) instance.open(c, null, true);
         });
     }
 
-    /** Opens the wiki on a page and tab (the recipe menu's "?" opens a machine's recipes or its build example). */
+    /** Opens the wiki on a page and tab (the recipe menu opens a machine's recipes or its build example). */
     public static void openAt(UnlockableContent c, String tab, @Nullable Object recipe){
         if(instance == null) return;
         instance.show();
@@ -184,9 +185,18 @@ public class EclipseWiki extends BaseDialog{
                 open(current.target, current.tab, false);
             }
         });
+        //a phone turned round, a window made narrower: another layout, and pages are built for a width
+        onResize(() -> {
+            if(narrow != QolWidgets.narrow()) arrange();
+            if(current != null) open(current.target, current.tab, false);
+        });
+        //why a machine was stopped is only true for the visit that asked
+        hidden(() -> {
+            stopped = null;
+            stoppedBlock = null;
+        });
     }
 
-    /** A screen too narrow for the sidebar next to a page: a phone held upright. */
     /** The top bar, then the sidebar and the page side by side, or on a narrow screen the page alone. */
     void arrange(){
         narrow = QolWidgets.narrow();
@@ -194,6 +204,7 @@ public class EclipseWiki extends BaseDialog{
         bottomNav();
         cont.clear();
         cont.margin(0f);
+        list.setCullingArea(null); //left by the sidebar's pane: on the page it would hide the rows outside it
         if(!narrow) cont.table(edge(well, steel, 2f, 1), this::sidebarColumn).width(mobile ? 250f : 290f).growY();
         cont.table(this::pageColumn).grow();
     }
@@ -215,10 +226,8 @@ public class EclipseWiki extends BaseDialog{
             if(query.isEmpty() && !was) return;
             open(browse, null, current == null || !browse.equals(current.target));
         })).growX().maxWidth(narrow ? 10000f : 460f).height(44f).padLeft(narrow ? 8f : 12f);
-        TextButton production = bar.button(narrow ? "" : Core.bundle.get("eclipse-production"), Icon.chartBar, crossLink(), ProductionDialog::open)
-            .disabled(b -> !state.isGame()).height(44f).padLeft(8f).get();
-        production.getLabelCell().padLeft(narrow ? 0f : 6f);
-        production.getLabel().setWrap(false);
+        bar.button(narrow ? "" : Core.bundle.get("eclipse-production"), Icon.chartBar, crossLink(), ProductionDialog::open)
+            .disabled(b -> !state.isGame()).height(44f).padLeft(8f).with(QolWidgets::iconText);
         EclipseWidgets.closeButton(bar, this::hide);
     }
 
@@ -242,7 +251,7 @@ public class EclipseWiki extends BaseDialog{
 
     void navButton(Drawable icon, String key, Runnable action, Boolp here){
         bottomNav.button(b -> {
-            b.image(icon).size(22f).update(i -> i.setColor(here.get() ? accent : dim)).row();
+            b.add(new SizedIcon(icon)).size(22f).padBottom(2f).update(i -> i.setColor(here.get() ? accent : dim)).row();
             b.add(Core.bundle.get(key)).with(EclipseFonts.crisp(0.75f)).update(l -> l.setColor(here.get() ? accent : dim));
         }, sideRow(), action);
     }
@@ -266,7 +275,8 @@ public class EclipseWiki extends BaseDialog{
         right.top().left().margin(narrow ? 12f : 16f, narrow ? 12f : 22f, 0f, narrow ? 12f : 16f);
         right.add(head).growX().padBottom(6f).row();
         //the tabs scroll sideways when they don't fit (a phone held upright)
-        right.pane(Styles.noBarPane, tabBar).growX().get().setScrollingDisabledY(true);
+        tabsCell = right.pane(Styles.noBarPane, tabBar).growX();
+        tabsCell.get().setScrollingDisabledY(true);
         right.row();
         right.image().color(steel).height(2f).growX().padBottom(8f).update(i -> i.visible = tabBar.hasChildren()).row();
         pageScroll = right.pane(page).grow().get();
@@ -299,17 +309,18 @@ public class EclipseWiki extends BaseDialog{
     }
 
     public void open(Object target, @Nullable String tab, boolean remember){
-        if(remember && current != null && !(current.target == target && (tab == null || tab.equals(current.tab)))){
+        if(remember && current != null && !(current.target.equals(target) && (tab == null || tab.equals(current.tab)))){
             back.add(current);
             forward.clear();
         }
-        if(current == null || current.target != target){
+        boolean newPage = current == null || !current.target.equals(target);
+        if(newPage){
             if(!(target instanceof Block b && b == stoppedBlock)){
                 stopped = null;
                 stoppedBlock = null;
             }
         }
-        recipes.opening(current == null || current.target != target);
+        recipes.opening(newPage);
         tabs = tabsOf(target);
         String id = tab != null && tabs.contains(t -> t.id.equals(tab)) ? tab : tabs.any() ? tabs.first().id : "overview";
         current = new Place(target, id);
@@ -392,11 +403,13 @@ public class EclipseWiki extends BaseDialog{
     void buildTabs(){
         tabBar.clear();
         tabBar.left();
+        tabsCell.height(0f);
         if(current != null && browse.equals(current.target) || tabs.size <= 1 && !(current != null && current.target instanceof String)) return;
+        tabsCell.height(46f); //fixed: a pane may shrink to nothing, and a long page squeezed the tabs
         for(int i = 0; i < tabs.size; i++){
             Tab tab = tabs.get(i);
             Cell<TextButton> c = tabBar.button(tab.label, tabStyle(), () -> open(current.target, tab.id, true))
-                .checked(b -> current != null && tab.id.equals(current.tab)).height(46f).padRight(2f);
+                .checked(b -> current != null && tab.id.equals(current.tab)).height(46f).padRight(2f).with(QolWidgets::oneLine);
             if(!mobile && i < 9) c.tooltip(Core.bundle.format("eclipse-wiki.tab.key", i + 1));
         }
     }
@@ -446,12 +459,9 @@ public class EclipseWiki extends BaseDialog{
     }
 
     void stacks(Table t, ItemStack[] stacks){
-        Table row = new Table().left();
-        for(int i = 0; i < stacks.length; i++){
-            link(row, stacks[i].item, String.valueOf(stacks[i].amount));
-            if(i % 3 == 2) row.row();
-        }
-        t.add(row).left().row();
+        Table row = new Table();
+        for(ItemStack s : stacks) link(row, s.item, String.valueOf(s.amount));
+        t.add(WikiUI.columns(row, textWidth(), 3)).left().row();
     }
 
     void row(Table t, UnlockableContent c, @Nullable String amount){

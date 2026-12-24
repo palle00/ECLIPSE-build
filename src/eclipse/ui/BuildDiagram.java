@@ -42,7 +42,7 @@ public class BuildDiagram extends Element{
 
     public BuildDiagram(BuildLayout lay, float maxWidth){
         this.lay = lay;
-        ts = Mathf.clamp(maxWidth / lay.w, Scl.scl(16f), Scl.scl(48f));
+        ts = Mathf.clamp(Scl.scl(maxWidth) / lay.w, Scl.scl(16f), Scl.scl(48f));
         for(Part p : lay.parts) if(!sprites.containsKey(p.block)) sprites.put(p.block, new Sprites(p.block));
     }
 

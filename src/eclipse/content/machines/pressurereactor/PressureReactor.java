@@ -125,9 +125,9 @@ public class PressureReactor extends Machine{
                 .liquidsOut(chloroplatinicAcid, 24f / 120f, nitrogenDioxide, 6f / 120f, sulfuricAcid, 3f / 120f).sides(1, 3, 0).pressure(0.8f).named(cooperite).milestone("refinery");
             recipe(4, 120f, with(goldBearingQuartz, 2), ItemStack.empty).liquidsIn(aquaRegia, 6f / 120f)
                 .liquidsOut(chloroauricAcid, 9f / 120f, nitrogenDioxide, 3f / 120f).sides(1, 3).pressure(0.8f).named(goldBearingQuartz).milestone("refinery");
-            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawRecipeTint("-product"),
-                new DrawFrames(){{ frames = 16; interval = 3f; sine = false; }},
-                new Animations.DrawMove("-needle"){{ pivotX = -7f; pivotY = -7.5f; swing = 40f; period = 120f; }});
+            //pumped up in six strokes, then let go: 72 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawWork(72, 3f),
+                new DrawFrames(){{ frames = 72; interval = 3f; sine = false; }});
         }};
     }
 

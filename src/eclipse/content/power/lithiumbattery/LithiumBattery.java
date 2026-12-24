@@ -1,5 +1,6 @@
 package eclipse.content.power.lithiumbattery;
 
+import arc.graphics.*;
 import eclipse.content.power.industrialbattery.*;
 import eclipse.defs.*;
 import mindustry.content.*;
@@ -35,7 +36,7 @@ public class LithiumBattery extends BlockDefinition{
             health = 400;
             consumePowerBuffered(50000f);
             baseExplosiveness = 4f;
-            drawer = new DrawMulti(new DrawDefault(), new DrawPower());
+            drawer = new DrawMulti(new DrawDefault(), new DrawPower(){{ emptyLightColor = Color.valueOf("4f6a5c"); fullLightColor = Color.valueOf("84f490"); }});
         }};
     }
 

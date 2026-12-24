@@ -1,6 +1,5 @@
 package eclipse.content.machines.vacuumfreezer;
 
-import arc.graphics.*;
 import eclipse.content.machines.*;
 import eclipse.content.machines.Polish.*;
 import eclipse.content.machines.cryogeniccondenser.*;
@@ -63,8 +62,9 @@ public class VacuumFreezer extends Machine{
             recipe(2, 30f, with(hotMetaglass, 3), with(Items.metaglass, 3)).liquidsIn(Liquids.cryofluid, 1f / 60f);
             recipe(2, 30f, with(hotReinforcedGlass, 1), with(reinforcedGlass, 1)).liquidsIn(Liquids.cryofluid, 1f / 60f);
             craftEffect = Fx.freezing;
-            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawRecipeTint("-product"),
-                new DrawFrames(){{ frames = 24; interval = 2f; sine = false; }}, new DrawGlowRegion(){{ color = Color.valueOf("ff9a4a"); }});
+            //one piece in hot, out cold: 72 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawWork(72, 3f),
+                new DrawFrames(){{ frames = 72; interval = 3f; sine = false; }});
         }};
     }
 

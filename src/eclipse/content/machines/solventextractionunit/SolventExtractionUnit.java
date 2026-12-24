@@ -61,9 +61,9 @@ public class SolventExtractionUnit extends Machine{
             //neodymium out of monazite's rare earths; lanthanum, cerium and the rest stay in the raffinate
             recipe(3, 120f, ItemStack.empty, with(neodymiumOxide, 2)).liquidsIn(rareEarthSolution, 12f / 120f, diesel, 0.3f / 120f).liquidsOut(acidicWaste, 6f / 120f);
             recipe(3, 120f, ItemStack.empty, with(thoriumNitrate, 2)).liquidsIn(thoriumNitrateSolution, 6f / 120f, diesel, 0.3f / 120f).liquidsOut(acidicWaste, 3f / 120f);
-            //the strip liquor and the pile take the recipe's colour; the frames loop once a craft: 40 x 3 ticks
-            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawRecipeTint("-strip"),
-                new DrawFrames(){{ frames = 40; interval = 3f; sine = false; }});
+            //the beads of metal go once from tank to tank: 72 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new Animations.DrawWork(72, 3f),
+                new DrawFrames(){{ frames = 72; interval = 3f; sine = false; }});
         }};
     }
 

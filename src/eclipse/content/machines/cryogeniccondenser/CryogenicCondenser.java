@@ -41,8 +41,8 @@ public class CryogenicCondenser extends Machine{
             consumeLiquids(LiquidStack.with(Liquids.nitrogen, 6f / 60f, Liquids.cryofluid, 1f / 60f));
             consumePower(2f);
             outputLiquid = new LiquidStack(liquidNitrogen, 4f / 60f);
-            drawer = new DrawMulti(new DrawDefault(), Animations.spin("-fan", 8f, -3.875f, -2.75f),
-                new DrawFrames(){{ frames = 16; interval = 3f; sine = false; }});
+            //the well fills and empties once: 60 frames x 3 ticks
+            drawer = new DrawMulti(new DrawDefault(), new DrawFrames(){{ frames = 60; interval = 3f; sine = false; }});
         }};
     }
 
