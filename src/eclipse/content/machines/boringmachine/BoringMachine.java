@@ -30,15 +30,18 @@ public class BoringMachine extends Machine{
             If one machine runs out of anything, both wait and keep their progress. When a machine is destroyed, put a new one in the same place and the job goes on.
 
             [accent]Blasting[]
-            Works on all rock. Each tile takes 5 seconds, 1 ANFO, 15 cryofluid and 3,000 power units; every fourth tile takes a Blast Compound to set off the ANFO.
+            Works on all rock. Each tile takes 1 ANFO, and every fourth a Blast Compound to set it off. While they blast, a pair uses 600 power and 3 cryofluid a second.
+
+            [accent]Load[]
+            The more rock the cutters have in front of them at once, the slower they get through it. A single tile in a row is blasted in 2.5 seconds; in a row of 2 each takes 3.75 seconds, in a row of 4 each takes 6.25. Dissolving slows down the same way. The menu shows the time for the whole route, so compare the widths before you start.
 
             [accent]Dissolving[]
-            Pump in a liquid that dissolves the rock and the machines need no explosives, half the power and wear half as much. Each tile takes 20 of the liquid and leaves 20 waste, which has to be led away.
-            - [accent]Soluble rock[] (snow, ice, salt, shale, sand, dirt): water or brine, 4 seconds a tile, leaves wastewater.
-            - [accent]Acid-soluble rock[] (ferric, red and yellow stone, regolith): hydrochloric or sulfuric acid, 8 seconds, leaves acidic waste.
-            - [accent]Carbonaceous rock[] (carbon, graphitic, arkyic and spore walls): hydrogen peroxide or nitric acid, 8 seconds, leaves wastewater.
-            - [accent]Silicate rock[] (stone, dacite, rhyolite and most others): sodium hydroxide, 12 seconds, leaves wastewater.
-            - [accent]Hard rock[] (beryllic stone, red diamond): hydrogen fluoride, 20 seconds, leaves acidic waste.
+            Pump in a liquid that dissolves the rock and the machines need no explosives, half the power and wear half as much. Each tile takes 20 of the liquid and leaves 20 waste, which has to be led away. The times below are for one tile, from a single one to a full row.
+            - [accent]Soluble rock[] (snow, ice, salt, shale, sand, dirt): water or brine, 2 to 5 seconds, leaves wastewater.
+            - [accent]Acid-soluble rock[] (ferric, red and yellow stone, regolith): hydrochloric or sulfuric acid, 4 to 10 seconds, leaves acidic waste.
+            - [accent]Carbonaceous rock[] (carbon, graphitic, arkyic and spore walls): hydrogen peroxide or nitric acid, 4 to 10 seconds, leaves wastewater.
+            - [accent]Silicate rock[] (stone, dacite, rhyolite and most others): sodium hydroxide, 6 to 15 seconds, leaves wastewater.
+            - [accent]Hard rock[] (beryllic stone, red diamond): hydrogen fluoride, 10 to 25 seconds, leaves acidic waste.
 
             The colours on the route show which rock is where. Rock that the chosen liquid can't dissolve is blasted, so a mixed route still needs explosives.
 
