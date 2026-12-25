@@ -5,6 +5,7 @@ import arc.math.geom.*;
 import arc.scene.ui.layout.*;
 import arc.util.*;
 import arc.util.io.*;
+import eclipse.content.transport.*;
 import eclipse.ui.*;
 import mindustry.gen.*;
 import mindustry.type.*;
@@ -50,6 +51,11 @@ public class LogisticsBuffer extends Block{
     public void init(){
         itemCapacity = capacity;
         super.init();
+    }
+
+    @Override
+    public boolean rotatedOutput(int fromX, int fromY, Tile destination){
+        return LineJoins.closed(this, fromX, fromY, destination, 0);
     }
 
     @Override

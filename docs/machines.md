@@ -158,7 +158,7 @@ Optional parts, chained after `recipe(...)`:
 |---|---|
 | `.liquidsIn(acid, 2f / 60f)` | Liquid inputs, per tick, as liquid/amount pairs. |
 | `.liquidsOut(waste, 1f / 60f)` | Liquid outputs, per tick. |
-| `.sides(1, 3)` | Each liquid output leaves from a fixed side, in output order: 0 front, 1 left, 2 back, 3 right, relative to the machine's rotation. |
+| `.sides(1, 3)` | Each liquid output leaves from a fixed side, in output order: 0 front, 1 left, 2 back, 3 right, relative to the machine's rotation. Conduits are drawn joined to the chosen recipe's sides only. |
 | `.vented()` | The liquid outputs are exhaust: vented when nothing takes them, so they never stop the machine. |
 | `.vented(hydrogenSulfide)` | Only these outputs vent; the others still stop the machine when full. A toxic gas that vents shows leak feedback. |
 | `.heat(8f)` | Needs that much heat from adjacent heaters; stops below it. |

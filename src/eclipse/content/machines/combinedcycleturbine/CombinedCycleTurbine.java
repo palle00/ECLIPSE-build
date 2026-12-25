@@ -21,6 +21,12 @@ public class CombinedCycleTurbine extends ConsumeGenerator{
         drawArrow = true;
     }
 
+    /** Only the heat leaves at the front; the flue gas leaves on every side. */
+    @Override
+    public boolean rotatedOutput(int x, int y){
+        return false;
+    }
+
     @Override
     public void setStats(){
         super.setStats();

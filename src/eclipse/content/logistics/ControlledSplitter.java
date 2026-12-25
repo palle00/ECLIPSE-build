@@ -6,9 +6,11 @@ import arc.scene.ui.layout.*;
 import arc.struct.*;
 import arc.util.*;
 import arc.util.io.*;
+import eclipse.content.transport.*;
 import mindustry.gen.*;
 import mindustry.type.*;
 import mindustry.ui.*;
+import mindustry.world.*;
 
 /**
  * Splits one input (back) across output branches.
@@ -40,6 +42,11 @@ public class ControlledSplitter extends RoutingBlock{
         super(name);
         config(Integer.class, (SplitterBuild b, Integer mode) -> b.mode = Math.max(0, Math.min(mode, modes - 1)));
         sideConfigs(this);
+    }
+
+    @Override
+    public boolean rotatedOutput(int fromX, int fromY, Tile destination){
+        return LineJoins.closed(this, fromX, fromY, destination, branchSides);
     }
 
     public class SplitterBuild extends RoutingBuild implements SideConfig{

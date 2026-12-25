@@ -6,9 +6,11 @@ import arc.struct.*;
 import arc.util.*;
 import arc.util.io.*;
 import eclipse.content.logistics.*;
+import eclipse.content.transport.*;
 import mindustry.gen.*;
 import mindustry.type.*;
 import mindustry.ui.*;
+import mindustry.world.*;
 
 import static mindustry.Vars.*;
 
@@ -31,6 +33,11 @@ public class AdvancedItemFilter extends RoutingBlock{
             for(int i = 1; i < state.length; i++) b.toggle(content.item(state[i]));
         });
         configClear((FilterListBuild b) -> b.reset());
+    }
+
+    @Override
+    public boolean rotatedOutput(int fromX, int fromY, Tile destination){
+        return LineJoins.closed(this, fromX, fromY, destination, FilterRouter.outputs);
     }
 
     public class FilterListBuild extends RoutingBuild{

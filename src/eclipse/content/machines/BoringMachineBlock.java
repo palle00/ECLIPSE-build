@@ -135,6 +135,18 @@ public class BoringMachineBlock extends AnimatedBlock{
         configClear((BoringBuild b) -> b.setLayout(-1, b.width, b.method));
     }
 
+    /** Items only go in. */
+    @Override
+    public boolean outputsItems(){
+        return false;
+    }
+
+    /** Waste leaves on every side, not just the front. */
+    @Override
+    public boolean rotatedOutput(int x, int y){
+        return false;
+    }
+
     @Override
     public void init(){
         consume(new Coolant());

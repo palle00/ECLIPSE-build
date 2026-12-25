@@ -12,6 +12,7 @@ import arc.util.*;
 import arc.util.io.*;
 import eclipse.content.augments.*;
 import eclipse.content.materials.airgases.*;
+import eclipse.content.transport.*;
 import eclipse.qol.common.*;
 import eclipse.qol.production.*;
 import eclipse.systems.*;
@@ -23,6 +24,7 @@ import mindustry.type.*;
 import mindustry.ui.*;
 import mindustry.world.*;
 import mindustry.world.blocks.heat.*;
+import mindustry.world.blocks.liquid.Conduit.*;
 import mindustry.world.blocks.production.*;
 import mindustry.world.blocks.storage.CoreBlock.*;
 import mindustry.world.consumers.*;
@@ -324,10 +326,23 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine, 
         //liquid handling only for machines that have liquid recipes, so dry machines don't count as chemical plants
         if(recipes.contains(r -> r.liquidInputs.length > 0 || r.liquidOutputs.length > 0)){
             hasLiquids = true;
-            outputsLiquid = recipes.contains(r -> r.liquidOutputs.length > 0);
             consume(new ConsumeLiquidsDynamic((RecipeBuild b) -> b.liquidInputs));
         }
         super.init();
+        //after super.init(), which sets it from outputLiquids; conduits only join a machine that has it
+        outputsLiquid = recipes.contains(r -> r.liquidOutputs.length > 0);
+    }
+
+    @Override
+    public boolean outputsItems(){
+        return outputItems != null && outputItems.length > 0;
+    }
+
+    /** Belts join on any side, conduits only where the recipe's liquids leave. */
+    @Override
+    public boolean rotatedOutput(int fromX, int fromY, Tile destination){
+        if(!(destination.build instanceof ConduitBuild) || !(world.build(fromX, fromY) instanceof RecipeBuild b)) return false;
+        return !b.liquidLeaves(Mathf.mod(b.relativeTo(destination) - b.rotation, 4));
     }
 
     @Override
@@ -611,6 +626,12 @@ public class RecipeCrafter extends GenericCrafter implements Chemistry.Machine, 
             movedTo = null;
             level = powered ? Math.max(0, Math.min(lvl, overclockSpeed.length - 1)) : 0;
             activate(r);
+            LineJoins.refresh(this);
+        }
+
+        /** Whether a liquid leaves through this side (0 front, 1 left, 2 back, 3 right), whichever recipe an automatic machine is on. */
+        boolean liquidLeaves(int side){
+            return auto() ? recipes.contains(r -> r.liquidLeaves(side)) : recipe != null && recipe.liquidLeaves(side);
         }
 
         /** Whether the machine picks its recipe from its inputs right now. */
