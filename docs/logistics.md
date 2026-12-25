@@ -82,6 +82,12 @@ public abstract @Nullable Building route(@Nullable Building source, Item item, b
 > [!NOTE]
 > Like vanilla sorters these transfer instantly, so two of them can't feed each other directly; a belt goes between.
 
+The game bends a belt or conduit towards a rotating block only at its front. A block that also gives out on other sides
+overrides `rotatedOutput(fromX, fromY, destination)` with `LineJoins.closed(...)` (`content/transport/`) and its output
+sides, or lines starting there are drawn straight, as if not connected. If the outputs depend on a setting, call
+`LineJoins.refresh(building)` when it changes. A block that only takes items returns false from `outputsItems()`, so
+passing belts run straight. `LineJoinsTest` checks these.
+
 Two blocks show their state on the sprite: the Batch Gate draws the items waiting in its tray and slides its doors
 (`batch-gate-door`, split into two halves) open while a batch leaves, and the Smart Unloader lights its three sockets in
 the chosen items' colours.

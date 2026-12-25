@@ -12,6 +12,7 @@ import arc.util.io.*;
 import eclipse.content.augments.Augmentation.*;
 import eclipse.content.machines.*;
 import eclipse.content.materials.*;
+import eclipse.content.transport.*;
 import mindustry.content.*;
 import mindustry.gen.*;
 import mindustry.graphics.*;
@@ -91,6 +92,12 @@ public class AugmentationCoupler extends Block{
 
         config(Point2.class, (CouplerBuild b, Point2 p) -> b.setTarget(Point2.pack(b.tile.x + p.x, b.tile.y + p.y)));
         configClear((CouplerBuild b) -> b.setTarget(-1));
+    }
+
+    /** Scrap leaves on every side, but only a coupler with a recycling module makes any. */
+    @Override
+    public boolean rotatedOutput(int x, int y){
+        return !(world.build(x, y) instanceof CouplerBuild b && b.modules().contains(m -> m.recycleFraction > 0f));
     }
 
     @Override
@@ -561,19 +568,25 @@ public class AugmentationCoupler extends Block{
         @Override
         public void handleItem(Building source, Item item){
             super.handleItem(source, item);
-            modulesUpdate = -1;
+            modulesChanged();
         }
 
         @Override
         public void handleStack(Item item, int amount, Teamc source){
             super.handleStack(item, amount, source);
-            modulesUpdate = -1;
+            modulesChanged();
         }
 
         @Override
         public int removeStack(Item item, int amount){
+            int removed = super.removeStack(item, amount);
+            modulesChanged();
+            return removed;
+        }
+
+        void modulesChanged(){
             modulesUpdate = -1;
-            return super.removeStack(item, amount);
+            LineJoins.refresh(this);
         }
 
         @Override

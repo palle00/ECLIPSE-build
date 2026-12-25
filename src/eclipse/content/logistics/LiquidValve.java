@@ -6,6 +6,7 @@ import arc.math.*;
 import arc.scene.ui.layout.*;
 import arc.struct.*;
 import arc.util.io.*;
+import eclipse.content.transport.*;
 import eclipse.ui.*;
 import mindustry.gen.*;
 import mindustry.type.*;
@@ -51,6 +52,11 @@ public class LiquidValve extends Block{
         configurable = mode == Mode.reserve;
         saveConfig = configurable;
         super.init();
+    }
+
+    @Override
+    public boolean rotatedOutput(int fromX, int fromY, Tile destination){
+        return mode == Mode.reserve || LineJoins.closed(this, fromX, fromY, destination, overflowSides);
     }
 
     public class ValveBuild extends Building{

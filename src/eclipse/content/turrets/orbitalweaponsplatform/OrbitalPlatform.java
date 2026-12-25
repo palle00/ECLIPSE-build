@@ -78,6 +78,11 @@ public class OrbitalPlatform extends Block{
     }
 
     @Override
+    public boolean outputsItems(){
+        return false;
+    }
+
+    @Override
     public void load(){
         super.load();
         dishRegion = Core.atlas.find(name + "-dish");

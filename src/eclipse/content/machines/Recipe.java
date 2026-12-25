@@ -202,6 +202,12 @@ public class Recipe{
         return liquidOutput < liquidSides.length ? liquidSides[liquidOutput] : -1;
     }
 
+    /** Whether a liquid output leaves through this side (0 front, 1 left, 2 back, 3 right). */
+    public boolean liquidLeaves(int side){
+        for(int i = 0; i < liquidOutputs.length; i++) if(sideOf(i) == -1 || sideOf(i) == side) return true;
+        return false;
+    }
+
     /** Needs this much heat from adjacent heaters; the machine stops below it. */
     public Recipe heat(float amount){
         heat = amount;

@@ -6,9 +6,11 @@ import arc.scene.ui.layout.*;
 import arc.struct.*;
 import arc.util.*;
 import arc.util.io.*;
+import eclipse.content.transport.*;
 import mindustry.gen.*;
 import mindustry.type.*;
 import mindustry.ui.*;
+import mindustry.world.*;
 import mindustry.world.blocks.*;
 
 import static mindustry.Vars.*;
@@ -29,6 +31,11 @@ public class FilterRouter extends RoutingBlock{
     public FilterRouter(String name){
         super(name);
         sideConfigs(this);
+    }
+
+    @Override
+    public boolean rotatedOutput(int fromX, int fromY, Tile destination){
+        return LineJoins.closed(this, fromX, fromY, destination, outputs);
     }
 
     public class FilterBuild extends RoutingBuild implements SideConfig{

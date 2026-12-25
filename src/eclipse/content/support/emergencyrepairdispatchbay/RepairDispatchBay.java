@@ -67,6 +67,11 @@ public class RepairDispatchBay extends AnimatedBlock{
     }
 
     @Override
+    public boolean outputsItems(){
+        return false;
+    }
+
+    @Override
     public void setStats(){
         super.setStats();
         stats.add(Stat.range, range / tilesize, StatUnit.blocks);
