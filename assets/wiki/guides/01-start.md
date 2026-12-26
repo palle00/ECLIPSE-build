@@ -3,7 +3,7 @@ title: Getting Started
 icon: play
 related: eclipse-stamp-mill, eclipse-chalcocite, eclipse-ore-crusher, eclipse-gear-press, eclipse-extruder, eclipse-rivet, eclipse-flow-meter, eclipse-metal-press, eclipse-component-depot, eclipse-water-treatment-plant, eclipse-flotation-cell, eclipse-augmentation-coupler
 ---
-ECLIPSE turns Serpulo into a deeper industry: ore refining, machine parts, chemistry, new metals, upgrade modules, robots, new turrets and three enemy factions. It works in the campaign, free play and custom games. Research is part of the normal tech tree, and in the build menu every ECLIPSE block sits next to the vanilla blocks it builds on (the Rivet right after the Duo).
+ECLIPSE turns Serpulo into a deeper industry: ore refining, machine parts, chemistry, new metals, upgrade modules, robots, new turrets and three enemy factions. It works in the campaign, free play and custom games. Research is part of the normal tech tree, and in the build menu every ECLIPSE block sits next to the vanilla blocks it builds on (the Rivet right after the Duo). The chemistry machines have a tab of their own there, the flask.
 
 [accent]How it fits together[]
 Every metal comes out of the ground as a mineral, and four branches feed each other on top of that:
@@ -28,6 +28,8 @@ Drills don't mine metal: copper ore gives [accent]chalcocite[], lead ore [accent
 5. Drop a [accent]Flow Meter[] into any belt to see how many items per second pass. It costs almost nothing and never slows the belt.
 
 !warn Minerals in the core stay minerals|Chalcocite in the core can't be built with until a Stamp Mill touching the core refines it. On Erekir the same goes for beryl from your first beryllium walls.
+
+!tip Rather mine metal?|[accent]Settings > ECLIPSE > Vanilla ores drop metal[] makes the game's own ores give copper, lead, titanium, thorium, beryllium and tungsten again. ECLIPSE's ores still need refining, so you want an Ore Crusher by the time you mine nickel.
 
 !next Faster refining|With power, the Ore Crusher refines every mineral twice as fast as the mill. Later the Flotation Cell gets 1.25 metal per ore.
 

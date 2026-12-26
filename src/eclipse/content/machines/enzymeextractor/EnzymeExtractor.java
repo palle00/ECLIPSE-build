@@ -22,6 +22,7 @@ public class EnzymeExtractor extends Machine{
         name = "Enzyme Extractor";
         description = "Extracts enzymes from biomass and spore pods.";
         kind = Kind.bio;
+        chemistry = true;
         wiki = """
             Extracts enzymes from biomass and spore pods. The enzymes double the fermenter's speed.
             """;

@@ -38,6 +38,7 @@ public class OreProcessingComplex extends Machine{
         name = "Ore Processing Complex";
         description = "A mineral's whole Advanced Refining line in one building: pressure leaching and the refining after it, 3 metal per ore. Half as fast as the separate line, for more power. Refines a mineral only once your team has refined it in the Pressure Reactor.";
         kind = Kind.chemical;
+        chemistry = true;
         wiki = """
             Does in one building what Advanced Refining does in two or three: the Pressure Reactor's pressure leach, then the Electrolyzer, the Crystallizer and the Electric Furnace, or the Chemical Reactor and the Blast Furnace for the precious metals. It gets the same 3 metal per mined ore (1.5 gold per quartz) and the same byproducts.
 

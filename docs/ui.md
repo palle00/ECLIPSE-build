@@ -66,6 +66,7 @@ Keys are desktop only; on phones every screen is reached through the pause menu 
 | Stall marks | `StallOverlay` (in `qol/production`) | ✓ | ✓ | A frame coloured by the reason, and the missing item's icon, on every stopped machine. |
 | Placement hints | `PlacementHints` (in `qol/production`), `LiquidArrows` | ✓ | | The heat a heater delivers, how many suppliers keep a machine fed; liquid output arrows. |
 | Block search | `BlockSearch` | ✓ | ✓ | A search box over the build menu's grid. |
+| Chemistry tab | `ChemistryTab` | ✓ | ✓ | A tab of its own in the build menu for machines with `chemistry = true`. To the game they stay in Crafting: its category is an enum a mod can't add to. |
 | Live map | `LiveMap` | ✓ | ✓ | Zoomed far in, the map screen fades into the live game with scanlines. Pinch zoom on phones. |
 | Block menus | `BlockMenu` | ✓ | ✓ | Keeps ECLIPSE block menus on screen and above the HUD. See [Logistics](logistics.md#block-menus). |
 | Small screens | `FitDialog` (in `qol/common`) | ✓ | ✓ | Scales a full-screen dialog down when the screen is too small for it, never below half size. On the Codex, production panel, settings, welcome and What's New dialogs. |
@@ -128,6 +129,8 @@ Every ECLIPSE setting is defined once in `EclipseSettings`:
 | Eclipse darkness | `eclipse-darkness` | visuals | percent |
 | Planet terrain particles | `eclipse-terrain-particles` | visuals | toggle |
 | Machine sounds | `eclipse-machine-sounds` | sound | percent |
+| Vanilla building costs | `eclipse-vanilla-costs` | gameplay | toggle, off |
+| Vanilla ores drop metal | `eclipse-vanilla-ores` | gameplay | toggle, off |
 
 To add one:
 
@@ -136,7 +139,8 @@ To add one:
 2. Add `setting.<key>.name` and `setting.<key>.description` to `bundle.properties`.
 3. Read it with `EclipseSettings.yourSetting.on()` or `.fraction()` (0-1).
 4. If changing it must change content (machine sound volume, the status bar), do that in `EclipseSettings.apply()`,
-   which runs at startup and whenever a setting changes.
+   which runs at startup and whenever a setting changes. If it changes how the game plays, all players of a game must
+   have the same: see [`VanillaRules`](systems.md#vanilla-costs-and-ores-as-a-setting).
 
 On desktop the settings appear on the ECLIPSE tab of the ECLIPSE settings screen, which the main menu and the pause menu
 open in place of the game's: its other tabs hold the game's own settings and those other mods added to the game's menu.

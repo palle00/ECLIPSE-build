@@ -25,6 +25,7 @@ public class LithiumExtractor extends Machine{
         name = "Lithium Extractor";
         description = "Precipitates lithium carbonate out of brine with soda ash.";
         kind = Kind.chemical;
+        chemistry = true;
         wiki = """
             Precipitates lithium out of brine with soda ash (as lithium carbonate, the way real brine lithium is won). A good use for the brine from water treatment and neutralizing.
             """;

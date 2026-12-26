@@ -20,6 +20,7 @@ public class WaterTreatmentPlant extends Machine{
         name = "Water Treatment Plant";
         description = "Filters water into purified water. Rejected salts leave as brine.\nPurified water exits the left side, brine exits the right side.";
         kind = Kind.chemical;
+        chemistry = true;
         wiki = """
             The root of the chemical industry. Feed it water (and power): purified water comes out of the left side, brine out of the right.
             Both outputs must be able to leave, or the plant stops: send brine to a Electrolyzer or Lithium Extractor.

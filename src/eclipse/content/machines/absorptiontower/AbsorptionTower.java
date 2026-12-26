@@ -25,6 +25,7 @@ public class AbsorptionTower extends Machine{
         name = "Absorption Tower";
         description = "A packed column that washes gases into liquids: nitric acid from nitrogen dioxide, sulfuric acid from sulfur dioxide, sulfur dioxide out of flue gas, soda ash from carbon dioxide, and chlorine scrubbed into brine.";
         kind = Kind.chemical;
+        chemistry = true;
         wiki = """
             Where gases go. Tap it to pick a recipe:
             - [accent]Nitric acid[]: nitrogen dioxide (from the Pressure Reactor's Ostwald recipe or the Platinum Refinery) with oxygen and water.

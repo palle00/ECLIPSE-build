@@ -23,6 +23,7 @@ public class AirSeparationUnit extends Machine{
         name = "Air Separation Unit";
         description = "Liquefies air with cryogenic cooling and separates it into nitrogen, oxygen and argon.\nNitrogen exits the left side, oxygen the right side, argon the front.";
         kind = Kind.cryo;
+        chemistry = true;
         wiki = """
             Liquefies air and separates it into nitrogen (left), oxygen (right) and a little argon (front). It needs cryofluid for cooling. For nitrogen without cryofluid, use the Gas Separator on flue gas.
             """;

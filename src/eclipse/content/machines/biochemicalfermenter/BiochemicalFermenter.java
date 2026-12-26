@@ -24,6 +24,7 @@ public class BiochemicalFermenter extends Machine{
         name = "Biochemical Fermenter";
         description = "Ferments biomass into biofuel. Biofuel exits the left side, carbon dioxide exits the right side. Runs twice as fast with enzyme extract, which is slowly used up.";
         kind = Kind.bio;
+        chemistry = true;
         wiki = """
             Ferments biomass into biofuel (left) and carbon dioxide (right). Twice as fast with enzyme extract.
 

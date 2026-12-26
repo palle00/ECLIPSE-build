@@ -67,6 +67,7 @@ public class EclipseMod extends Mod{
         Milestones.init();
         ZeroDischarge.init();
         Minerals.init(); //every metal is mined as its mineral: applied once all mods' content exists, before it is initialized
+        VanillaRules.init();
         EclipseEvent.init();
         RobotAI.registerEvents();
         LatticeDrill.registerEvents();
@@ -126,6 +127,7 @@ public class EclipseMod extends Mod{
             CrashLog.optional("live map", LiveMap::install);
             BlockSearch.enabled = EclipseSettings.blockSearch::on;
             CrashLog.optional("block search", BlockSearch::install);
+            CrashLog.optional("chemistry tab", ChemistryTab::install);
             CrashLog.optional("welcome hint", WelcomeHint::install);
         });
 

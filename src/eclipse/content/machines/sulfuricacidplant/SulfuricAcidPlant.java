@@ -25,6 +25,7 @@ public class SulfuricAcidPlant extends Machine{
         name = "Sulfuric Acid Plant";
         description = "Burns sulfur in oxygen: absorbed in water into sulfuric acid in one step, or as sulfur dioxide for the Absorption Tower and gold refining. Regenerates spent sulfuric acid. Gives off heat out of the front.";
         kind = Kind.chemical;
+        chemistry = true;
         wiki = """
             Tap it to pick a recipe:
             - [accent]Sulfuric acid[]: sulfur burned in oxygen and absorbed in purified water, in one step. The reaction gives off 1.75 heat out of the front: lead it through a Heat Exchanger to a machine that needs a little heat, or gather several plants' heat for an Industrial Boiler.

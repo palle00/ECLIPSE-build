@@ -21,6 +21,7 @@ public class DistillationColumn extends Machine{
         name = "Distillation Column";
         description = "Separates crude oil into fractions and cokes the residue into petroleum coke, with some sulfur.\nNaphtha exits the left side, methane the right side, diesel the front; sour gas (hydrogen sulfide) the back, vented if nothing takes it.";
         kind = Kind.chemical;
+        chemistry = true;
         wiki = """
             Separates crude oil: naphtha leaves the left side, methane (refinery gas) the right side and diesel the front; the heavy residue is coked into petroleum coke, with a little sulfur. The sour gas, [accent]hydrogen sulfide[], leaves the back. It is vented if nothing takes it, with a leak warning; send it to a pair of Chemical Reactors running the Claus process to turn it into sulfur (and some heat). This is where the oil route to plastics, fuel, graphite and acid starts.
 

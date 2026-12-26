@@ -25,6 +25,7 @@ public class AnaerobicDigester extends Machine{
         name = "Anaerobic Digester";
         description = "Bacteria digest industrial sludge and biomass into methane and fertilizer. Needs no power.";
         kind = Kind.bio;
+        chemistry = true;
         wiki = """
             Digests sludge and biomass into methane and fertilizer, without power.
             """;

@@ -57,7 +57,7 @@ public class EclipseSettings{
     }
 
     /** Sections in the order they are shown; each has a bundle key eclipse-settings.section.NAME. */
-    public static final String[] sections = {"interface", "notifications", "visuals", "sound"};
+    public static final String[] sections = {"interface", "notifications", "visuals", "sound", "gameplay"};
     public static final Seq<Setting> all = new Seq<>();
 
     public static final Setting
@@ -75,7 +75,9 @@ public class EclipseSettings{
         darkness = percent("eclipse-darkness", "visuals"),
         terrainParticles = toggle("eclipse-terrain-particles", "visuals"),
         machineSounds = percent("eclipse-machine-sounds", "sound"),
-        leakSound = toggle("eclipse-leak-sound", "sound", 0);
+        leakSound = toggle("eclipse-leak-sound", "sound", 0),
+        vanillaCosts = toggle("eclipse-vanilla-costs", "gameplay", 0),
+        vanillaOres = toggle("eclipse-vanilla-ores", "gameplay", 0);
 
     static Setting toggle(String key, String section){
         return toggle(key, section, 1);
@@ -142,11 +144,15 @@ public class EclipseSettings{
         apply();
     }
 
-    /** Puts settings that change content into effect: the status bar on ECLIPSE machines and the machine sound volume. */
+    /**
+     * Puts settings that change content into effect: the status bar on ECLIPSE machines, the machine sound volume, and in
+     * the menu the vanilla costs and ores (a game in progress keeps those until the next map loads).
+     */
     public static void apply(){
         MachineStatus.showBars(machineStatus.on());
         float volume = machineSounds.fraction();
         for(var e : baseSoundVolume) e.key.ambientSoundVolume = e.value * volume;
+        if(state.isMenu()) VanillaRules.useSettings();
     }
 
     /** Everything on the ECLIPSE tab back to its default. */

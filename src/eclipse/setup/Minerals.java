@@ -21,6 +21,9 @@ import static mindustry.Vars.*;
  * metal drop its mineral instead; units that mined the metal mine the mineral. No recipe turns a metal back into its
  * mineral, so refining can't loop. Ores may also drop what holds no metal ({@link #minedAsIs}: sand, coal, scrap,
  * graphite, aetherite); anything else an ore drops is a metal without a mineral, which the tests (MineralsTest) fail on.
+ * <p>
+ * A game with the "Vanilla ores drop metal" setting is the exception: there the ores that dropped a vanilla metal drop it
+ * again ({@link #useVanillaDrops}, see {@link eclipse.systems.VanillaRules}).
  */
 public class Minerals{
     /** Each mineral's metal, the minerals in the order declared, and what crushing two of each gives (0: chemistry only). */
@@ -30,6 +33,8 @@ public class Minerals{
     /** Each metal's first declared mineral: what an ore dropping the bare metal drops instead. */
     private static final ObjectMap<Item, Item> fallbacks = new ObjectMap<>();
     private static final ObjectSet<Item> asIs = new ObjectSet<>();
+    /** The ores that dropped a vanilla metal before {@link #finish()}, and that metal. */
+    private static final ObjectMap<Block, Item> vanillaDrops = new ObjectMap<>();
     /** {@link #finish()} has run: the registry is complete and can't change. */
     private static boolean finished;
 
@@ -153,12 +158,34 @@ public class Minerals{
         if(finished) return;
         for(Block b : content.blocks()){
             if(!(b instanceof Floor || b instanceof StaticWall) || b.itemDrop == null) continue;
-            if(fallbacks.containsKey(b.itemDrop)) b.itemDrop = fallbacks.get(b.itemDrop);
-            else if(!allowedDrop(b.itemDrop)) Log.warn("[ECLIPSE] @ drops @, a metal without a mineral: it is mined as the metal", b.name, b.itemDrop.name);
+            if(fallbacks.containsKey(b.itemDrop)){
+                if(b.itemDrop.minfo.mod == null) vanillaDrops.put(b, b.itemDrop);
+                b.itemDrop = fallbacks.get(b.itemDrop);
+            }else if(!allowedDrop(b.itemDrop)) Log.warn("[ECLIPSE] @ drops @, a metal without a mineral: it is mined as the metal", b.name, b.itemDrop.name);
         }
         for(UnitType u : content.units()){
             for(var e : fallbacks) if(u.mineItems.contains(e.key) && !u.mineItems.contains(e.value)) u.mineItems.add(e.value);
         }
         finished = true;
+    }
+
+    /**
+     * Makes the ores that dropped a vanilla metal drop it again (true), or its mineral. What a map's own data patch has
+     * changed stays as it is. Call before a map loads: drills and the ore index read the drops then.
+     */
+    public static void useVanillaDrops(boolean vanilla){
+        for(var e : vanillaDrops){
+            Block ore = e.key;
+            Item metal = e.value, mineral = fallbacks.get(metal);
+            if(ore.itemDrop != (vanilla ? mineral : metal)) continue;
+            Item drop = vanilla ? metal : mineral;
+            if(ore instanceof OreBlock o) o.setup(drop); //also names the ore after it
+            else ore.itemDrop = drop;
+        }
+    }
+
+    /** Whether some ore drops this item now. */
+    public static boolean isMined(Item item){
+        return content.blocks().contains(b -> (b instanceof Floor || b instanceof StaticWall) && b.itemDrop == item);
     }
 }

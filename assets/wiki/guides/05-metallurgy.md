@@ -17,6 +17,8 @@ related: eclipse-stamp-mill, eclipse-chalcocite, eclipse-flotation-cell, eclipse
 
 Only sand, coal, scrap, graphite, aetherite, fluorite and phosphate rock are mined as they are: there is no metal in them to refine.
 
+With [accent]Settings > ECLIPSE > Vanilla ores drop metal[] on, the game's own ores give copper, lead, titanium, thorium, beryllium and tungsten themselves. That saves the refining, but those metals then stay at 1 per ore: the ladder below needs their minerals. ECLIPSE's ores, its tungsten ore on Serpulo included, give minerals either way.
+
 [accent]Where the ECLIPSE ores are.[] New ore veins are added to newly generated sectors, and to premade custom-game maps when they load. Common ores (nickel, molybdenum, chromium) can appear near your core; rarer ones only further out: cobalt, then tungsten, then platinum, and aetherite farthest of all. Tungsten and aetherite need stronger drills.
 
 [accent]Refining.[] The further you take a mineral, the more metal you get per ore. Every metal climbs the same ladder; the routes replace each other, and the numbers are metal per mined ore:

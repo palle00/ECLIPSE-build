@@ -205,6 +205,25 @@ hooks into, it stays off and the log says why (see [Interface](ui.md#hooking-int
 | `EclipseItems` | Vanilla tungsten and carbide used on Serpulo and the ECLIPSE planets too. |
 | `Minerals` (setup) | The mineral registry: every ore drops a mineral, never a metal. Ore drops and mining units are finished on `ModContentLoadEvent`; the Stamp Mill and Ore Crusher generate their recipes from it. See [Ores and minerals](ores-and-minerals.md). |
 
+### Vanilla costs and ores as a setting
+
+Two settings, both off by default, take a change back: "Vanilla building costs" (`VanillaCosts.useVanilla`) and "Vanilla
+ores drop metal" (`Minerals.useVanillaDrops`). `VanillaRules` puts them in place:
+
+| When | By |
+|---|---|
+| A map loads (`WorldLoadBeginEvent`, before its blocks are read) | The player's settings; on a client or a dedicated server, the tags in the rules |
+| The map is loaded, or a new game starts | Writes the choice into the rules as the tags `eclipse-vanilla-costs` and `eclipse-vanilla-ores` |
+| Back in the menu, or a setting changed there | The player's settings |
+
+- Clients get the rules before the map, so they always build and mine by the host's choice.
+- A dedicated server has no settings screen. It keeps the choice of the save it loads, so host a save made with the
+  setting on.
+- Only a cost or drop that is still the one `VanillaCosts` or `Minerals` put there is swapped, so a map's own data patch
+  wins.
+- With vanilla costs, Erekir's Electric Heater makes 3 heat from 100 power/s again, and ECLIPSE's steam turbine makes
+  about 210 power/s from 3 heat (70 per heat). The higher price is what normally closes that loop.
+
 ## Colours
 
 `EclipsePal` holds the content colours that mean the same thing everywhere:

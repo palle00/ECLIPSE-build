@@ -35,7 +35,12 @@ flowchart LR
 4. **Ores may drop something mined as it is** only if it holds no metal to refine: sand, coal, scrap, graphite,
    aetherite, fluorite, phosphate rock.
 
-One exception: AI bases have no Stamp Mill, so vanilla drills of AI teams mine the metal (`systems/EnemyMining`).
+Two exceptions:
+
+- AI bases have no Stamp Mill, so vanilla drills of AI teams mine the metal (`systems/EnemyMining`).
+- With the setting "Vanilla ores drop metal", ores that dropped a vanilla metal before `Minerals.finish()` drop it again
+  (`systems/VanillaRules`). Their minerals can't be mined in such a game, so nothing may be obtainable from those minerals
+  alone; `VanillaRulesTest` checks everything in the research tree and in building costs.
 
 | Metal | Mineral | Basic refining (2 minerals into) |
 |---|---|---|

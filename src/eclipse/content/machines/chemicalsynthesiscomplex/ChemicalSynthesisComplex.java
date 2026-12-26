@@ -28,6 +28,7 @@ public class ChemicalSynthesisComplex extends Machine{
         name = "Chemical Synthesis Complex";
         description = "The peak of the chemical industry. Synthesizes superconductors from copper wire and aetherite in nitric acid, under pressure, over a platinum catalyst that is slowly used up, cooled with liquid nitrogen.";
         kind = Kind.chemical;
+        chemistry = true;
         wiki = """
             The peak of chemistry: makes superconductors from copper wire and aetherite in nitric acid. It must be pressurized, holds a platinum catalyst that is slowly used up, and needs liquid nitrogen cooling. Expect to build most of the chemical industry before it.
             """;

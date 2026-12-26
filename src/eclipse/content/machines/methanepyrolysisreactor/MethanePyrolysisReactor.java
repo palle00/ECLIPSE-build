@@ -22,6 +22,7 @@ public class MethanePyrolysisReactor extends Machine{
         name = "Methane Pyrolysis Reactor";
         description = "Cracks methane into graphite and hydrogen with heat. Graphite without coal, with hydrogen to spare.";
         kind = Kind.furnace;
+        chemistry = true;
         wiki = """
             Cracks methane into graphite and hydrogen with heat: graphite without coal, plus hydrogen for chemistry.
             """;

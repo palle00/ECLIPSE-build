@@ -27,6 +27,7 @@ public class PlatinumRefinery extends Machine{
         name = "Platinum Refinery";
         description = "Dissolves platinum and gold ores in aqua regia (into chloroplatinic and chloroauric acid), spent platinum catalyst, or trace platinum out of scrap. Gives off nitrogen dioxide.";
         kind = Kind.chemical;
+        chemistry = true;
         wiki = """
             The first step of platinum refining. Tap it to pick what to dissolve in aqua regia:
             - [accent]Native platinum[]: chloroplatinic acid out of the left, nitrogen dioxide out of the right.
