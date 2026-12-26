@@ -87,6 +87,7 @@ public class WikiTexts{
         if(Minerals.isMineral(item)){
             Seq<String> ores = new Seq<>();
             for(Block b : content.blocks()) if((b instanceof Floor || b instanceof StaticWall) && b.itemDrop == item) ores.add(b.localizedName);
+            if(ores.isEmpty() && Minerals.isMined(Minerals.metalOf(item))) return Core.bundle.format("eclipse-wiki.mineral.vanilla-ores", Minerals.metalOf(item).localizedName);
             String from = ores.isEmpty() ? "-" : ores.toString(", ");
             Item metal = Minerals.metalOf(item);
             int yield = Minerals.basicYield(item);
@@ -94,7 +95,7 @@ public class WikiTexts{
                 : Core.bundle.format("eclipse-wiki.mineral.chemistry", from, metal.localizedName);
         }
         Seq<Item> minerals = Minerals.minerals().select(m -> Minerals.metalOf(m) == item);
-        if(minerals.isEmpty()) return null;
+        if(minerals.isEmpty() || Minerals.isMined(item)) return null; //mined as the metal with "Vanilla ores drop metal"
         boolean crushable = minerals.contains(m -> Minerals.basicYield(m) > 0);
         return Core.bundle.format(crushable ? "eclipse-wiki.mineral.metal" : "eclipse-wiki.mineral.metal-chemistry", minerals.map(m -> m.localizedName).toString(", "), item.localizedName);
     }

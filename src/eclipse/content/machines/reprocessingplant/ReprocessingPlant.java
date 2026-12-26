@@ -25,6 +25,7 @@ public class ReprocessingPlant extends Machine{
         name = "Reprocessing Plant";
         description = "Dissolves spent fuel rods in nitric acid and extracts the thorium with a solvent carried in diesel (PUREX). Produces acidic waste.";
         kind = Kind.chemical;
+        chemistry = true;
         wiki = """
             Recovers thorium from spent fuel rods: the rods are dissolved in nitric acid and the thorium extracted with a solvent carried in diesel, as real PUREX plants use kerosene. Produces acidic waste.
             """;

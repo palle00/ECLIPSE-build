@@ -124,6 +124,10 @@ A sound or effect the machine set itself is kept.
 | `bio` | `loopBio` | Cultivators, fermenters, digesters |
 | `assembler` | `loopTech` | Assemblers and module assemblers |
 
+A machine that belongs to chemistry (acids, gases, oil, water, waste) also sets `chemistry = true`, which puts it on the
+build menu's Chemistry tab instead of Crafting. That is separate from its `kind`: the Electrolyzer hums like the other
+`electric` machines.
+
 The Machine sounds setting scales the volume of these sounds (`EclipseSettings.apply()`).
 
 ## Fixed or universal

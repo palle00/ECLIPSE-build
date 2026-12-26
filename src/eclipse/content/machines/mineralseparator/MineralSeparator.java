@@ -25,6 +25,7 @@ public class MineralSeparator extends Machine{
         name = "Mineral Separator";
         description = "Leaches molten slag with sulfuric acid and separates the vanadium, chromium and fluorite it carries, as real steel slag does. Works on any map with slag.";
         kind = Kind.chemical;
+        chemistry = true;
         wiki = """
             Leaches molten slag with sulfuric acid and separates the vanadium and chromium steel slag really carries. Feed it slag from a vanilla melter or separator. Nickel, cobalt, molybdenum and tungsten come from ores, or from crushed and washed scrap.
 

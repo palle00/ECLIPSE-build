@@ -23,6 +23,7 @@ public class WastewaterTreatmentPlant extends Machine{
         name = "Wastewater Treatment Plant";
         description = "Settles and filters wastewater into purified water, leaving industrial sludge.";
         kind = Kind.chemical;
+        chemistry = true;
         wiki = """
             Settles wastewater into purified water and industrial sludge. Put one after scrubbers and the methanol route.
 

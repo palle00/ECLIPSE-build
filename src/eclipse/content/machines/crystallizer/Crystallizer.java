@@ -31,6 +31,7 @@ public class Crystallizer extends Machine{
         name = "Crystallizer";
         description = "Cools solutions with chilled water until crystals drop out: iron(III) chloride from spent pickle liquor, ammonium sulfate fertilizer from spent sulfuric acid, lithium from brine, and the crystals and oxides of ore refining.";
         kind = Kind.cryo;
+        chemistry = true;
         wiki = """
             Turns liquids back into solids. Most recipes are cooled with chilled water from a Cooling Tower. Tap it to pick:
             - [accent]Iron(III) chloride[]: spent pickle liquor oxidized with chlorine and crystallized (tier III). For the Blast Furnace (back into hydrochloric acid) or for etching circuit boards.

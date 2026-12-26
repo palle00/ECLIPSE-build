@@ -25,6 +25,7 @@ public class SteamCracker extends Machine{
         name = "Steam Cracker";
         description = "Cracks naphtha into ethylene with steam, or ethylene and chlorine into vinyl chloride for PVC. Requires heat from adjacent heaters.";
         kind = Kind.steam;
+        chemistry = true;
         wiki = """
             Tap it to pick a recipe. Both need heat: point an Industrial Heater or Electric Heater at it.
             - [accent]Ethylene[]: naphtha cracked with steam (10 heat; more heat runs it faster, up to twice as fast at 20). Hydrotreated naphtha gives 20% more.

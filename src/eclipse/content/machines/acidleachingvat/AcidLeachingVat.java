@@ -39,6 +39,7 @@ public class AcidLeachingVat extends Machine{
         name = "Acid Leaching Vat";
         description = "Leaches metal minerals into solutions for refining (2 metal per ore, tier III), or dissolves scrap in hydrochloric acid for titanium, copper and lead. Also phosphate rock into phosphoric acid; monazite also gives rare-earth solution.";
         kind = Kind.chemical;
+        chemistry = true;
         wiki = """
             The Chemical Leaching step of ore refining (tier III). Tap it to pick a mineral:
             - [accent]Chalcocite[]: sulfuric acid and oxygen into copper sulfate solution, for the Electrolyzer. Sulfur on the side.

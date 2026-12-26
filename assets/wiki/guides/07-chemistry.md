@@ -3,7 +3,7 @@ title: Chemistry and Corrosion
 icon: eclipse-sulfuric-acid
 related: eclipse-sulfuric-acid, eclipse-acidic-waste, eclipse-polymer-conduit
 ---
-The chemical industry starts with water. The [accent]Water Treatment Plant[] makes purified water and brine. The [accent]Electrolyzer[] splits purified water into hydrogen and oxygen, and turns brine into chlorine, hydrogen and sodium hydroxide. Crude oil goes into the [accent]Distillation Column[] for naphtha, methane, diesel, sulfur and petroleum coke; the [accent]Air Separation Unit[] gives nitrogen, oxygen and argon. From these come acids, plastics, fertilizer and explosives.
+The machines are on the [accent]Chemistry[] tab of the build menu, the flask. The chemical industry starts with water. The [accent]Water Treatment Plant[] makes purified water and brine. The [accent]Electrolyzer[] splits purified water into hydrogen and oxygen, and turns brine into chlorine, hydrogen and sodium hydroxide. Crude oil goes into the [accent]Distillation Column[] for naphtha, methane, diesel, sulfur and petroleum coke; the [accent]Air Separation Unit[] gives nitrogen, oxygen and argon. From these come acids, plastics, fertilizer and explosives.
 
 [scarlet]Corrosion:[] acids, chlorine, sodium hydroxide and acidic waste slowly destroy ordinary liquid blocks (about 1% of their health per second). Every ECLIPSE liquid block and the vanilla plated conduit resist it. Use [accent]polymer conduits, routers, bridges and tanks[], or the metal conduits from aluminium up.
 

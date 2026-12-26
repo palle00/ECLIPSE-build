@@ -26,6 +26,7 @@ public class PlasmaTorch extends Machine{
         name = "Plasma Torch";
         description = "Breaks any waste or spent catalyst down in a plasma arc into slag (left) and syngas (right). The last resort for what can't be recovered. Tier IV.";
         kind = Kind.electric;
+        chemistry = true;
         wiki = """
             An electric arc hotter than any furnace. It takes every waste and spent catalyst there is, from any mod that marks its wastes, and breaks it down: the minerals melt into [accent]slag[] (out of the left), the rest leaves as [accent]syngas[] (out of the right), hydrogen and carbon monoxide.
 

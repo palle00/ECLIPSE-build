@@ -23,6 +23,7 @@ public class ThermalWasteProcessor extends Machine{
         name = "Thermal Waste Processor";
         description = "Burns down industrial sludge with heat from adjacent heaters, recovering scrap and sand. Gives off flue gas.";
         kind = Kind.furnace;
+        chemistry = true;
         wiki = """
             Burns industrial sludge with heat from adjacent heaters, recovering scrap and sand. Gives off flue gas.
             """;

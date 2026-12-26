@@ -373,13 +373,12 @@ public class EclipseSettingsDialog extends BaseDialog{
                 EclipseSettings.showWelcomeAgain();
                 ui.showInfoToast(Core.bundle.get("eclipse-settings.welcome.done"), 3f);
             });
+            if(section.equals("gameplay") && !filtering) row(Core.bundle.get("eclipse-settings.factions"), Core.bundle.get("eclipse-settings.factions.description"),
+                t -> t.table(chamfer(chipFill, steel, 6f), c -> c.add(Core.bundle.get("eclipse-settings.factions.always")).with(EclipseFonts.crisp(0.75f)).color(muted).pad(6f, 12f, 6f, 12f)));
             shown += rows.size;
         }
         if(!filtering){
             keysSection();
-            section("gameplay");
-            row(Core.bundle.get("eclipse-settings.factions"), Core.bundle.get("eclipse-settings.factions.description"),
-                t -> t.table(chamfer(chipFill, steel, 6f), c -> c.add(Core.bundle.get("eclipse-settings.factions.always")).with(EclipseFonts.crisp(0.75f)).color(muted).pad(6f, 12f, 6f, 12f)));
             section("data");
             actionRow("eclipse-settings.wiki-history", Core.bundle.get("eclipse-settings.wiki-history.button"), () -> {
                 EclipseSettings.clearWikiHistory();

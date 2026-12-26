@@ -147,6 +147,9 @@ public void menu(Menu m){
 }
 ```
 
+The build menu shows a `Machine` with `chemistry = true` on its Chemistry tab (`ChemistryTab`), still in this order. Its
+block's category stays `Category.crafting`.
+
 Placed content can itself be an anchor, so a row of blocks points each at the one before it.
 
 ## Checklist

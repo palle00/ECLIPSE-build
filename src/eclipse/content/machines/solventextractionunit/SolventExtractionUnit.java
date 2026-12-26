@@ -28,6 +28,7 @@ public class SolventExtractionUnit extends Machine{
         name = "Solvent Extraction Unit";
         description = "Pulls one metal at a time out of a precious-metal solution with a solvent carried in diesel: gold first, then palladium. What is left leaves out of the left side, for the next unit.";
         kind = Kind.chemical;
+        chemistry = true;
         wiki = """
             A mixer and a settler: the solvent takes up one metal, settles out, gives the metal up and goes round again. Each unit pulls [accent]one[] metal; build them in a row and each one's leftover solution (the raffinate, out of the left side) feeds the next.
             - [accent]Gold[]: from the precious-metal solution; the PGM solution leaves out of the left (tier III).

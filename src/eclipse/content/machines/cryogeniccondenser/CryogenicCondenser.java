@@ -22,6 +22,7 @@ public class CryogenicCondenser extends Machine{
         name = "Cryogenic Condenser";
         description = "Condenses nitrogen gas into liquid nitrogen using cryofluid refrigeration.";
         kind = Kind.cryo;
+        chemistry = true;
         wiki = """
             Condenses nitrogen into liquid nitrogen using cryofluid. Runs faster on ice and snow.
             """;

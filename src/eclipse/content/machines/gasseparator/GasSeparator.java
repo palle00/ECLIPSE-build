@@ -22,6 +22,7 @@ public class GasSeparator extends Machine{
         name = "Gas Separator";
         description = "Splits flue gas through selective membranes. Nitrogen exits the left side, carbon dioxide exits the right side. A source of nitrogen without cryofluid.";
         kind = Kind.cryo;
+        chemistry = true;
         wiki = """
             Splits flue gas through membranes: nitrogen left, carbon dioxide right. A source of nitrogen without cryofluid, and the source of CO2 for methanol and algae.
             """;
