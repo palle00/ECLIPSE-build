@@ -1,5 +1,7 @@
 package eclipse.content.transport.conveyors;
 
+import arc.util.*;
+import arc.util.io.*;
 import eclipse.defs.*;
 import mindustry.content.*;
 import mindustry.gen.*;
@@ -204,6 +206,15 @@ public class Conveyors extends ContentFamily{
                 timeScale = scale * 1.34f;
                 super.updateTransport(other);
                 timeScale = scale;
+            }
+
+            @Override
+            public void read(Reads read, byte revision){
+                super.read(read, revision);
+                //up to 1.1.1 this bridge held 30 items; the game keeps that count from an old save and crashes past its own capacity
+                ItemBuffer buffer = Reflect.get(BufferedItemBridge.BufferedItemBridgeBuild.class, this, "buffer");
+                int count = Reflect.get(ItemBuffer.class, buffer, "index");
+                if(count > bridge.bufferCapacity) Reflect.set(ItemBuffer.class, buffer, "index", bridge.bufferCapacity);
             }
         };
     }

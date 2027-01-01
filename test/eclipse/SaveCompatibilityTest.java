@@ -13,11 +13,13 @@ import eclipse.content.planets.tide.*;
 import eclipse.setup.*;
 import eclipse.test.*;
 import mindustry.content.*;
+import mindustry.core.*;
 import mindustry.game.*;
 import mindustry.gen.*;
 import mindustry.io.*;
 import mindustry.type.*;
 import mindustry.world.*;
+import mindustry.world.blocks.distribution.*;
 import mindustry.world.blocks.environment.*;
 import mindustry.world.meta.*;
 import org.junit.jupiter.api.*;
@@ -117,6 +119,31 @@ class SaveCompatibilityTest{
                 if(liquid != null) assertEquals(Float.parseFloat(kv[1]), t.build.liquids.get(liquid), 0.5f, () -> where + ": " + kv[0]);
             }
         }
+    }
+
+    @Test
+    void aFullBridgeFromEclipse11StillRuns() throws IOException{
+        //up to 1.1.1 a bridge conveyor held 30 items instead of the game's 14
+        BufferedItemBridge bridge = (BufferedItemBridge)Blocks.itemBridge;
+        int capacity = bridge.bufferCapacity;
+        Fi file = Fi.tempFile("eclipse-full-bridge");
+        bridge.bufferCapacity = 30;
+        try{
+            world(20, 20);
+            itemSource(4, 10, Items.copper);
+            Building from = place(bridge, 5, 10), to = place(bridge, 8, 10);
+            from.configure(to.pos());
+            step(60 * 10); //nothing takes the items at the other end, so the bridge fills up
+            SaveIO.write(file);
+        }finally{
+            bridge.bufferCapacity = capacity;
+        }
+
+        SaveIO.load(file);
+        state.set(GameState.State.playing);
+        Building vault = place(Blocks.vault, 10, 10);
+        step(60 * 4);
+        assertTrue(vault.items.get(Items.copper) > 40, () -> "the bridge only passed on " + vault.items.get(Items.copper) + " items");
     }
 
     @Test
