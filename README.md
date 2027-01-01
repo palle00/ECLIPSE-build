@@ -221,8 +221,8 @@ players yet, so tell me if anything about it goes out of sync.
 
 ## Translations
 
-ECLIPSE follows the game's language when there is a translation for it. So far there are Russian and Korean, both made
-by players.
+ECLIPSE follows the game's language when there is a translation for it. So far there are Russian, Korean and
+Simplified Chinese, all made by players.
 Settings → ECLIPSE → Language picks a different one, and the change applies the next time you start the game.
 
 To translate ECLIPSE into your language, copy
